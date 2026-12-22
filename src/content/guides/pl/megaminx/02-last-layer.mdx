@@ -1,0 +1,31 @@
+---
+title: Ostatnia warstwa
+description: Zorientuj i spermutuj ostatnią ścianę znanymi algorytmami z 3×3.
+puzzle: megaminx
+level: advanced
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 801c0554f80b215b
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Ostatnia ściana ma pięć krawędzi i pięć narożników.
+
+## Krawędzie: zrób gwiazdę
+
+Użyj tego samego algorytmu co przy żółtym krzyżu w 3×3. Powtarzaj, aż wszystkie pięć górnych krawędzi będzie żółtych:
+
+<AlgPlayer alg="F R U R' U' F'" puzzle="megaminx" title="Orientacja krawędzi" />
+
+## Narożniki
+
+Obróć górę tak, by źle ustawiony narożnik był z przodu po prawej, i powtarzaj `R' D' R D` (sztuczkę z narożnikami z metody dla początkujących), aż
+jego żółty kolor będzie skierowany w górę. Obracaj tylko górę, aby przenieść tam kolejny zły narożnik, i powtórz. Reszta łamigłówki
+sama wróci na miejsce, gdy wszystkie narożniki będą gotowe.
+
+Spermutuj ostatnią warstwę pomysłami z 3×3: reflektory i cykle krawędzi, powtarzane tyle razy, ile trzeba.

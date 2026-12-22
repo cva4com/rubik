@@ -1,0 +1,32 @@
+---
+title: 两层归位（PBL）
+description: 同时让顶层和底层的角块归位。
+puzzle: 2x2
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: fa2d9ec98f366713
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+现在两个面都完成了。看看每一层：有没有某个侧面是两个相同颜色（“条”），还是一个都没有（“对角”）？
+
+### 只需调整顶层
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" title="顶层：相邻交换" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" size={2} expect="top-oriented" title="顶层：对角交换" />
+
+如果只需调整底层，把魔方翻过来（`x2`）使用相同的公式。
+
+### 两层都需要调整
+
+<AlgPlayer alg="R2 F2 R2" size={2} title="对角 + 对角" />
+<AlgPlayer alg="R2 U' B2 U2 R2 U' R2" size={2} title="条 + 条" />
+<AlgPlayer alg="R U' R F2 R' U R'" size={2} title="顶层条 + 底层对角" />
+
+最后转动顶层或底层完成。经过练习，用 Ortega 法可以进入 10 秒以内。

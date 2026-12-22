@@ -1,0 +1,32 @@
+---
+title: Risolvere come un 3×3 e correggere la parità
+description: Risolvi il cubo ridotto con mosse da 3×3 e correggi le due parità del 4×4.
+puzzle: 4x4
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 1ca5dbd88b1b427d
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Ora usa solo mosse esterne (`R U F L D B`) e risolvi il cubo come un 3×3. Possono comparire due situazioni impossibili su un 3×3: sono
+le **parità**.
+
+## Parità OLL: uno spigolo capovolto
+
+Facendo la croce gialla potresti vedere un numero dispari di spigoli capovolti. Tieni la coppia capovolta davanti e fai:
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={4} expect="f2l" title="Parità OLL" />
+
+## Parità PLL: due spigoli scambiati
+
+Alla fine due spigoli opposti potrebbero essere scambiati. Tienili davanti e dietro e fai:
+
+<AlgPlayer alg="2R2 U2 2R2 Uw2 2R2 Uw2" size={4} title="Parità PLL" />
+
+Poi finisci il cubo come un 3×3.

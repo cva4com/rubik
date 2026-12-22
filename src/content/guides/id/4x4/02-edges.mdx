@@ -1,0 +1,27 @@
+---
+title: Memasangkan rusuk
+description: Gabungkan 24 kepingan rusuk menjadi 12 pasangan.
+puzzle: 4x4
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 89b2f978e756a847
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Setiap rusuk 3×3 kini terdiri dari dua kepingan pada 4×4. Pasangkan tanpa merusak pusat.
+
+Idenya: taruh dua kepingan rusuk yang cocok di kiri dan kanan lapisan depan, gabungkan dengan gerakan lebar (`Uw`),
+tukar pasangan itu dengan rusuk yang belum berpasangan, lalu batalkan gerakan lebar.
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={4} title="Pasangkan dan tukar (gaya 3-2-3)" />
+
+Jika tinggal dua rusuk yang belum berpasangan, pegang di depan kiri dan depan kanan lalu gunakan ide yang sama.
+Jika di akhir ada pasangan yang **terbalik**, gunakan algoritma pembalik:
+
+<AlgPlayer alg="Dw R F' U R' F Dw'" size={4} title="Dua rusuk terakhir" />

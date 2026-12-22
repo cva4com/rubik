@@ -1,0 +1,31 @@
+---
+title: Weiße Ecken
+description: 'Setze die vier weißen Ecken ein, um die erste Ebene fertigzustellen.'
+puzzle: 3x3
+level: beginner
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 0780566d27fa2f40
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Lass das weiße Kreuz unten. Suche in der oberen Ebene eine Ecke mit Weiß.
+
+Drehe oben, bis die Ecke **über ihrem Platz** steht – dem Platz zwischen den beiden Mittelsteinen mit ihren anderen Farben –
+und halte diesen Platz **vorne rechts**. Wiederhole dann `R U R' U'`, bis die Ecke gelöst ist:
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" expect="solved" />
+
+Eventuell musst du es 3- oder 5-mal wiederholen:
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" expect="solved" />
+
+Steckt eine weiße Ecke unten am falschen Platz oder ist verdreht, halte sie vorne rechts und mache einmal
+`R U R' U'`, um sie nach oben zu holen.
+
+Sind alle vier Ecken drin, ist die ganze weiße Ebene fertig – mit einer passenden Farbreihe an jeder Seite.

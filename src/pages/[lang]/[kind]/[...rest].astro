@@ -5,6 +5,7 @@
  */
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
+import Comments from '../../../components/Comments.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PostCard from '../../../components/posts/PostCard.astro';
 import { LOCALES, localizePath, t, type Locale } from '../../../i18n';
@@ -81,6 +82,27 @@ const pagePath =
         ? `${kind}/page/${props.page}/`
         : `${kind}/`;
 const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
+const site = Astro.site ?? new URL(Astro.url.origin);
+const jsonLd =
+  props.mode === 'post'
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': kind === 'blog' ? 'BlogPosting' : 'Article',
+          headline: props.post.entry.data.title,
+          description: props.post.entry.data.description,
+          datePublished: props.post.entry.data.pubDate.toISOString(),
+          ...(props.post.entry.data.updatedDate
+            ? { dateModified: props.post.entry.data.updatedDate.toISOString() }
+            : {}),
+          author: { '@type': 'Organization', name: props.post.entry.data.author },
+          publisher: { '@type': 'Organization', name: 'Rubik A4' },
+          inLanguage: props.post.contentLocale,
+          image: new URL(`${import.meta.env.BASE_URL}og/${locale}/${pagePath.replace(/\/+$/, '')}.jpg`, site).href,
+          mainEntityOfPage: new URL(localizePath(locale, pagePath), site).href,
+        },
+      ]
+    : [];
 ---
 
 <BaseLayout
@@ -88,6 +110,9 @@ const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
   title={title}
   description={props.mode === 'post' ? props.post.entry.data.description : undefined}
   path={pagePath}
+  ogType={props.mode === 'post' ? 'article' : 'website'}
+  ogPath={props.mode === 'list' ? `${kind}/` : undefined}
+  jsonLd={jsonLd}
 >
   <link
     slot="head"
@@ -148,19 +173,19 @@ const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
       </>
     )}
     {props.mode === 'post' && (
-      <article class="article">
-        <nav class="crumbs">
+      <article class="article" data-pagefind-body>
+        <nav class="crumbs" data-pagefind-ignore>
           <a href={localizePath(locale, `${kind}/`)}>{t(locale, `posts.${kind}`)}</a>
         </nav>
         <h1>{props.post.entry.data.title}</h1>
-        <p class="meta">
+        <p class="meta" data-pagefind-ignore>
           {t(locale, 'posts.by')} {props.post.entry.data.author} ·{' '}
           <time datetime={props.post.entry.data.pubDate.toISOString()}>
             {fmt.format(props.post.entry.data.pubDate)}
           </time>{' '}
           · {readingMinutes(props.post.entry.body ?? '')} {t(locale, 'posts.minRead')}
         </p>
-        <p class="tagline">
+        <p class="tagline" data-pagefind-ignore>
           {props.post.entry.data.tags.map((tg) => (
             <a href={localizePath(locale, `${kind}/tag/${tagSlug(tg)}/`)}>#{tg}</a>
           ))}
@@ -180,7 +205,7 @@ const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
           {Content && <Content />}
         </div>
         {props.related.length > 0 && (
-          <section>
+          <section data-pagefind-ignore>
             <h2 class="rel">{t(locale, 'posts.related')}</h2>
             <ul class="grid">
               {props.related.map((p) => (
@@ -192,6 +217,7 @@ const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
         <p>
           <a href={localizePath(locale, `${kind}/`)}>← {t(locale, 'posts.back')}</a>
         </p>
+        <Comments locale={locale} />
       </article>
     )}
   </main>

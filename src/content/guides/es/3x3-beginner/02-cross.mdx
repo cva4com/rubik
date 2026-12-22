@@ -1,0 +1,39 @@
+---
+title: Cruz blanca
+description: >-
+  Coloca las cuatro aristas blancas alrededor del centro blanco, haciendo
+  coincidir los centros laterales.
+puzzle: 3x3
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: bbac9f2ad16ff102
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Objetivo: una cruz blanca en la cara **inferior**, y el otro color de cada arista blanca coincide con el centro de al lado.
+Sujeta el cubo con el **amarillo arriba** y el blanco abajo.
+
+## Caso: la arista blanca está en la capa superior
+
+Gira arriba (`U`) hasta que el color lateral de la arista esté sobre el centro de su mismo color.
+Luego gira esa cara dos veces:
+
+<AlgPlayer alg="F2" setup="F2" expect="solved" />
+
+## Caso: la arista blanca está en la capa del medio
+
+Gira una vez la cara lateral para subir la arista a la capa superior (sin romper las aristas ya colocadas) y haz el caso anterior.
+
+<AlgPlayer alg="F'" setup="F" expect="solved" />
+
+## Caso: la arista blanca está abajo pero mal
+
+Gira esa cara dos veces (`F2`) para subirla y usa el primer caso.
+
+> Consejo: no memorices este paso. Fíjate adónde va la arista blanca. Tras unos cuantos cubos te saldrá solo.

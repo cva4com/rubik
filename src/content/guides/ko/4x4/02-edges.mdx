@@ -1,0 +1,27 @@
+---
+title: 엣지 짝 맞추기
+description: 엣지 조각 24개를 12쌍으로 짝짓습니다.
+puzzle: 4x4
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 89b2f978e756a847
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+3×3의 엣지 하나는 4×4에서 조각 두 개입니다. 센터를 흐트러뜨리지 않고 짝지으세요.
+
+아이디어: 서로 맞는 엣지 조각 두 개를 앞층의 왼쪽과 오른쪽에 두고, 두 층 돌리기(`Uw`)로 합친 뒤,
+그 쌍을 아직 짝이 없는 엣지와 바꾸고, 두 층 돌리기를 되돌립니다.
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={4} title="짝 맞추고 바꾸기 (3-2-3 방식)" />
+
+짝이 없는 엣지가 두 개만 남으면 앞쪽 왼쪽과 앞쪽 오른쪽에 두고 같은 아이디어를 씁니다.
+마지막에 한 쌍이 **뒤집혀** 있다면 뒤집기 공식을 씁니다.
+
+<AlgPlayer alg="Dw R F' U R' F Dw'" size={4} title="마지막 엣지 두 개" />

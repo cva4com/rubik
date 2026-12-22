@@ -1,0 +1,8 @@
+{
+  "_readme": "Bình luận giscus (T32). Bật GitHub Discussions cho repo, cài app giscus (https://github.com/apps/giscus), rồi lấy repoId và categoryId ở https://giscus.app (mục Configuration). Để trống = khu bình luận hiện hướng dẫn thay vì bị lỗi.",
+  "repo": "cva4com/Rubik",
+  "repoId": "",
+  "category": "Comments",
+  "categoryId": "",
+  "discussionsUrl": "https://github.com/cva4com/Rubik/discussions"
+}

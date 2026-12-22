@@ -1,0 +1,27 @@
+---
+title: 稜塊配對
+description: 把 24 個稜塊配成 12 對。
+puzzle: 4x4
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 89b2f978e756a847
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+三階的每個稜塊在四階上由兩塊組成。在不打亂中心的情況下把它們配對。
+
+思路：把兩個相配的稜塊放在前層的左右兩邊，用寬層轉動（`Uw`）把它們合在一起，
+把這一對換成一個未配對的稜塊，再撤銷寬層轉動。
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={4} title="配對並替換（3-2-3 式）" />
+
+只剩兩個未配對的稜塊時，把它們放在前左和前右，用同樣的思路。
+如果最後有一對**翻轉**了，使用翻稜公式：
+
+<AlgPlayer alg="Dw R F' U R' F Dw'" size={4} title="最後兩個稜塊" />

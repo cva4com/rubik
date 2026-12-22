@@ -1,0 +1,30 @@
+---
+title: Gli ultimi angoli
+description: Porta al loro posto gli angoli superiori con un algoritmo e finisci il 2×2.
+puzzle: 2x2
+level: beginner
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 9d81afb96ab65e09
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+La parte superiore è tutta gialla, ma gli angoli potrebbero essere nei posti sbagliati. Guarda i lati dello strato superiore.
+
+## Due angoli uguali su un lato
+
+Se un lato ha due colori uguali («fari»), tieni quel lato **dietro** e fai:
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" />
+
+## Nessun lato combacia
+
+Fai l'algoritmo sopra una volta da un lato qualsiasi. Ora un lato combacia: fai il caso sopra.
+Infine gira la faccia superiore (`U`) finché il cubo è risolto. Complimenti, hai risolto il 2×2!
+
+> Prossimo passo: prova il [metodo Ortega](../../2x2-ortega/) per diventare molto più veloce.

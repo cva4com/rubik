@@ -4,7 +4,7 @@ test('Video: không tải iframe trước khi bấm, bấm mới tải youtube-n
   const requests: string[] = [];
   page.on('request', (r) => requests.push(r.url()));
   await page.goto('en/videos/');
-  await expect(page.locator('.lite')).toHaveCount(19);
+  await expect(page.locator('.lite')).toHaveCount(20);
   expect(await page.locator('iframe').count()).toBe(0);
   expect(requests.some((u) => /youtube(-nocookie)?\.com\/embed/.test(u))).toBe(false);
   await page.locator('.lite .play').first().click();
@@ -84,4 +84,32 @@ test('Giới thiệu: bảng kỷ lục có nguồn (AC-28)', async ({ page }) =
   await page.goto('en/about/');
   await expect(page.locator('[data-record="333-single"]')).toContainText('2.51');
   await expect(page.locator('tbody a[href^="https://"]').first()).toBeAttached();
+});
+
+test('Mua sắm: vi ưu tiên Shopee, đổi khu vực, hộp nơi bán, bộ lọc (T28)', async ({ page }) => {
+  await page.goto('vi/shop/');
+  const first = page.locator('.card').first();
+  await expect(first.locator('.buy')).toHaveAttribute('href', /^https:\/\/shopee\.vn\/search\?keyword=/);
+  await expect(first.locator('.buy')).toHaveAttribute('target', '_blank');
+  await expect(first.locator('.buy')).toHaveAttribute('rel', /nofollow noopener/);
+
+  await page.selectOption('#region', 'amazon-de');
+  await expect(first.locator('.buy')).toHaveAttribute('href', /^https:\/\/www\.amazon\.de\/s\?k=/);
+  await page.reload();
+  await expect(page.locator('#region')).toHaveValue('amazon-de');
+  await page.selectOption('#region', 'sea-vn');
+
+  await first.locator('.all').click();
+  const items = page.locator('#dlgList a');
+  await expect(items.first()).toContainText('Shopee');
+  await expect(items).toHaveCount(6);
+  await page.keyboard.press('Escape');
+
+  const total = await page.locator('.card').count();
+  await page.locator('button[data-cat="accessory"]').click();
+  const acc = await page.locator('.card:visible').count();
+  expect(acc).toBeGreaterThan(0);
+  expect(acc).toBeLessThan(total);
+  await page.locator('button[data-feature="magnetic"]').click();
+  await expect(page.locator('#empty')).toBeVisible();
 });

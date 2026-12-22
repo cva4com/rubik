@@ -1,0 +1,27 @@
+---
+title: エッジのペアリング
+description: 24個のエッジパーツを12組のペアにまとめます。
+puzzle: 4x4
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 89b2f978e756a847
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+3×3のエッジ1本は、4×4では2つのパーツになっています。センターを崩さずにペアにしましょう。
+
+考え方：同じ組み合わせのエッジパーツ2つを手前の段の左右に置き、2層回し（`Uw`）で合わせ、
+そのペアをまだペアになっていないエッジと入れ替え、2層回しを戻します。
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={4} title="ペアにして入れ替え（3-2-3方式）" />
+
+ペアになっていないエッジが2本だけ残ったら、手前左と手前右に置いて同じ考え方を使います。
+最後にペアが**反転**していたら、反転の手順を使います。
+
+<AlgPlayer alg="Dw R F' U R' F Dw'" size={4} title="最後の2本のエッジ" />

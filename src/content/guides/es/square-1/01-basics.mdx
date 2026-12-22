@@ -1,0 +1,35 @@
+---
+title: Lo básico del Square-1
+description: Devuelve el Square-1 a forma de cubo y luego resuélvelo.
+puzzle: square-1
+method: beginner
+level: advanced
+order: 1
+courseTitle: Square-1
+courseSummary: >-
+  Un puzle que cambia de forma: primero vuelve a ser un cubo y luego se ordenan
+  las piezas.
+minutes: 120
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: bfebee04ef05a362
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+El Square-1 cambia de forma. Su notación es distinta: `(x, y)` gira la capa de arriba `x` pasos y la de abajo `y`
+(un paso = 30°), y `/` gira la mitad derecha 180°.
+
+<AlgPlayer alg="(1,0) / (-1,0) /" puzzle="square-1" title="Ejemplo de notación" />
+
+## Pasos
+
+1. **Forma de cubo:** devuelve las dos capas a forma cuadrada. Aprende las formas paso a paso: es la parte más difícil.
+2. **Esquinas:** junta las esquinas de cada capa.
+3. **Aristas:** coloca las aristas.
+4. **Paridad:** a veces dos piezas acaban intercambiadas; hace falta un algoritmo más largo.
+
+Este puzle es para cuberos con experiencia. Mira un vídeo tutorial mientras aprendes las formas.

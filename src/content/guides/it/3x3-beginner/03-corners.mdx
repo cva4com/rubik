@@ -1,0 +1,31 @@
+---
+title: Angoli bianchi
+description: Inserisci i quattro angoli bianchi per completare il primo strato.
+puzzle: 3x3
+level: beginner
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 0780566d27fa2f40
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Tieni la croce bianca in basso. Trova un angolo con il bianco nello strato superiore.
+
+Gira la faccia superiore finché l'angolo è **sopra il suo posto** — il posto tra i due centri degli altri suoi colori —
+e tieni quel posto **davanti a destra**. Poi ripeti `R U R' U'` finché l'angolo è risolto:
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" expect="solved" />
+
+Potresti doverlo ripetere 3 o 5 volte:
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" expect="solved" />
+
+Se un angolo bianco è in basso ma nel posto sbagliato o ruotato, tienilo davanti a destra e fai
+`R U R' U'` una volta per portarlo in alto.
+
+Con tutti e quattro gli angoli inseriti, l'intero strato bianco è fatto, con una fila di colori abbinati su ogni lato.

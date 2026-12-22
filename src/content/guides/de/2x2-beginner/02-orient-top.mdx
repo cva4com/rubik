@@ -1,0 +1,29 @@
+---
+title: Die obere Fläche
+description: Mache die obere Fläche mit einem einzigen Algorithmus einfarbig – dem Sune.
+puzzle: 2x2
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: e5676a5c3e24aa17
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Drehe den Würfel um, sodass die fertige weiße Ebene unten ist. Jetzt soll die obere Fläche ganz gelb werden.
+
+## Der Sune
+
+Zähle die gelben Aufkleber oben:
+
+- **Ein gelber Aufkleber oben:** Halte den Würfel so, dass diese Ecke vorne links ist, und mache den Sune.
+- **Keiner oder zwei:** Halte einen gelben Aufkleber auf der **linken Seite** der Ecke vorne links und mache den Sune.
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" />
+
+Schau nach jedem Sune wieder nach oben und wiederhole. Nach höchstens drei Sunes ist die ganze Oberseite gelb,
+und die untere Ebene ist immer noch gelöst.

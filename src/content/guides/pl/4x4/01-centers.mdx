@@ -1,0 +1,37 @@
+---
+title: Środki
+description: Zbuduj sześć środków 2×2 — pierwszy krok metody redukcji.
+puzzle: 4x4
+method: reduction
+level: intermediate
+order: 1
+courseTitle: 4×4 (redukcja)
+courseSummary: >-
+  Sprowadź 4×4 do 3×3: środki, pary krawędzi, ułożenie jak 3×3 i naprawa
+  parzystości.
+minutes: 60
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: cfb6db12bbd63930
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Metoda **redukcji** zamienia 4×4 w dużą kostkę 3×3: zbuduj środki, połącz krawędzie w pary, a potem ułóż jak 3×3.
+
+W 4×4 środki mogą się przesuwać, więc nie ma stałego schematu kolorów. Zapamiętaj: biały naprzeciw żółtego, zielony naprzeciw niebieskiego,
+czerwony naprzeciw pomarańczowego, a przy białym na górze i zielonym z przodu czerwony jest **po prawej**.
+
+## Budowanie środków
+
+1. Ułóż biały środek (blok 2×2) na jednej ścianie.
+2. Ułóż żółty środek na przeciwnej ścianie.
+3. Zbuduj cztery boczne środki. Przenoś elementy między ścianami szerokimi ruchami, a potem przywróć ścianę na miejsce:
+
+<AlgPlayer alg="Rw U Rw'" size={4} title="Wynieś element środka do góry" />
+<AlgPlayer alg="Rw U2 Rw'" size={4} title="Przenieś element środka na drugą stronę" />
+
+> Wskazówka: buduj każdy środek jako dwa paski 1×2, a potem połącz paski.

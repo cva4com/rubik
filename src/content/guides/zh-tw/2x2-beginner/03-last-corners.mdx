@@ -1,0 +1,30 @@
+---
+title: 最後的角塊
+description: 用一個公式把頂層角塊歸位，完成二階魔術方塊。
+puzzle: 2x2
+level: beginner
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 9d81afb96ab65e09
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+頂面已經全黃，但角塊的位置可能不對。看看頂層的四個側面。
+
+## 某個側面有兩個角塊顏色相同
+
+如果某個側面有兩個相同的顏色（「車燈」），把這一面放在**後面**，然後做：
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" />
+
+## 沒有任何側面顏色相同
+
+從任意一面做一次上面的公式。現在會有一個側面顏色相同——再按上面的情況做。
+最後轉動頂層（`U`）直到魔術方塊還原。恭喜，你還原了二階魔術方塊！
+
+> 下一步：試試 [Ortega 法](../../2x2-ortega/)，速度會快很多。

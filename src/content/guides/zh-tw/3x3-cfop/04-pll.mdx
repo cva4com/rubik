@@ -1,0 +1,31 @@
+---
+title: 兩步 PLL
+description: 讓頂層歸位：先角塊，後稜塊。
+puzzle: 3x3
+level: advanced
+order: 4
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 087335c6170fb01e
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+完整 PLL 有 21 個公式。兩步 PLL 只需 6 個：先角塊，後稜塊。
+
+## 1. 角塊
+
+<AlgPlayer alg="R' F R' B2 R F' R' B2 R2" expect="top-oriented" title="車燈在後（A perm）" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" expect="top-oriented" title="沒有車燈（Y perm）" />
+
+## 2. 稜塊
+
+<AlgPlayer alg="R U' R U R U R U' R' U' R2" expect="top-oriented" title="Ua" />
+<AlgPlayer alg="R2 U R U R' U' R' U' R' U R'" expect="top-oriented" title="Ub" />
+<AlgPlayer alg="M2 U M2 U2 M2 U M2" expect="top-oriented" title="H" />
+<AlgPlayer alg="M' U M2 U M2 U M' U2 M2" expect="top-oriented" title="Z" />
+
+全部 21 個都在 [PLL 公式庫](../../../algorithms/pll/)中。掌握完整 OLL 和 PLL 後，高手的平均成績在 12 秒以內。

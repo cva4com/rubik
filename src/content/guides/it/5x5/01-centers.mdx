@@ -1,0 +1,33 @@
+---
+title: Centri
+description: Costruisci i sei centri 3×3 del 5×5.
+puzzle: 5x5
+method: reduction
+level: intermediate
+order: 1
+courseTitle: 5×5 (riduzione)
+courseSummary: >-
+  Centri, terne di spigoli, poi risolvilo come un 3×3, con una parità da
+  correggere.
+minutes: 120
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 68c674933b77b057
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Il 5×5 usa la stessa idea di riduzione del [4×4](../../4x4/). A differenza del 4×4 ha centri fissi, quindi
+lo schema di colori è dato dall'adesivo centrale di ogni faccia.
+
+## Costruire i centri
+
+Costruisci ogni centro 3×3 a partire da barre da tre. Inizia dal bianco, poi il giallo, poi i quattro lati:
+
+<AlgPlayer alg="Rw U Rw'" size={5} title="Portare su una barra di centro" />
+<AlgPlayer alg="Rw U2 Rw'" size={5} title="Portare una barra di centro dall'altra parte" />
+
+> Consiglio: gli ultimi due centri sono i più difficili; usa solo mosse che non rompono quelli già fatti (tipo `Rw U2 Rw'`).

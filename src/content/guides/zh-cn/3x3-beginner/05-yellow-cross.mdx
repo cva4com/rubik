@@ -1,0 +1,25 @@
+---
+title: 黄色十字
+description: 用一个公式在顶面做出黄色十字。
+puzzle: 3x3
+level: beginner
+order: 5
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 1ee57792c45ad47f
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+只看顶面的棱块和中心的黄色贴纸。你会看到一个点、一个 L 形、一条线或一个十字。
+
+使用这个公式。它不会打乱前两层：
+
+<AlgPlayer alg="F R U R' U' F'" expect="f2l" />
+
+- **一条线：** 横着放，做公式——得到十字。
+- **L 形：** 把 L 放在左后方（像时钟指向 9:00），做公式——得到一条线。
+- **一个点：** 做公式，会得到 L 形或一条线。

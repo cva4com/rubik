@@ -1,0 +1,118 @@
+---
+/** Trang Liên hệ (T33, AC-38): qua GitHub Issues / Discussions, không có form máy chủ, không lộ email. */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { LOCALES, localizePath, t, type Locale, type UiKey } from '../../../i18n';
+import community from '../../../data/community.json';
+
+export function getStaticPaths() {
+  return LOCALES.map((l) => ({ params: { lang: l.code } }));
+}
+const locale = Astro.params.lang as Locale;
+const repoUrl = `https://github.com/${community.repo}`;
+const ways: { icon: string; title: UiKey; body: UiKey; href: string; cta: UiKey }[] = [
+  {
+    icon: '🐞',
+    title: 'contact.bug.title',
+    body: 'contact.bug.body',
+    href: `${repoUrl}/issues/new`,
+    cta: 'contact.bug.cta',
+  },
+  {
+    icon: '🌐',
+    title: 'contact.translation.title',
+    body: 'contact.translation.body',
+    href: `${repoUrl}/issues/new?labels=translation`,
+    cta: 'contact.translation.cta',
+  },
+  {
+    icon: '💬',
+    title: 'contact.question.title',
+    body: 'contact.question.body',
+    href: community.discussionsUrl,
+    cta: 'contact.question.cta',
+  },
+];
+---
+
+<BaseLayout locale={locale} title={t(locale, 'contact.title')} description={t(locale, 'contact.lead')} path="contact/">
+  <main class="container page">
+    <h1>{t(locale, 'contact.title')}</h1>
+    <p class="lead">{t(locale, 'contact.lead')}</p>
+    <ul class="ways">
+      {ways.map((w) => (
+        <li>
+          <span class="icon" aria-hidden="true">
+            {w.icon}
+          </span>
+          <h2>{t(locale, w.title)}</h2>
+          <p>{t(locale, w.body)}</p>
+          <a class="btn" href={w.href} target="_blank" rel="noopener">
+            {t(locale, w.cta)} ↗
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="muted">
+      {t(locale, 'contact.privacy')} <a href={localizePath(locale, 'legal/privacy/')}>{t(locale, 'footer.privacy')}</a>
+    </p>
+  </main>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-8);
+    display: grid;
+    gap: var(--space-4);
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+  }
+  .lead {
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    max-width: 62ch;
+  }
+  .ways {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-4);
+  }
+  .ways li {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    padding: var(--space-5);
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  .icon {
+    font-size: 28px;
+  }
+  .ways h2 {
+    font-size: var(--text-lg);
+  }
+  .ways p {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .btn {
+    justify-self: start;
+    font-weight: 800;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    text-decoration: none;
+    box-shadow: var(--shadow-hard);
+  }
+  .muted {
+    color: var(--color-text-muted);
+  }
+  .muted a {
+    color: var(--color-text);
+  }
+</style>

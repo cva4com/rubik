@@ -1,0 +1,27 @@
+---
+title: Emparelhar arestas
+description: Junte as 24 peças de aresta em 12 pares.
+puzzle: 4x4
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 89b2f978e756a847
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Cada aresta do 3×3 agora são duas peças no 4×4. Junte-as em pares sem desmontar os centros.
+
+A ideia: leve duas peças de aresta iguais para a esquerda e a direita da camada da frente, una-as com um movimento largo (`Uw`),
+troque o par por uma aresta sem par e desfaça o movimento largo.
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={4} title="Emparelhar e trocar (estilo 3-2-3)" />
+
+Quando restarem só duas arestas sem par, segure-as na frente à esquerda e na frente à direita e use a mesma ideia.
+Se no fim um par estiver **invertido**, use o algoritmo de inversão:
+
+<AlgPlayer alg="Dw R F' U R' F Dw'" size={4} title="Últimas duas arestas" />

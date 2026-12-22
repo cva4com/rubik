@@ -1,0 +1,44 @@
+---
+title: Lapisan pertama
+description: >-
+  Selesaikan satu lapisan penuh: empat sudut putih yang warna sampingnya juga
+  saling cocok.
+puzzle: 2x2
+method: beginner
+level: beginner
+order: 1
+courseTitle: 2×2 untuk pemula
+courseSummary: Tiga langkah singkat dan hanya dua algoritma. Puzzle yang pas untuk memulai.
+minutes: 20
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 59b9aedc61c87491
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Kubus 2×2 hanya punya sudut, jadi ini kubus paling mudah untuk memulai. Kita menyelesaikannya dalam tiga langkah:
+lapisan pertama, lalu sisi atas, lalu sudut-sudut terakhir.
+
+## Pilih satu warna
+
+Pilih putih. Pegang kubus dengan satu sudut putih di bawah dan biarkan tetap di sana.
+Tujuannya: keempat sudut putih ada di bawah, dengan warna samping yang saling cocok.
+
+## Memasukkan sudut dari atas
+
+Cari sudut putih di lapisan atas. Putar sisi atas (`U`) sampai sudut itu berada **tepat di atas tempatnya**,
+di depan kanan. Lalu ulangi gerakan pendek ini sampai sudut turun ke tempatnya dengan putih menghadap ke bawah:
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" size={2} expect="solved" />
+
+Kadang kamu perlu mengulanginya tiga atau lima kali. Itu wajar — terus saja sampai
+sudutnya selesai. Sudut yang sudah terpasang tidak akan rusak selama kamu hanya memasukkan di depan kanan.
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" size={2} expect="solved" />
+
+> Tips: sudut putih tersangkut di bawah di tempat yang salah? Taruh di depan kanan dan lakukan `R U R' U'`
+> sekali. Sudut itu naik ke atas dan bisa kamu masukkan seperti biasa.

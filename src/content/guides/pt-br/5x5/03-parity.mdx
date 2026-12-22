@@ -1,0 +1,22 @@
+---
+title: Resolver como 3×3 e corrigir a paridade
+description: Termine o 5×5 reduzido como um 3×3 e corrija a paridade de aresta.
+puzzle: 5x5
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: ec00f727e623b438
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Resolva o cubo com movimentos externos como um 3×3. Como os centros são fixos, o 5×5 não tem paridade de PLL, mas
+a **última aresta** pode acabar com as duas asas trocadas (paridade de aresta). Segure essa aresta na frente à esquerda e use:
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={5} title="Paridade de aresta" />
+
+Depois junte a aresta de novo e termine como um 3×3.

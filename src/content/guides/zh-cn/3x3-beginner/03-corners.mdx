@@ -1,0 +1,31 @@
+---
+title: 白色角块
+description: 插入四个白色角块，完成第一层。
+puzzle: 3x3
+level: beginner
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 0780566d27fa2f40
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+保持白色十字在底部。在顶层找一个带白色的角块。
+
+转动顶层，直到角块位于**它的目标位置正上方**——也就是它另外两种颜色的中心块之间——
+并让这个位置处在**前右方**。然后重复 `R U R' U'`，直到角块还原：
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" expect="solved" />
+
+可能需要重复 3 次或 5 次：
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" expect="solved" />
+
+如果白色角块在底层但位置不对或方向扭转，把它放到前右方，做一次
+`R U R' U'` 把它带到顶层。
+
+四个角块都插入后，整个白色层就完成了，每个侧面也会有一排颜色相同的块。

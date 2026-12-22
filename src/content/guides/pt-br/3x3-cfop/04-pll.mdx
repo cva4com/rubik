@@ -1,0 +1,31 @@
+---
+title: PLL em duas etapas
+description: 'Coloque a última camada no lugar: primeiro cantos, depois arestas.'
+puzzle: 3x3
+level: advanced
+order: 4
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 087335c6170fb01e
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+O PLL completo tem 21 algoritmos. O PLL em duas etapas precisa de só 6: primeiro os cantos, depois as arestas.
+
+## 1. Cantos
+
+<AlgPlayer alg="R' F R' B2 R F' R' B2 R2" expect="top-oriented" title="Faróis atrás (A perm)" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" expect="top-oriented" title="Sem faróis (Y perm)" />
+
+## 2. Arestas
+
+<AlgPlayer alg="R U' R U R U R U' R' U' R2" expect="top-oriented" title="Ua" />
+<AlgPlayer alg="R2 U R U R' U' R' U' R' U R'" expect="top-oriented" title="Ub" />
+<AlgPlayer alg="M2 U M2 U2 M2 U M2" expect="top-oriented" title="H" />
+<AlgPlayer alg="M' U M2 U M2 U M' U2 M2" expect="top-oriented" title="Z" />
+
+Os 21 estão na [biblioteca de PLL](../../../algorithms/pll/). Com OLL e PLL completos, bons cubistas têm média abaixo de 12 segundos.

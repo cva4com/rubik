@@ -1,0 +1,29 @@
+---
+title: Menyelesaikan sisi atas
+description: 'Buat seluruh sisi atas berwarna sama dengan satu algoritma, yaitu Sune.'
+puzzle: 2x2
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: e5676a5c3e24aa17
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Balik kubus sehingga lapisan putih yang sudah jadi ada di bawah. Sekarang buat seluruh sisi atas menjadi kuning.
+
+## Sune
+
+Hitung stiker kuning di atas:
+
+- **Satu stiker kuning di atas:** pegang kubus dengan sudut itu di depan kiri, lalu lakukan Sune.
+- **Nol atau dua:** taruh stiker kuning di **sisi kiri** sudut depan kiri, lalu lakukan Sune.
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" />
+
+Setelah setiap Sune, lihat lagi sisi atas dan ulangi. Paling banyak tiga kali Sune, seluruh sisi atas menjadi kuning,
+dan lapisan bawah tetap selesai.

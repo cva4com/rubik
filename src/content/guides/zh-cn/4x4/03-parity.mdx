@@ -1,0 +1,32 @@
+---
+title: 按三阶还原并处理奇偶校验
+description: 用三阶的转法还原降阶后的魔方，并处理四阶的两种奇偶校验。
+puzzle: 4x4
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 1ca5dbd88b1b427d
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+现在只用外层转动（`R U F L D B`），按三阶还原。可能出现两种三阶上不可能出现的情况——
+这就是**奇偶校验**。
+
+## OLL 奇偶：一个棱块翻转
+
+做黄色十字时，可能会看到奇数个翻转的棱块。把翻转的那一对放在前面，然后做：
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={4} expect="f2l" title="OLL 奇偶" />
+
+## PLL 奇偶：两个棱块互换
+
+最后，两个相对的棱块可能互换了。把它们放在前面和后面，然后做：
+
+<AlgPlayer alg="2R2 U2 2R2 Uw2 2R2 Uw2" size={4} title="PLL 奇偶" />
+
+然后按三阶完成还原。

@@ -1,0 +1,25 @@
+---
+title: Sisi kuning
+description: Buat seluruh sisi atas kuning dengan Sune.
+puzzle: 3x3
+level: beginner
+order: 6
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 88ffd55e2350945f
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Sekarang putar sudut-sudut kuning agar seluruh sisi atas berwarna kuning. Kamu butuh satu algoritma, **Sune**:
+
+<AlgPlayer alg="R U R' U R U2 R'" expect="f2l" />
+
+- **Satu sudut kuning di atas** ("ikan"): taruh sudut itu di depan kiri, lakukan Sune.
+- **Tidak ada sudut kuning di atas:** taruh stiker kuning di sisi kiri sudut depan kiri, lakukan Sune.
+- **Dua sudut kuning:** taruh stiker kuning di bagian depan sudut depan kiri, lakukan Sune.
+
+Ulangi sampai sisinya kuning. Dua lapisan pertama selalu tetap selesai.

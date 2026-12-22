@@ -1,0 +1,32 @@
+---
+title: Mempermutasi kedua lapisan (PBL)
+description: Tempatkan sudut atas dan bawah sekaligus.
+puzzle: 2x2
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: fa2d9ec98f366713
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Sekarang kedua sisi sudah jadi. Lihat setiap lapisan: apakah ada sisi dengan dua warna sama ("batang") atau tidak ada sama sekali ("diagonal")?
+
+### Hanya lapisan atas yang perlu diperbaiki
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" title="Atas: tukar bersebelahan" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" size={2} expect="top-oriented" title="Atas: tukar diagonal" />
+
+Jika hanya lapisan bawah yang perlu diperbaiki, balik kubus (`x2`) dan gunakan algoritma yang sama.
+
+### Kedua lapisan perlu diperbaiki
+
+<AlgPlayer alg="R2 F2 R2" size={2} title="Diagonal + diagonal" />
+<AlgPlayer alg="R2 U' B2 U2 R2 U' R2" size={2} title="Batang + batang" />
+<AlgPlayer alg="R U' R F2 R' U R'" size={2} title="Batang di atas + diagonal di bawah" />
+
+Akhiri dengan memutar lapisan atas atau bawah. Dengan latihan, solve Ortega bisa di bawah 10 detik.

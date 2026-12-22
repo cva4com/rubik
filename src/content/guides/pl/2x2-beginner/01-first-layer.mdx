@@ -1,0 +1,44 @@
+---
+title: Pierwsza warstwa
+description: >-
+  Ułóż całą warstwę: cztery białe narożniki, które pasują do siebie także po
+  bokach.
+puzzle: 2x2
+method: beginner
+level: beginner
+order: 1
+courseTitle: 2×2 dla początkujących
+courseSummary: Trzy krótkie kroki i tylko dwa algorytmy. Idealna łamigłówka na początek.
+minutes: 20
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 59b9aedc61c87491
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Kostka 2×2 ma tylko narożniki, więc to najłatwiejsza kostka na start. Układamy ją w trzech krokach:
+pierwsza warstwa, potem górna ściana, na koniec ostatnie narożniki.
+
+## Wybierz kolor
+
+Wybierz biały. Trzymaj kostkę tak, by jeden biały narożnik był na dole, i zostaw go tam.
+Cel: wszystkie cztery białe narożniki na dole, z bocznymi kolorami pasującymi do siebie.
+
+## Wstawianie narożnika z góry
+
+Znajdź biały narożnik w górnej warstwie. Obracaj górę (`U`), aż narożnik znajdzie się **nad swoim miejscem**,
+z przodu po prawej. Potem powtarzaj ten krótki ruch, aż narożnik zejdzie na miejsce białym w dół:
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" size={2} expect="solved" />
+
+Czasem trzeba go powtórzyć trzy albo pięć razy. To normalne — powtarzaj, aż
+narożnik będzie ułożony. Nie zepsujesz już ułożonych narożników, jeśli wstawiasz tylko z przodu po prawej.
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" size={2} expect="solved" />
+
+> Wskazówka: biały narożnik utknął na dole w złym miejscu? Ustaw go z przodu po prawej i zrób raz `R U R' U'`.
+> Wyskoczy na górę i wstawisz go jak zwykle.

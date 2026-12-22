@@ -1,0 +1,33 @@
+---
+title: Środki
+description: Zbuduj sześć środków 3×3 kostki 5×5.
+puzzle: 5x5
+method: reduction
+level: intermediate
+order: 1
+courseTitle: 5×5 (redukcja)
+courseSummary: >-
+  Środki, trójki krawędzi, potem ułożenie jak 3×3 — z jedną parzystością do
+  naprawy.
+minutes: 120
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 68c674933b77b057
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Kostka 5×5 korzysta z tego samego pomysłu redukcji co [4×4](../../4x4/). W przeciwieństwie do 4×4 ma stałe środki, więc
+schemat kolorów wyznacza środkowa naklejka każdej ściany.
+
+## Budowanie środków
+
+Buduj każdy środek 3×3 z trzyelementowych pasków. Zacznij od białego, potem żółty, potem cztery boki:
+
+<AlgPlayer alg="Rw U Rw'" size={5} title="Wynieś pasek środka do góry" />
+<AlgPlayer alg="Rw U2 Rw'" size={5} title="Przenieś pasek środka na drugą stronę" />
+
+> Wskazówka: dwa ostatnie środki są najtrudniejsze — używaj tylko ruchów, które nie psują gotowych (w stylu `Rw U2 Rw'`).

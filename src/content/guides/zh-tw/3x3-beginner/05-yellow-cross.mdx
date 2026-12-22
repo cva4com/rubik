@@ -1,0 +1,25 @@
+---
+title: 黃色十字
+description: 用一個公式在頂面做出黃色十字。
+puzzle: 3x3
+level: beginner
+order: 5
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 1ee57792c45ad47f
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+只看頂面的稜塊和中心的黃色貼紙。你會看到一個點、一個 L 形、一條線或一個十字。
+
+使用這個公式。它不會打亂前兩層：
+
+<AlgPlayer alg="F R U R' U' F'" expect="f2l" />
+
+- **一條線：** 橫著放，做公式——得到十字。
+- **L 形：** 把 L 放在左後方（像時鐘指向 9:00），做公式——得到一條線。
+- **一個點：** 做公式，會得到 L 形或一條線。

@@ -1,0 +1,94 @@
+---
+/** Trang Cộng đồng (T32, AC-35): dẫn tới GitHub Discussions; không có tài khoản trên Rubik A4 (AC-2). */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { LOCALES, t, type Locale, type UiKey } from '../../../i18n';
+import community from '../../../data/community.json';
+
+export function getStaticPaths() {
+  return LOCALES.map((l) => ({ params: { lang: l.code } }));
+}
+const locale = Astro.params.lang as Locale;
+const cats: [string, UiKey][] = [
+  ['q-a', 'community.cat.qa'],
+  ['show-and-tell', 'community.cat.show'],
+  ['ideas', 'community.cat.ideas'],
+  ['comments', 'community.cat.comments'],
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={t(locale, 'community.title')}
+  description={t(locale, 'community.lead')}
+  path="community/"
+>
+  <main class="container page">
+    <h1>{t(locale, 'community.title')}</h1>
+    <p class="lead">{t(locale, 'community.lead')}</p>
+    <p>
+      <a class="btn" href={community.discussionsUrl} target="_blank" rel="noopener">
+        💬 {t(locale, 'community.open')} ↗
+      </a>
+    </p>
+    <ul class="cats">
+      {cats.map(([slug, key]) => (
+        <li>
+          <a href={`${community.discussionsUrl}/categories/${slug}`} target="_blank" rel="noopener">
+            {t(locale, key)}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="muted">{t(locale, 'community.rules')}</p>
+    <p class="muted small">{t(locale, 'community.privacy')}</p>
+  </main>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-8);
+    display: grid;
+    gap: var(--space-4);
+    max-width: 760px;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+  }
+  .lead {
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+  .btn {
+    display: inline-block;
+    font-weight: 800;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    text-decoration: none;
+    box-shadow: var(--shadow-hard);
+  }
+  .cats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .cats a {
+    display: block;
+    padding: 12px 16px;
+    border: var(--border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .muted {
+    color: var(--color-text-muted);
+  }
+  .small {
+    font-size: var(--text-xs);
+  }
+</style>

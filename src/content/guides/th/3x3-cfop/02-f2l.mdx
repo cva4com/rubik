@@ -1,0 +1,27 @@
+---
+title: F2L
+description: จับคู่มุมกับขอบของมัน แล้วใส่ทั้งคู่ลงช่องพร้อมกัน
+puzzle: 3x3
+level: advanced
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 8c58d05a2dbbd6ec
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+F2L แทนขั้นที่ 2 และ 3 ของวิธีผู้เริ่มต้น: คุณใส่ **มุมและขอบของมันพร้อมกัน** เป็นคู่
+มี 41 กรณี แต่ส่วนใหญ่แก้ได้ตามสัญชาตญาณด้วยการใส่พื้นฐานสามแบบ
+
+## การใส่พื้นฐานสามแบบ
+
+<AlgPlayer alg="R U R'" setup="R U' R'" expect="solved" title="คู่พร้อมแล้ว ขอบอยู่ด้านหลัง" />
+<AlgPlayer alg="U R U' R'" setup="R U R' U'" expect="solved" title="คู่แยกกัน มุมอยู่ด้านบน" />
+<AlgPlayer alg="F' U' F" setup="F' U F" expect="solved" title="ใส่แบบสะท้อนจากด้านหน้า" />
+
+กรณีอื่นทั้งหมดคือการ **สร้างคู่** (มุมกับขอบอยู่ติดกันโดยสีตรงกัน) แล้ว
+ใช้หนึ่งในวิธีใส่เหล่านี้ เมื่อพร้อมแล้ว ดู [41 กรณีของ F2L](../../../algorithms/f2l/) ได้ในคลังสูตร

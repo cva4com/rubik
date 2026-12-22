@@ -1,0 +1,31 @@
+---
+title: 中心
+description: 拼出五阶的六个 3×3 中心。
+puzzle: 5x5
+method: reduction
+level: intermediate
+order: 1
+courseTitle: 五阶（降阶法）
+courseSummary: 中心、三连棱块，然后按三阶还原——只需处理一种奇偶校验。
+minutes: 120
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 68c674933b77b057
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+五阶使用和[四阶](../../4x4/)相同的降阶思路。与四阶不同，它有固定的中心块，所以
+配色由每个面正中间的贴纸决定。
+
+## 拼中心
+
+用三块一条的条拼出每个 3×3 中心。先拼白色，再拼黄色，最后是四个侧面：
+
+<AlgPlayer alg="Rw U Rw'" size={5} title="把中心条带到顶面" />
+<AlgPlayer alg="Rw U2 Rw'" size={5} title="把中心条移到另一侧" />
+
+> 提示：最后两个中心最难——只用不会打乱已完成中心的转法（类似 `Rw U2 Rw'`）。

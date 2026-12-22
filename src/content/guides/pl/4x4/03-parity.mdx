@@ -1,0 +1,32 @@
+---
+title: Ułóż jak 3×3 i napraw parzystość
+description: Ułóż zredukowaną kostkę ruchami 3×3 i napraw dwie parzystości 4×4.
+puzzle: 4x4
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 1ca5dbd88b1b427d
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Teraz używaj tylko ruchów zewnętrznych (`R U F L D B`) i układaj kostkę jak 3×3. Mogą pojawić się dwie sytuacje niemożliwe na 3×3 —
+to **parzystości**.
+
+## Parzystość OLL: jedna krawędź odwrócona
+
+Przy żółtym krzyżu możesz zobaczyć nieparzystą liczbę odwróconych krawędzi. Trzymaj odwróconą parę z przodu i wykonaj:
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={4} expect="f2l" title="Parzystość OLL" />
+
+## Parzystość PLL: dwie krawędzie zamienione
+
+Na końcu dwie przeciwległe krawędzie mogą być zamienione. Trzymaj je z przodu i z tyłu i wykonaj:
+
+<AlgPlayer alg="2R2 U2 2R2 Uw2 2R2 Uw2" size={4} title="Parzystość PLL" />
+
+Potem dokończ kostkę jak 3×3.

@@ -1,0 +1,44 @@
+---
+title: Primo strato
+description: >-
+  Costruisci uno strato completo: quattro angoli bianchi che combaciano anche
+  sui lati.
+puzzle: 2x2
+method: beginner
+level: beginner
+order: 1
+courseTitle: 2×2 per principianti
+courseSummary: Tre passaggi brevi e solo due algoritmi. Il rompicapo perfetto per iniziare.
+minutes: 20
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 59b9aedc61c87491
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Il 2×2 ha solo angoli, quindi è il cubo più facile per iniziare. Lo risolviamo in tre passaggi:
+il primo strato, poi la faccia superiore, poi gli ultimi angoli.
+
+## Scegli un colore
+
+Scegli il bianco. Tieni il cubo con un angolo bianco in basso e lascialo lì.
+L'obiettivo: portare in basso tutti e quattro gli angoli bianchi, con i colori laterali che combaciano tra loro.
+
+## Inserire un angolo dall'alto
+
+Trova un angolo bianco nello strato superiore. Gira la faccia superiore (`U`) finché l'angolo è **sopra il suo posto**,
+davanti a destra. Poi ripeti questa breve mossa finché l'angolo scende al suo posto con il bianco verso il basso:
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" size={2} expect="solved" />
+
+A volte dovrai ripeterla tre o cinque volte. È normale: continua finché
+l'angolo è risolto. Non romperai mai gli angoli già sistemati finché inserisci solo davanti a destra.
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" size={2} expect="solved" />
+
+> Consiglio: un angolo bianco bloccato in basso nel posto sbagliato? Mettilo davanti a destra e fai `R U R' U'`
+> una volta. Sale in alto e puoi inserirlo come al solito.

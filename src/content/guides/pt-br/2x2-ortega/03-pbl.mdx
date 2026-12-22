@@ -1,0 +1,32 @@
+---
+title: Permutar as duas camadas (PBL)
+description: Coloque os cantos de cima e de baixo no lugar ao mesmo tempo.
+puzzle: 2x2
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: fa2d9ec98f366713
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Agora as duas faces estão prontas. Olhe cada camada: há um lado com duas cores iguais ("barra") ou nenhum ("diagonal")?
+
+### Só a camada de cima precisa de ajuste
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" title="Cima: troca adjacente" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" size={2} expect="top-oriented" title="Cima: troca diagonal" />
+
+Se só a de baixo precisar de ajuste, vire o cubo (`x2`) e use os mesmos algoritmos.
+
+### As duas camadas precisam de ajuste
+
+<AlgPlayer alg="R2 F2 R2" size={2} title="Diagonal + diagonal" />
+<AlgPlayer alg="R2 U' B2 U2 R2 U' R2" size={2} title="Barra + barra" />
+<AlgPlayer alg="R U' R F2 R' U R'" size={2} title="Barra em cima + diagonal embaixo" />
+
+Termine com um giro da camada de cima ou de baixo. Com prática, as resoluções com Ortega ficam abaixo de 10 segundos.

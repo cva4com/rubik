@@ -1,0 +1,32 @@
+---
+title: Permutare entrambi gli strati (PBL)
+description: Sistema contemporaneamente gli angoli superiori e inferiori.
+puzzle: 2x2
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: fa2d9ec98f366713
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Ora entrambe le facce sono fatte. Guarda ogni strato: c'è un lato con due colori uguali («barra») oppure nessuno («diagonale»)?
+
+### Va sistemato solo lo strato superiore
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" title="Sopra: scambio adiacente" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" size={2} expect="top-oriented" title="Sopra: scambio diagonale" />
+
+Se va sistemato solo lo strato inferiore, capovolgi il cubo (`x2`) e usa gli stessi algoritmi.
+
+### Vanno sistemati entrambi gli strati
+
+<AlgPlayer alg="R2 F2 R2" size={2} title="Diagonale + diagonale" />
+<AlgPlayer alg="R2 U' B2 U2 R2 U' R2" size={2} title="Barra + barra" />
+<AlgPlayer alg="R U' R F2 R' U R'" size={2} title="Barra sopra + diagonale sotto" />
+
+Finisci con un giro dello strato superiore o inferiore. Con la pratica le risoluzioni Ortega scendono sotto i 10 secondi.

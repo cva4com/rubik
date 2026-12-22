@@ -1,0 +1,39 @@
+---
+title: Croce bianca
+description: >-
+  Metti i quattro spigoli bianchi intorno al centro bianco, facendoli combaciare
+  con i centri laterali.
+puzzle: 3x3
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: bbac9f2ad16ff102
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Obiettivo: una croce bianca sulla faccia **inferiore**, e l'altro colore di ogni spigolo bianco combacia con il centro accanto.
+Tieni il cubo con il **giallo in alto** e il bianco in basso.
+
+## Caso: lo spigolo bianco è nello strato superiore
+
+Gira la faccia superiore (`U`) finché il colore laterale dello spigolo è sopra il centro dello stesso colore.
+Poi gira quella faccia due volte:
+
+<AlgPlayer alg="F2" setup="F2" expect="solved" />
+
+## Caso: lo spigolo bianco è nello strato centrale
+
+Gira una volta la faccia laterale per portare lo spigolo nello strato superiore (senza rompere gli spigoli già sistemati), poi procedi come sopra.
+
+<AlgPlayer alg="F'" setup="F" expect="solved" />
+
+## Caso: lo spigolo bianco è in basso ma sbagliato
+
+Gira quella faccia due volte (`F2`) per portarlo in alto, poi usa il primo caso.
+
+> Consiglio: non memorizzare questo passaggio. Osserva dove va lo spigolo bianco. Dopo qualche cubo ti verrà naturale.

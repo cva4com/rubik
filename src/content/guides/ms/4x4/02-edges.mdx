@@ -1,0 +1,27 @@
+---
+title: Memasangkan tepi
+description: Gabungkan 24 kepingan tepi menjadi 12 pasangan.
+puzzle: 4x4
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 89b2f978e756a847
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Setiap tepi 3×3 kini terdiri daripada dua kepingan pada 4×4. Pasangkan tanpa merosakkan pusat.
+
+Ideanya: letakkan dua kepingan tepi yang sepadan di kiri dan kanan lapisan hadapan, gabungkan dengan gerakan lebar (`Uw`),
+tukar pasangan itu dengan tepi yang belum berpasangan, kemudian batalkan gerakan lebar.
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={4} title="Pasang dan tukar (gaya 3-2-3)" />
+
+Apabila tinggal dua tepi sahaja yang belum berpasangan, pegangnya di depan kiri dan depan kanan dan gunakan idea yang sama.
+Jika pada akhirnya satu pasangan **terbalik**, gunakan algoritma terbalik:
+
+<AlgPlayer alg="Dw R F' U R' F Dw'" size={4} title="Dua tepi terakhir" />

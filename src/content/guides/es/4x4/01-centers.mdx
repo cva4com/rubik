@@ -1,0 +1,37 @@
+---
+title: Centros
+description: 'Construye los seis centros de 2×2: el primer paso del método de reducción.'
+puzzle: 4x4
+method: reduction
+level: intermediate
+order: 1
+courseTitle: 4×4 (reducción)
+courseSummary: >-
+  Reduce el 4×4 a un 3×3: centros, parejas de aristas, resolverlo como un 3×3 y
+  arreglar la paridad.
+minutes: 60
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: cfb6db12bbd63930
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+El método de **reducción** convierte el 4×4 en un 3×3 grande: construye los centros, empareja las aristas y resuélvelo como un 3×3.
+
+En un 4×4 los centros se pueden mover, así que no hay un esquema de colores fijo. Recuerda: blanco opuesto al amarillo, verde opuesto al azul,
+rojo opuesto al naranja, y con el blanco arriba y el verde delante, el rojo está a la **derecha**.
+
+## Construir los centros
+
+1. Haz el centro blanco (bloque de 2×2) en una cara.
+2. Haz el centro amarillo en la cara opuesta.
+3. Construye los cuatro centros laterales. Mueve piezas entre caras con movimientos dobles y luego devuelve la cara a su sitio:
+
+<AlgPlayer alg="Rw U Rw'" size={4} title="Subir una pieza de centro" />
+<AlgPlayer alg="Rw U2 Rw'" size={4} title="Pasar una pieza de centro al otro lado" />
+
+> Consejo: construye cada centro como dos barras de 1×2 y luego une las barras.

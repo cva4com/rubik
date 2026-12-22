@@ -1,0 +1,35 @@
+---
+title: Orienta la cara superior (OLL)
+description: Siete algoritmos que ponen amarilla la cara superior de una vez.
+puzzle: 2x2
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 7e42eb56f2791b0e
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Cada patrón de arriba tiene su propio algoritmo. La cara inferior no se toca.
+
+### Sune y Anti-Sune (un amarillo arriba)
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" title="Sune" />
+<AlgPlayer alg="R U2 R' U' R U' R'" size={2} expect="f2l" title="Anti-Sune" />
+
+### H y Pi (ningún amarillo arriba)
+
+<AlgPlayer alg="R2 U2 R U2 R2" size={2} expect="f2l" title="H" />
+<AlgPlayer alg="F R U R' U' R U R' U' F'" size={2} expect="f2l" title="Pi" />
+
+### U, T y L (dos amarillos arriba)
+
+<AlgPlayer alg="F R U R' U' F'" size={2} expect="f2l" title="U" />
+<AlgPlayer alg="R U R' U' R' F R F'" size={2} expect="f2l" title="T" />
+<AlgPlayer alg="F R' F' R U R U' R'" size={2} expect="f2l" title="L" />
+
+> Consejo: aprende primero Sune y Anti-Sune. Solo con ellos ya puedes resolver cualquier caso en dos pasos.

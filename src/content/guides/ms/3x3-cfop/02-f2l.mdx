@@ -1,0 +1,27 @@
+---
+title: F2L
+description: Pasangkan bucu dengan tepinya dan masukkan kedua-duanya bersama ke dalam slot.
+puzzle: 3x3
+level: advanced
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 8c58d05a2dbbd6ec
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+F2L menggantikan langkah 2 dan 3 kaedah pemula: anda memasukkan **bucu dan tepinya bersama-sama** sebagai pasangan.
+Terdapat 41 kes, tetapi kebanyakannya diselesaikan secara intuitif dengan tiga cara memasukkan asas.
+
+## Tiga cara memasukkan asas
+
+<AlgPlayer alg="R U R'" setup="R U' R'" expect="solved" title="Pasangan siap, tepi di belakang" />
+<AlgPlayer alg="U R U' R'" setup="R U R' U'" expect="solved" title="Pasangan terpisah, bucu di atas" />
+<AlgPlayer alg="F' U' F" setup="F' U F" expect="solved" title="Masukkan cermin dari hadapan" />
+
+Semua kes lain ialah tentang **membentuk pasangan** (bucu dan tepi bersebelahan dengan warna sepadan) dan kemudian
+menggunakan salah satu cara ini. Apabila sudah bersedia, lihat semua [41 kes F2L](../../../algorithms/f2l/) di perpustakaan.

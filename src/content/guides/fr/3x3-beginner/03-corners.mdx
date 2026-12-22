@@ -1,0 +1,31 @@
+---
+title: Coins blancs
+description: Insérez les quatre coins blancs pour terminer la première couche.
+puzzle: 3x3
+level: beginner
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 0780566d27fa2f40
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Gardez la croix blanche en bas. Trouvez un coin avec du blanc dans la couche du haut.
+
+Tournez le haut jusqu'à ce que le coin soit **au-dessus de sa place** — la place entre les deux centres de ses autres couleurs —
+et tenez cette place **devant à droite**. Répétez ensuite `R U R' U'` jusqu'à ce que le coin soit résolu :
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" expect="solved" />
+
+Il faudra peut-être le répéter 3 ou 5 fois :
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" expect="solved" />
+
+Si un coin blanc est en bas mais au mauvais endroit ou tourné, placez-le devant à droite et faites
+`R U R' U'` une fois pour le remonter.
+
+Avec les quatre coins en place, toute la couche blanche est faite, avec une rangée de couleurs assorties sur chaque côté.

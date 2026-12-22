@@ -1,0 +1,27 @@
+---
+title: F2L
+description: एक कोने को उसके किनारे के साथ जोड़ें और दोनों को एक साथ स्लॉट में डालें।
+puzzle: 3x3
+level: advanced
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 8c58d05a2dbbd6ec
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+F2L शुरुआती विधि के चरण 2 और 3 की जगह लेता है: आप **एक कोना और उसका किनारा एक साथ** जोड़ी के रूप में डालते हैं।
+41 केस हैं, लेकिन ज़्यादातर तीन बुनियादी तरीकों से सहज रूप से हल हो जाते हैं।
+
+## तीन बुनियादी तरीके
+
+<AlgPlayer alg="R U R'" setup="R U' R'" expect="solved" title="जोड़ी तैयार, किनारा पीछे" />
+<AlgPlayer alg="U R U' R'" setup="R U R' U'" expect="solved" title="जोड़ी अलग, कोना ऊपर" />
+<AlgPlayer alg="F' U' F" setup="F' U F" expect="solved" title="सामने से दर्पण-छवि वाला तरीका" />
+
+बाकी सभी केस **जोड़ी बनाने** (कोना और किनारा मिलते रंगों के साथ पास-पास) और फिर
+इनमें से कोई एक तरीका इस्तेमाल करने के बारे में हैं। तैयार होने पर लाइब्रेरी में सभी [41 F2L केस](../../../algorithms/f2l/) देखें।

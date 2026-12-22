@@ -1,0 +1,35 @@
+---
+title: 2룩 OLL
+description: '윗면을 두 단계로 노란색으로 만듭니다. 엣지, 그다음 코너.'
+puzzle: 3x3
+level: advanced
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 6c39cce804fee9c3
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+완전한 OLL은 공식 57개입니다. **2룩 OLL**부터 시작하세요. 노란색 십자에 공식 3개, 코너에 7개입니다.
+
+## 1. 노란색 십자
+
+<AlgPlayer alg="F R U R' U' F'" expect="f2l" title="일자" />
+<AlgPlayer alg="f R U R' U' f'" expect="f2l" title="L자" />
+<AlgPlayer alg="F R U R' U' F' f R U R' U' f'" expect="f2l" title="점" />
+
+## 2. 노란색 코너
+
+<AlgPlayer alg="R U R' U R U2 R'" expect="f2l" title="Sune" />
+<AlgPlayer alg="R U2 R' U' R U' R'" expect="f2l" title="Anti-Sune" />
+<AlgPlayer alg="R U2 R' U' R U R' U' R U' R'" expect="f2l" title="H" />
+<AlgPlayer alg="R U2 R2 U' R2 U' R2 U2 R" expect="f2l" title="Pi" />
+<AlgPlayer alg="R2 D' R U2 R' D R U2 R" expect="f2l" title="헤드라이트" />
+<AlgPlayer alg="r U R' U' r' F R F'" expect="f2l" title="T" />
+<AlgPlayer alg="F' r U R' U' r' F R" expect="f2l" title="나비넥타이" />
+
+57가지 경우는 모두 [OLL 라이브러리](../../../algorithms/oll/)에 있습니다.

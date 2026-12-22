@@ -1,0 +1,35 @@
+---
+title: OLL en deux temps
+description: 'Rendez le dessus jaune en deux étapes : les arêtes, puis les coins.'
+puzzle: 3x3
+level: advanced
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 6c39cce804fee9c3
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+L'OLL complet compte 57 algorithmes. Commencez par l'**OLL en deux temps** : 3 algorithmes pour la croix jaune, puis 7 pour les coins.
+
+## 1. Croix jaune
+
+<AlgPlayer alg="F R U R' U' F'" expect="f2l" title="Ligne" />
+<AlgPlayer alg="f R U R' U' f'" expect="f2l" title="Forme en L" />
+<AlgPlayer alg="F R U R' U' F' f R U R' U' f'" expect="f2l" title="Point" />
+
+## 2. Coins jaunes
+
+<AlgPlayer alg="R U R' U R U2 R'" expect="f2l" title="Sune" />
+<AlgPlayer alg="R U2 R' U' R U' R'" expect="f2l" title="Anti-Sune" />
+<AlgPlayer alg="R U2 R' U' R U R' U' R U' R'" expect="f2l" title="H" />
+<AlgPlayer alg="R U2 R2 U' R2 U' R2 U2 R" expect="f2l" title="Pi" />
+<AlgPlayer alg="R2 D' R U2 R' D R U2 R" expect="f2l" title="Phares" />
+<AlgPlayer alg="r U R' U' r' F R F'" expect="f2l" title="T" />
+<AlgPlayer alg="F' r U R' U' r' F R" expect="f2l" title="Nœud papillon" />
+
+Les 57 cas se trouvent dans la [bibliothèque OLL](../../../algorithms/oll/).

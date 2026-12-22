@@ -1,0 +1,25 @@
+---
+title: 黃色面
+description: 用 Sune 讓整個頂面變黃。
+puzzle: 3x3
+level: beginner
+order: 6
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 88ffd55e2350945f
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+現在扭轉黃色角塊，讓整個頂面變成黃色。你只需要一個公式——**Sune**：
+
+<AlgPlayer alg="R U R' U R U2 R'" expect="f2l" />
+
+- **頂面有一個黃色角塊**（「小魚」）：讓這個角塊位於前左方，做 Sune。
+- **頂面沒有黃色角塊：** 讓一個黃色貼紙位於前左角塊的左側面，做 Sune。
+- **兩個黃色角塊：** 讓一個黃色貼紙位於前左角塊的正面，做 Sune。
+
+重複直到頂面全黃。前兩層每次都保持還原。

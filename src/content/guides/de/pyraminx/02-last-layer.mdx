@@ -1,0 +1,30 @@
+---
+title: Letzte Ebene
+description: Zwei Algorithmen bewegen und kippen die letzten drei Kanten.
+puzzle: pyraminx
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: a7b2f6af3a7acb55
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Ist die untere Ebene fertig, bleiben nur noch drei Kanten oben.
+
+## Drei Kanten im Zyklus
+
+Ist keine Kante gekippt, aber sie sind an falschen Plätzen, tausche sie zyklisch:
+
+<AlgPlayer alg="R U R' U R U R'" puzzle="pyraminx" title="Drei Kanten zyklisch tauschen" />
+<AlgPlayer alg="R' U' R U' R' U' R" puzzle="pyraminx" title="In die andere Richtung" />
+
+## Zwei Kanten gekippt
+
+<AlgPlayer alg="R' L R L'" puzzle="pyraminx" title="Zwei Kanten kippen" />
+
+> Tipp: Gute Pyraminx-Löser planen die erste Ebene in der Inspektion und liegen im Schnitt unter 5 Sekunden.

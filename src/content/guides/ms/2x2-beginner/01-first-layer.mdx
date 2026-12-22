@@ -1,0 +1,46 @@
+---
+title: Lapisan pertama
+description: >-
+  Siapkan satu lapisan penuh: empat bucu putih yang warna sisinya juga sepadan
+  antara satu sama lain.
+puzzle: 2x2
+method: beginner
+level: beginner
+order: 1
+courseTitle: 2×2 untuk pemula
+courseSummary: >-
+  Tiga langkah ringkas dan hanya dua algoritma. Teka-teki yang sesuai untuk
+  bermula.
+minutes: 20
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 59b9aedc61c87491
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Kiub 2×2 hanya ada bucu, jadi ia kiub paling mudah untuk bermula. Kita menyelesaikannya dalam tiga langkah:
+lapisan pertama, kemudian muka atas, dan akhir sekali bucu-bucu terakhir.
+
+## Pilih satu warna
+
+Pilih putih. Pegang kiub dengan satu bucu putih di bawah dan biarkan ia di situ.
+Matlamat anda: keempat-empat bucu putih berada di bawah, dengan warna sisi yang sepadan antara satu sama lain.
+
+## Memasukkan bucu dari atas
+
+Cari bucu putih di lapisan atas. Pusingkan muka atas (`U`) sehingga bucu itu berada **tepat di atas tempatnya**,
+di depan kanan. Kemudian ulang gerakan pendek ini sehingga bucu turun ke tempatnya dengan putih menghala ke bawah:
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" size={2} expect="solved" />
+
+Kadangkala anda perlu mengulanginya tiga atau lima kali. Itu biasa — teruskan sehingga
+bucu itu selesai. Bucu yang sudah dipasang tidak akan rosak selagi anda hanya memasukkan di depan kanan.
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" size={2} expect="solved" />
+
+> Petua: bucu putih tersangkut di bawah di tempat yang salah? Letakkan di depan kanan dan buat `R U R' U'`
+> sekali. Ia akan naik ke atas dan anda boleh memasukkannya seperti biasa.

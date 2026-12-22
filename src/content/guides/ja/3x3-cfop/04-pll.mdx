@@ -1,0 +1,31 @@
+---
+title: 2ルックPLL
+description: 最終段を正しい位置へ。まずコーナー、次にエッジ。
+puzzle: 3x3
+level: advanced
+order: 4
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 087335c6170fb01e
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+フルPLLは21手順です。2ルックPLLならわずか6手順：まずコーナー、次にエッジです。
+
+## 1. コーナー
+
+<AlgPlayer alg="R' F R' B2 R F' R' B2 R2" expect="top-oriented" title="ヘッドライトが奥（A perm）" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" expect="top-oriented" title="ヘッドライトなし（Y perm）" />
+
+## 2. エッジ
+
+<AlgPlayer alg="R U' R U R U R U' R' U' R2" expect="top-oriented" title="Ua" />
+<AlgPlayer alg="R2 U R U R' U' R' U' R' U R'" expect="top-oriented" title="Ub" />
+<AlgPlayer alg="M2 U M2 U2 M2 U M2" expect="top-oriented" title="H" />
+<AlgPlayer alg="M' U M2 U M2 U M' U2 M2" expect="top-oriented" title="Z" />
+
+21手順はすべて[PLLライブラリ](../../../algorithms/pll/)にあります。フルOLLとPLLを使いこなす上級者は平均12秒を切ります。

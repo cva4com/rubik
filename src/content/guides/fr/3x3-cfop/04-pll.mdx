@@ -1,0 +1,31 @@
+---
+title: PLL en deux temps
+description: 'Placez la dernière couche : les coins, puis les arêtes.'
+puzzle: 3x3
+level: advanced
+order: 4
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 087335c6170fb01e
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Le PLL complet compte 21 algorithmes. Le PLL en deux temps n'en demande que 6 : les coins d'abord, puis les arêtes.
+
+## 1. Coins
+
+<AlgPlayer alg="R' F R' B2 R F' R' B2 R2" expect="top-oriented" title="Phares à l'arrière (A perm)" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" expect="top-oriented" title="Pas de phares (Y perm)" />
+
+## 2. Arêtes
+
+<AlgPlayer alg="R U' R U R U R U' R' U' R2" expect="top-oriented" title="Ua" />
+<AlgPlayer alg="R2 U R U R' U' R' U' R' U R'" expect="top-oriented" title="Ub" />
+<AlgPlayer alg="M2 U M2 U2 M2 U M2" expect="top-oriented" title="H" />
+<AlgPlayer alg="M' U M2 U M2 U M' U2 M2" expect="top-oriented" title="Z" />
+
+Les 21 se trouvent dans la [bibliothèque PLL](../../../algorithms/pll/). Avec l'OLL et le PLL complets, les bons cubeurs font une moyenne sous les 12 secondes.

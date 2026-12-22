@@ -1,0 +1,29 @@
+---
+title: 顶面
+description: 只用一个公式（Sune）让整个顶面变成同一种颜色。
+puzzle: 2x2
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: e5676a5c3e24aa17
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+把魔方翻过来，让完成的白色层朝下。现在让整个顶面变成黄色。
+
+## Sune
+
+数一数顶面的黄色贴纸：
+
+- **顶面有一个黄色：** 让这个角块位于前左方，做一次 Sune。
+- **零个或两个：** 让一个黄色贴纸位于前左角块的**左侧面**，做一次 Sune。
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" />
+
+每做完一次 Sune，再看一眼顶面然后重复。最多三次 Sune 顶面就会全黄，
+而底层仍然保持还原。

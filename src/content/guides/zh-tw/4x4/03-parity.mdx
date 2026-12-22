@@ -1,0 +1,32 @@
+---
+title: 按三階還原並處理奇偶校驗
+description: 用三階的轉法還原降階後的魔術方塊，並處理四階的兩種奇偶校驗。
+puzzle: 4x4
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 1ca5dbd88b1b427d
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+現在只用外層轉動（`R U F L D B`），按三階還原。可能出現兩種三階上不可能出現的情況——
+這就是**奇偶校驗**。
+
+## OLL 奇偶：一個稜塊翻轉
+
+做黃色十字時，可能會看到奇數個翻轉的稜塊。把翻轉的那一對放在前面，然後做：
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={4} expect="f2l" title="OLL 奇偶" />
+
+## PLL 奇偶：兩個稜塊互換
+
+最後，兩個相對的稜塊可能互換了。把它們放在前面和後面，然後做：
+
+<AlgPlayer alg="2R2 U2 2R2 Uw2 2R2 Uw2" size={4} title="PLL 奇偶" />
+
+然後按三階完成還原。

@@ -42,7 +42,7 @@ if (!puzzle) {
         <span data-i={i}>{m}</span>
       ))}
     </div>
-    <div class="controls" hidden={Boolean(puzzle)}>
+    <div class="controls" hidden={Boolean(puzzle)} data-pagefind-ignore>
       <button type="button" data-act="reset" aria-label={t(locale, 'alg.reset')} title={t(locale, 'alg.reset')}>
         ⏮
       </button>

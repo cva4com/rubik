@@ -1,0 +1,27 @@
+---
+title: Appariement des arêtes
+description: Réunissez les 24 pièces d'arête en 12 paires.
+puzzle: 4x4
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 89b2f978e756a847
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Chaque arête du 3×3 correspond désormais à deux pièces sur le 4×4. Associez-les sans casser les centres.
+
+L'idée : placez deux pièces d'arête assorties à gauche et à droite de la couche avant, réunissez-les avec un mouvement large (`Uw`),
+échangez la paire contre une arête non appariée, puis annulez le mouvement large.
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={4} title="Associer et remplacer (style 3-2-3)" />
+
+Quand il ne reste que deux arêtes non appariées, placez-les devant à gauche et devant à droite et utilisez la même idée.
+Si, à la fin, une paire est **retournée**, utilisez l'algorithme de retournement :
+
+<AlgPlayer alg="Dw R F' U R' F Dw'" size={4} title="Les deux dernières arêtes" />

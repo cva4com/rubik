@@ -1,0 +1,44 @@
+---
+title: Erste Ebene
+description: >-
+  Baue eine komplette Ebene: vier weiße Ecken, die auch an den Seiten zueinander
+  passen.
+puzzle: 2x2
+method: beginner
+level: beginner
+order: 1
+courseTitle: 2×2 für Einsteiger
+courseSummary: Drei kurze Schritte und nur zwei Algorithmen. Das perfekte erste Puzzle.
+minutes: 20
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 59b9aedc61c87491
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Der 2×2 hat nur Ecken, deshalb ist er der einfachste Würfel für den Anfang. Wir lösen ihn in drei Schritten:
+die erste Ebene, dann die obere Fläche, dann die letzten Ecken.
+
+## Wähle eine Farbe
+
+Nimm Weiß. Halte den Würfel mit einer weißen Ecke unten und lass diese Ecke dort.
+Dein Ziel: alle vier weißen Ecken nach unten bringen, wobei ihre Seitenfarben zueinander passen.
+
+## Eine Ecke von oben einsetzen
+
+Suche eine weiße Ecke in der oberen Ebene. Drehe oben (`U`), bis die Ecke **über ihrem Platz** steht,
+vorne rechts. Wiederhole dann diesen kurzen Zug, bis die Ecke mit Weiß nach unten an ihren Platz fällt:
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" size={2} expect="solved" />
+
+Manchmal musst du ihn drei- oder fünfmal wiederholen. Das ist normal – mach einfach weiter, bis die
+Ecke gelöst ist. Bereits platzierte Ecken gehen nie kaputt, solange du nur vorne rechts einsetzt.
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" size={2} expect="solved" />
+
+> Tipp: Eine weiße Ecke steckt unten am falschen Platz? Halte sie vorne rechts und mache einmal `R U R' U'`.
+> Sie kommt nach oben, und du kannst sie wie gewohnt einsetzen.

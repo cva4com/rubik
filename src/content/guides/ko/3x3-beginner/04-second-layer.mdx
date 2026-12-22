@@ -1,0 +1,30 @@
+---
+title: 가운데 층
+description: 좌우 대칭인 두 공식으로 가운데 층의 엣지 네 개를 넣습니다.
+puzzle: 3x3
+level: beginner
+order: 4
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 9de6861493c2f53d
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+흰색은 계속 아래에 있습니다. 윗층에서 **노란색이 없는** 엣지를 찾습니다.
+
+윗면을 돌려 엣지의 앞쪽 색이 앞쪽 센터와 맞게 합니다. 그리고 엣지의 위쪽 색을 봅니다.
+
+## 엣지가 오른쪽으로 가야 할 때
+
+<AlgPlayer alg="U R U' R' U' F' U F" setup="F' U' F U R U R' U'" expect="solved" />
+
+## 엣지가 왼쪽으로 가야 할 때
+
+<AlgPlayer alg="U' L' U L U F U' F'" setup="F U F' U' L' U' L U" expect="solved" />
+
+엣지가 가운데 층의 엉뚱한 자리에 있거나 뒤집혀 있다면, 윗층의 아무 엣지나 그 자리에 넣어 밀어낸 뒤
+올바르게 다시 넣습니다.

@@ -1,0 +1,25 @@
+---
+title: Gelbes Kreuz
+description: Baue mit einem Algorithmus ein gelbes Kreuz oben.
+puzzle: 3x3
+level: beginner
+order: 5
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 1ee57792c45ad47f
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Schau dir die gelben Aufkleber oben an – nur Kanten und Mitte. Du siehst einen Punkt, ein L, eine Linie oder ein Kreuz.
+
+Nutze diesen Algorithmus. Die ersten beiden Ebenen bleiben dabei gelöst:
+
+<AlgPlayer alg="F R U R' U' F'" expect="f2l" />
+
+- **Linie:** waagerecht halten, Algorithmus ausführen – du bekommst das Kreuz.
+- **L:** das L hinten links halten (wie Uhrzeiger auf 9:00), Algorithmus ausführen – jetzt hast du eine Linie.
+- **Punkt:** Algorithmus ausführen, dann bekommst du ein L oder eine Linie.

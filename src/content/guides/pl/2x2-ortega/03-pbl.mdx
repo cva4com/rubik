@@ -1,0 +1,32 @@
+---
+title: Permutacja obu warstw (PBL)
+description: Ustaw jednocześnie górne i dolne narożniki na miejsca.
+puzzle: 2x2
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: fa2d9ec98f366713
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Obie ściany są gotowe. Spójrz na każdą warstwę: czy jest bok z dwoma takimi samymi kolorami („pasek”), czy żadnego („przekątna”)?
+
+### Do poprawy tylko górna warstwa
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" title="Góra: zamiana sąsiednia" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" size={2} expect="top-oriented" title="Góra: zamiana po przekątnej" />
+
+Jeśli do poprawy jest tylko dół, odwróć kostkę (`x2`) i użyj tych samych algorytmów.
+
+### Do poprawy obie warstwy
+
+<AlgPlayer alg="R2 F2 R2" size={2} title="Przekątna + przekątna" />
+<AlgPlayer alg="R2 U' B2 U2 R2 U' R2" size={2} title="Pasek + pasek" />
+<AlgPlayer alg="R U' R F2 R' U R'" size={2} title="Pasek na górze + przekątna na dole" />
+
+Zakończ obrotem górnej lub dolnej warstwy. Z praktyką ułożenia metodą Ortega schodzą poniżej 10 sekund.

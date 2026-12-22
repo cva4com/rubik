@@ -13,14 +13,30 @@ const videos = resolveLocalized(await getCollection('videos'), locale).sort(
   (a, b) => a.entry.data.order - b.entry.data.order,
 );
 const topics = [...new Set(videos.map((v) => v.entry.data.topic))];
+/**
+ * VideoObject chỉ cho video có ngày đăng (uploadDate là trường bắt buộc của Google). Video chưa có
+ * `publishedAt` vẫn hiện trên trang, chỉ không có dữ liệu có cấu trúc.
+ */
+const jsonLd = videos
+  .filter(({ entry }) => entry.data.publishedAt)
+  .map(({ entry }) => ({
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: entry.data.title,
+    description: entry.data.description,
+    thumbnailUrl: `https://i.ytimg.com/vi/${entry.data.youtubeId}/hqdefault.jpg`,
+    uploadDate: entry.data.publishedAt!.toISOString(),
+    embedUrl: `https://www.youtube-nocookie.com/embed/${entry.data.youtubeId}`,
+    ...(entry.data.durationSec ? { duration: `PT${entry.data.durationSec}S` } : {}),
+  }));
 const dur = (s?: number) => (s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '');
 ---
 
-<BaseLayout locale={locale} title={t(locale, 'videos.title')} path="videos/">
-  <main class="container page">
+<BaseLayout locale={locale} title={t(locale, 'videos.title')} path="videos/" jsonLd={jsonLd}>
+  <main class="container page" data-pagefind-body>
     <h1>{t(locale, 'videos.title')}</h1>
     <p class="lead">{t(locale, 'videos.lead')}</p>
-    <div class="chips" role="group">
+    <div class="chips" role="group" data-pagefind-ignore>
       <button type="button" class="pill" data-topic="" aria-pressed="true">
         {t(locale, 'videos.all')}
       </button>
@@ -51,7 +67,7 @@ const dur = (s?: number) => (s ? `${Math.floor(s / 60)}:${String(s % 60).padStar
             </div>
             <div class="body">
               <span class="tag">{t(locale, `videos.topic.${v.topic}` as UiKey)}</span>
-              <h2>{v.title}</h2>
+              <h2 id={`v-${v.youtubeId}`}>{v.title}</h2>
               <p class="muted">{v.description}</p>
               <p class="muted small">
                 {v.channelUrl ? (

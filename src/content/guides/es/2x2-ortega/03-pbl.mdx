@@ -1,0 +1,32 @@
+---
+title: Permuta ambas capas (PBL)
+description: Coloca a la vez las esquinas de arriba y de abajo.
+puzzle: 2x2
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: fa2d9ec98f366713
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Ahora las dos caras están hechas. Mira cada capa: ¿hay un lado con dos colores iguales («barra») o ninguno («diagonal»)?
+
+### Solo hay que arreglar la capa de arriba
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" title="Arriba: intercambio adyacente" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" size={2} expect="top-oriented" title="Arriba: intercambio diagonal" />
+
+Si solo hay que arreglar la de abajo, da la vuelta al cubo (`x2`) y usa los mismos algoritmos.
+
+### Hay que arreglar las dos capas
+
+<AlgPlayer alg="R2 F2 R2" size={2} title="Diagonal + diagonal" />
+<AlgPlayer alg="R2 U' B2 U2 R2 U' R2" size={2} title="Barra + barra" />
+<AlgPlayer alg="R U' R F2 R' U R'" size={2} title="Barra arriba + diagonal abajo" />
+
+Termina con un giro de la capa superior o inferior. Con práctica, las resoluciones con Ortega bajan de 10 segundos.

@@ -1,0 +1,31 @@
+---
+title: 中心
+description: 拼出五階的六個 3×3 中心。
+puzzle: 5x5
+method: reduction
+level: intermediate
+order: 1
+courseTitle: 五階（降階法）
+courseSummary: 中心、三連稜塊，然後按三階還原——只需處理一種奇偶校驗。
+minutes: 120
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 68c674933b77b057
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+五階使用和[四階](../../4x4/)相同的降階思路。與四階不同，它有固定的中心塊，所以
+配色由每個面正中間的貼紙決定。
+
+## 拼中心
+
+用三塊一條的條拼出每個 3×3 中心。先拼白色，再拼黃色，最後是四個側面：
+
+<AlgPlayer alg="Rw U Rw'" size={5} title="把中心條帶到頂面" />
+<AlgPlayer alg="Rw U2 Rw'" size={5} title="把中心條移到另一側" />
+
+> 提示：最後兩個中心最難——只用不會打亂已完成中心的轉法（類似 `Rw U2 Rw'`）。

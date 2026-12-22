@@ -1,0 +1,27 @@
+---
+title: F2L
+description: 'Associez un coin et son arête, puis insérez-les ensemble dans un emplacement.'
+puzzle: 3x3
+level: advanced
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 8c58d05a2dbbd6ec
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+F2L remplace les étapes 2 et 3 de la méthode débutant : on insère **un coin et son arête ensemble** sous forme de paire.
+Il y a 41 cas, mais la plupart se résolvent intuitivement avec trois insertions de base.
+
+## Trois insertions de base
+
+<AlgPlayer alg="R U R'" setup="R U' R'" expect="solved" title="Paire formée, arête derrière" />
+<AlgPlayer alg="U R U' R'" setup="R U R' U'" expect="solved" title="Paire séparée, coin en haut" />
+<AlgPlayer alg="F' U' F" setup="F' U F" expect="solved" title="Insertion miroir par l'avant" />
+
+Tous les autres cas consistent à **former la paire** (coin et arête côte à côte avec les couleurs assorties), puis
+à utiliser l'une de ces insertions. Quand vous êtes prêt, retrouvez les [41 cas F2L](../../../algorithms/f2l/) dans la bibliothèque.

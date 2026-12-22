@@ -92,7 +92,7 @@
       "reviewed": false
     },
     "notFound.body": {
-      "hash": "ff5a93f1785386b7",
+      "hash": "704da6a6e3094f7d",
       "machine": false,
       "reviewed": false
     },
@@ -1623,6 +1623,401 @@
     },
     "home.read.label": {
       "hash": "52b3304b44cea5e7",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.eyebrow": {
+      "hash": "8ea1f6e6f68ca05d",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.title": {
+      "hash": "eacfa98943ca907f",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.lead": {
+      "hash": "e43608df898bf4b8",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.region": {
+      "hash": "c6c2dfadd621ecca",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.regionAuto": {
+      "hash": "f055a0a2605e9869",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.regionChange": {
+      "hash": "06b936c7439c774e",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.disclosure": {
+      "hash": "7f549f6761f40300",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.details": {
+      "hash": "985a09fd6745d5ab",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.filter.type": {
+      "hash": "96864123d2664c6b",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.filter.brand": {
+      "hash": "bcacfedd8483b189",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.filter.features": {
+      "hash": "9724e7ab02dd91de",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.all": {
+      "hash": "6dcb9bec7a7bc096",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.cat.2x2": {
+      "hash": "3a99cda2c7e2f0a9",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.cat.3x3": {
+      "hash": "fef2351ea70ee15e",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.cat.big": {
+      "hash": "abe9fae41a583f3f",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.cat.other": {
+      "hash": "db9e9e72c14661c8",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.cat.accessory": {
+      "hash": "7db9ad0c5ce44dc7",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.magnetic": {
+      "hash": "b475ae1ae717e09e",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.kids": {
+      "hash": "cd6162a6fd7d8b41",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.seeAll": {
+      "hash": "a0771a68a522e4ee",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.suggested": {
+      "hash": "2a3cfe0cd8e8f5cc",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.specialty": {
+      "hash": "d326c5bb16068342",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.dialogNote": {
+      "hash": "beb758c3040b9e5c",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.close": {
+      "hash": "00ce785949e6e769",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.empty": {
+      "hash": "578e4068780ad63d",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.reset": {
+      "hash": "b44d24afb135d493",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.searchNote": {
+      "hash": "fa79c31c7027d7f5",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.region.amazon-us": {
+      "hash": "884129b7691d98f5",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.region.amazon-pl": {
+      "hash": "ba212052402e626c",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.region.amazon-jp": {
+      "hash": "d3518ab027565281",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.region.amazon-br": {
+      "hash": "ea4dc3b148c9d6dd",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.region.amazon-fr": {
+      "hash": "33da389e078bb8a1",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.region.amazon-de": {
+      "hash": "7951211a07affb7e",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.region.amazon-in": {
+      "hash": "d123265245ea3083",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.region.amazon-es": {
+      "hash": "2da4c3b3ca502156",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.region.amazon-it": {
+      "hash": "94623893a9981ac9",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.region.sea-vn": {
+      "hash": "33cc2ac2fe51e168",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.region.sea-my": {
+      "hash": "9c3dddf3208c2b53",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.region.sea-id": {
+      "hash": "5c5b27edca557af4",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.region.sea-th": {
+      "hash": "b1ec91303945cf65",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.region.cn": {
+      "hash": "4c4505d04d6fc6d6",
+      "machine": false,
+      "reviewed": false
+    },
+    "shop.region.global": {
+      "hash": "becfe15f78f90f70",
+      "machine": false,
+      "reviewed": false
+    },
+    "home.shop.label": {
+      "hash": "8ea1f6e6f68ca05d",
+      "machine": false,
+      "reviewed": false
+    },
+    "home.shop.title": {
+      "hash": "eacfa98943ca907f",
+      "machine": false,
+      "reviewed": false
+    },
+    "home.shop.link": {
+      "hash": "8b4fa2d68e415112",
+      "machine": false,
+      "reviewed": false
+    },
+    "footer.affiliateNote": {
+      "hash": "567642bd44337a2a",
+      "machine": false,
+      "reviewed": false
+    },
+    "search.open": {
+      "hash": "e22933a7c7aecffa",
+      "machine": false,
+      "reviewed": false
+    },
+    "search.title": {
+      "hash": "5f7c3e261c1ce37e",
+      "machine": false,
+      "reviewed": false
+    },
+    "search.close": {
+      "hash": "101ab2ef00f9a24d",
+      "machine": false,
+      "reviewed": false
+    },
+    "search.unavailable": {
+      "hash": "2d984dd7885686a0",
+      "machine": false,
+      "reviewed": false
+    },
+    "comments.title": {
+      "hash": "ccba5317c16afca1",
+      "machine": false,
+      "reviewed": false
+    },
+    "comments.loading": {
+      "hash": "0218a87e247c1b04",
+      "machine": false,
+      "reviewed": false
+    },
+    "comments.notConfigured": {
+      "hash": "ad2ea59096cddbd7",
+      "machine": false,
+      "reviewed": false
+    },
+    "community.title": {
+      "hash": "32de77fdb1693439",
+      "machine": false,
+      "reviewed": false
+    },
+    "community.lead": {
+      "hash": "6c6f06c52fe02d6a",
+      "machine": false,
+      "reviewed": false
+    },
+    "community.open": {
+      "hash": "a06fa9dfb99673a5",
+      "machine": false,
+      "reviewed": false
+    },
+    "community.cat.qa": {
+      "hash": "ba6ddd42380dafcf",
+      "machine": false,
+      "reviewed": false
+    },
+    "community.cat.show": {
+      "hash": "ab1d359617e0c8c4",
+      "machine": false,
+      "reviewed": false
+    },
+    "community.cat.ideas": {
+      "hash": "34f190b9b1b88276",
+      "machine": false,
+      "reviewed": false
+    },
+    "community.cat.comments": {
+      "hash": "f483432176480bb2",
+      "machine": false,
+      "reviewed": false
+    },
+    "community.rules": {
+      "hash": "2f914f3bcfbe04c1",
+      "machine": false,
+      "reviewed": false
+    },
+    "community.privacy": {
+      "hash": "f3259b09a038be7a",
+      "machine": false,
+      "reviewed": false
+    },
+    "notFound.search": {
+      "hash": "39b14cb9740bc279",
+      "machine": false,
+      "reviewed": false
+    },
+    "legal.eyebrow": {
+      "hash": "0ae02b8d704a35fd",
+      "machine": false,
+      "reviewed": false
+    },
+    "legal.updated": {
+      "hash": "1e77af781a8b33e6",
+      "machine": false,
+      "reviewed": false
+    },
+    "legal.template": {
+      "hash": "60c4a7b3c89e5a5c",
+      "machine": false,
+      "reviewed": false
+    },
+    "legal.summary": {
+      "hash": "e68b487dc572b605",
+      "machine": false,
+      "reviewed": false
+    },
+    "contact.title": {
+      "hash": "57ff5c10a25f091b",
+      "machine": false,
+      "reviewed": false
+    },
+    "contact.lead": {
+      "hash": "3f5a824cb3930049",
+      "machine": false,
+      "reviewed": false
+    },
+    "contact.bug.title": {
+      "hash": "440928efb06a32e1",
+      "machine": false,
+      "reviewed": false
+    },
+    "contact.bug.body": {
+      "hash": "069a6444ee821bde",
+      "machine": false,
+      "reviewed": false
+    },
+    "contact.bug.cta": {
+      "hash": "ffe42f3b6aa08fdb",
+      "machine": false,
+      "reviewed": false
+    },
+    "contact.translation.title": {
+      "hash": "6388596066808628",
+      "machine": false,
+      "reviewed": false
+    },
+    "contact.translation.body": {
+      "hash": "c1531d11f0060eef",
+      "machine": false,
+      "reviewed": false
+    },
+    "contact.translation.cta": {
+      "hash": "3d413c9edeadd487",
+      "machine": false,
+      "reviewed": false
+    },
+    "contact.question.title": {
+      "hash": "f718e584b97c24cc",
+      "machine": false,
+      "reviewed": false
+    },
+    "contact.question.body": {
+      "hash": "21ab5b73944693b4",
+      "machine": false,
+      "reviewed": false
+    },
+    "contact.question.cta": {
+      "hash": "46aad941b9b91095",
+      "machine": false,
+      "reviewed": false
+    },
+    "contact.privacy": {
+      "hash": "d10f927c634be652",
       "machine": false,
       "reviewed": false
     }

@@ -1,0 +1,29 @@
+---
+title: Górna ściana
+description: Ułóż całą górną ścianę w jednym kolorze jednym algorytmem — Sune.
+puzzle: 2x2
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: e5676a5c3e24aa17
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Odwróć kostkę tak, by gotowa biała warstwa była na dole. Teraz cała górna ściana ma być żółta.
+
+## Sune
+
+Policz żółte naklejki na górze:
+
+- **Jedna żółta naklejka na górze:** trzymaj kostkę z tym narożnikiem z przodu po lewej i wykonaj Sune.
+- **Zero lub dwie:** ustaw żółtą naklejkę na **lewym boku** narożnika z przodu po lewej i wykonaj Sune.
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" />
+
+Po każdym Sune spójrz znów na górę i powtórz. Po najwyżej trzech Sune cała góra jest żółta,
+a dolna warstwa wciąż jest ułożona.

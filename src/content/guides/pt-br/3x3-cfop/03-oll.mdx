@@ -1,0 +1,35 @@
+---
+title: OLL em duas etapas
+description: 'Deixe o topo amarelo em duas etapas: arestas e depois cantos.'
+puzzle: 3x3
+level: advanced
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 6c39cce804fee9c3
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+O OLL completo tem 57 algoritmos. Comece com o **OLL em duas etapas**: 3 algoritmos para a cruz amarela e depois 7 para os cantos.
+
+## 1. Cruz amarela
+
+<AlgPlayer alg="F R U R' U' F'" expect="f2l" title="Linha" />
+<AlgPlayer alg="f R U R' U' f'" expect="f2l" title="Formato de L" />
+<AlgPlayer alg="F R U R' U' F' f R U R' U' f'" expect="f2l" title="Ponto" />
+
+## 2. Cantos amarelos
+
+<AlgPlayer alg="R U R' U R U2 R'" expect="f2l" title="Sune" />
+<AlgPlayer alg="R U2 R' U' R U' R'" expect="f2l" title="Anti-Sune" />
+<AlgPlayer alg="R U2 R' U' R U R' U' R U' R'" expect="f2l" title="H" />
+<AlgPlayer alg="R U2 R2 U' R2 U' R2 U2 R" expect="f2l" title="Pi" />
+<AlgPlayer alg="R2 D' R U2 R' D R U2 R" expect="f2l" title="Faróis" />
+<AlgPlayer alg="r U R' U' r' F R F'" expect="f2l" title="T" />
+<AlgPlayer alg="F' r U R' U' r' F R" expect="f2l" title="Gravata-borboleta" />
+
+Os 57 casos estão na [biblioteca de OLL](../../../algorithms/oll/).

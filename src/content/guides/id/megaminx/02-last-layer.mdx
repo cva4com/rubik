@@ -1,0 +1,33 @@
+---
+title: Lapisan terakhir
+description: >-
+  Orientasikan dan permutasikan sisi terakhir dengan algoritma 3×3 yang sudah
+  dikenal.
+puzzle: megaminx
+level: advanced
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 801c0554f80b215b
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Sisi terakhir punya lima rusuk dan lima sudut.
+
+## Rusuk: buat bintang
+
+Gunakan algoritma yang sama dengan silang kuning 3×3. Ulangi sampai kelima rusuk atas berwarna kuning:
+
+<AlgPlayer alg="F R U R' U' F'" puzzle="megaminx" title="Orientasi rusuk" />
+
+## Sudut
+
+Putar sisi atas agar sudut yang salah ada di depan kanan, lalu ulangi `R' D' R D` (trik sudut dari metode pemula) sampai
+kuningnya menghadap ke atas. Putar hanya sisi atas untuk membawa sudut salah berikutnya ke sana, lalu ulangi. Bagian lain puzzle
+akan kembali dengan sendirinya setelah semua sudut selesai.
+
+Permutasikan lapisan terakhir dengan ide dari 3×3: lampu depan dan siklus rusuk, diulang sesuai kebutuhan.

@@ -5,6 +5,7 @@
  * - `guides/<khoá>/<bước>/`: một bước, có mục lục, đánh dấu đã học, bài trước / sau.
  */
 import { render } from 'astro:content';
+import Comments from '../../../components/Comments.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import AlgPlayer from '../../../components/AlgPlayer.astro';
 import PuzzleIcon from '../../../components/PuzzleIcon.astro';
@@ -42,11 +43,42 @@ const prev = index > 0 ? course.steps[index - 1] : null;
 const next = index >= 0 && index < course.steps.length - 1 ? course.steps[index + 1] : null;
 const updated = step?.entry.data.updatedDate.toISOString().slice(0, 10);
 const multi = course.steps.length > 1;
+const site = Astro.site ?? new URL(Astro.url.origin);
+const crumbs: [string, string][] = [
+  [t(locale, 'site.name'), ''],
+  [t(locale, 'guides.label'), 'guides/'],
+  [course.title, `guides/${course.slug}/`],
+  ...(step && multi ? [[title, pagePath] as [string, string]] : []),
+];
+const jsonLd = step
+  ? [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: title,
+        description: step.entry.data.description,
+        dateModified: step.entry.data.updatedDate.toISOString(),
+        author: { '@type': 'Organization', name: 'Rubik A4' },
+        publisher: { '@type': 'Organization', name: 'Rubik A4' },
+        inLanguage: step.contentLocale,
+        image: new URL(`${import.meta.env.BASE_URL}og/${locale}/${pagePath.replace(/\/+$/, '')}.jpg`, site).href,
+        mainEntityOfPage: new URL(localizePath(locale, pagePath), site).href,
+      },
+    ]
+  : [];
 ---
 
-<BaseLayout locale={locale} title={title} description={step?.entry.data.description ?? course.summary} path={pagePath}>
-  <main class="container page">
-    <nav class="crumbs" aria-label="breadcrumb">
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={step?.entry.data.description ?? course.summary}
+  path={pagePath}
+  ogType={step ? 'article' : 'website'}
+  jsonLd={jsonLd}
+  breadcrumbs={crumbs}
+>
+  <main class="container page" data-pagefind-body>
+    <nav class="crumbs" aria-label="breadcrumb" data-pagefind-ignore>
       <a href={localizePath(locale, 'guides/')}>{t(locale, 'guides.label')}</a>
       {step && multi && (
         <>
@@ -57,7 +89,7 @@ const multi = course.steps.length > 1;
       )}
     </nav>
     <h1>{step && multi ? `${t(locale, 'guides.step')} ${index + 1} · ${title}` : title}</h1>
-    <p class="badges">
+    <p class="badges" data-pagefind-ignore>
       <span class={`lvl lvl--${course.level}`}>{t(locale, `guides.level.${course.level}` as UiKey)}</span>
       {course.minutes && (
         <span class="badge">
@@ -76,25 +108,29 @@ const multi = course.steps.length > 1;
       )}
     </p>
     {multi && (
-      <span class="bar" data-keys={course.steps.map((s) => stepKey(course.slug, s.step)).join(' ')}>
+      <span
+        class="bar"
+        data-pagefind-ignore
+        data-keys={course.steps.map((s) => stepKey(course.slug, s.step)).join(' ')}
+      >
         <span />
       </span>
     )}
 
     {step?.isFallback && (
-      <p class="notice" role="note">
+      <p class="notice" role="note" data-pagefind-ignore>
         {t(locale, 'content.untranslated')}
       </p>
     )}
     {step?.isMachine && (
-      <p class="notice" role="note">
+      <p class="notice" role="note" data-pagefind-ignore>
         {t(locale, 'content.machineTranslated')}
       </p>
     )}
 
     <div class:list={['layout', { 'layout--single': !multi }]}>
       {multi && (
-        <nav class="toc" aria-label={t(locale, 'guides.contents')}>
+        <nav class="toc" aria-label={t(locale, 'guides.contents')} data-pagefind-ignore>
           <ol>
             {course.steps.map((s, i) => (
               <li>
@@ -131,6 +167,7 @@ const multi = course.steps.length > 1;
             type="button"
             class="btn"
             id="learn"
+            data-pagefind-ignore
             data-key={stepKey(course.slug, step.step)}
             aria-pressed="false"
             data-on={t(locale, 'guides.learned')}
@@ -140,7 +177,7 @@ const multi = course.steps.length > 1;
           </button>
         )}
         {step && multi && (
-          <nav class="pager">
+          <nav class="pager" data-pagefind-ignore>
             {prev ? (
               <a class="btn secondary" href={localizePath(locale, stepPath(course, prev))}>
                 ← {t(locale, 'guides.step')} {index} · {prev.entry.data.title}
@@ -155,6 +192,7 @@ const multi = course.steps.length > 1;
             )}
           </nav>
         )}
+        {step && <Comments locale={locale} />}
       </article>
     </div>
   </main>

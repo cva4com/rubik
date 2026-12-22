@@ -1,0 +1,31 @@
+---
+title: 흰색 코너
+description: 흰색 코너 네 개를 넣어 첫 번째 층을 완성합니다.
+puzzle: 3x3
+level: beginner
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 0780566d27fa2f40
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+흰색 십자는 아래에 둡니다. 윗층에서 흰색이 있는 코너를 찾습니다.
+
+윗면을 돌려 코너를 **들어갈 자리 바로 위**(그 코너의 다른 두 색 센터 사이)로 가져오고,
+그 자리를 **앞쪽 오른쪽**에 둡니다. 그런 다음 코너가 맞춰질 때까지 `R U R' U'`를 반복합니다.
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" expect="solved" />
+
+3번이나 5번 반복해야 할 수도 있습니다.
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" expect="solved" />
+
+흰색 코너가 아래에 있지만 자리가 틀렸거나 돌아가 있다면, 앞쪽 오른쪽에 두고
+`R U R' U'`를 한 번 해서 위로 올립니다.
+
+코너 네 개가 다 들어가면 흰색 층 전체가 완성되고, 각 옆면에도 색이 맞는 줄이 생깁니다.

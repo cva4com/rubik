@@ -1,0 +1,25 @@
+---
+title: Cara amarilla
+description: Pon amarilla toda la cara superior con el Sune.
+puzzle: 3x3
+level: beginner
+order: 6
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 88ffd55e2350945f
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Ahora gira las esquinas amarillas para que toda la parte de arriba sea amarilla. Necesitas un algoritmo, el **Sune**:
+
+<AlgPlayer alg="R U R' U R U2 R'" expect="f2l" />
+
+- **Una esquina amarilla arriba** («pez»): pon esa esquina delante a la izquierda y haz el Sune.
+- **Ninguna esquina amarilla arriba:** pon una pegatina amarilla en el lado izquierdo de la esquina delantera izquierda y haz el Sune.
+- **Dos esquinas amarillas:** pon una pegatina amarilla en el frente de la esquina delantera izquierda y haz el Sune.
+
+Repite hasta que la cara sea amarilla. Las dos primeras capas siguen resueltas cada vez.

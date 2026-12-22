@@ -1,7 +1,10 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { fileURLToPath } from 'node:url';
 import { LOCALES } from './src/i18n/locales';
+import { generateOgImages } from './scripts/og/render';
+import { writeServiceWorker } from './scripts/pwa/sw';
 
 /**
  * GitHub Pages: https://cva4com.github.io/Rubik/
@@ -16,16 +19,47 @@ export default defineConfig({
   trailingSlash: 'always',
   vite: {
     build: {
-      rollupOptions: {
+      rolldownOptions: {
         output: {
           // cubing.js chạy một phần trong Web Worker: gom riêng để worker không kéo theo mã trang (dùng `document`).
-          manualChunks: (id) => (id.includes('/node_modules/cubing/') ? 'cubing' : undefined),
+          // Helper preload của Vite phải nằm nhóm riêng, nếu không nó bị gom vào chunk cubing và trang nào
+          // có AlgPlayer cũng tải ngay 1,8 MB cubing.js (T35).
+          codeSplitting: {
+            groups: [
+              { name: 'preload-helper', test: /preload-helper/, priority: 2 },
+              { name: 'cubing', test: /[\\/]node_modules[\\/]cubing[\\/]/, priority: 1 },
+            ],
+          },
         },
       },
     },
   },
   integrations: [
     mdx(),
+    {
+      // Ảnh Open Graph theo tiêu đề từng trang (T30). Đặt OG=0 để bỏ qua khi build thử cho nhanh.
+      name: 'rubik-og-images',
+      hooks: {
+        'astro:build:done': async ({ dir, logger }) => {
+          if (process.env.OG === '0') return logger.info('og: bỏ qua (OG=0)');
+          await generateOgImages(fileURLToPath(dir), base, (m) => logger.info(m));
+        },
+      },
+    },
+    {
+      // Service worker cho PWA (T31): lưu sẵn trang Chơi online và Timer để dùng khi mất mạng.
+      name: 'rubik-pwa',
+      hooks: {
+        'astro:build:done': async ({ dir, logger }) => {
+          await writeServiceWorker(
+            fileURLToPath(dir),
+            base,
+            LOCALES.map((l) => l.code),
+            (m) => logger.info(m),
+          );
+        },
+      },
+    },
     sitemap({
       // Trang gốc chỉ để chuyển hướng ngôn ngữ, không đưa vào sitemap.
       filter: (page) => {

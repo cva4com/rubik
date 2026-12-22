@@ -1,0 +1,22 @@
+---
+title: 3×3として解き、パリティを直す
+description: リダクションした5×5を3×3として仕上げ、エッジパリティを直します。
+puzzle: 5x5
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: ec00f727e623b438
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+外側の回転を使って3×3として解きます。センターが固定されているので5×5にPLLパリティはありませんが、
+**最後のエッジ**の2つのウイングが入れ替わることがあります（エッジパリティ）。そのエッジを手前左にして次を使います。
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={5} title="エッジパリティ" />
+
+そのあとエッジをペアにし直し、3×3として仕上げます。

@@ -1,0 +1,32 @@
+---
+title: Beide Ebenen permutieren (PBL)
+description: Bringe die oberen und unteren Ecken gleichzeitig an ihre Plätze.
+puzzle: 2x2
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: fa2d9ec98f366713
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Jetzt sind beide Flächen fertig. Schau dir jede Ebene an: Gibt es eine Seite mit zwei gleichen Farben („Balken“) oder keine („Diagonale“)?
+
+### Nur oben muss korrigiert werden
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" title="Oben: benachbarter Tausch" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" size={2} expect="top-oriented" title="Oben: diagonaler Tausch" />
+
+Muss nur unten korrigiert werden, drehe den Würfel um (`x2`) und nutze dieselben Algorithmen.
+
+### Beide Ebenen müssen korrigiert werden
+
+<AlgPlayer alg="R2 F2 R2" size={2} title="Diagonale + Diagonale" />
+<AlgPlayer alg="R2 U' B2 U2 R2 U' R2" size={2} title="Balken + Balken" />
+<AlgPlayer alg="R U' R F2 R' U R'" size={2} title="Balken oben + Diagonale unten" />
+
+Zum Schluss oben oder unten drehen. Mit Übung bleiben Ortega-Lösungen deutlich unter 10 Sekunden.

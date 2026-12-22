@@ -1,0 +1,23 @@
+---
+title: 三连棱块
+description: 把每个棱块的三块拼在一起。
+puzzle: 5x5
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 792ed134eade445a
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+三阶的每个棱块在五阶上由三块组成：一个中棱和两个“翼棱”。先把翼棱和中棱
+配好，再把完成的棱块存到顶层或底层。
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={5} title="配对并替换" />
+
+用这种方法做好八个棱块，然后在侧面做最后四个。如果最后两个翼棱互换了，这就是
+**棱块奇偶**——见下一步。

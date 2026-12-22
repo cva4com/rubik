@@ -1,0 +1,35 @@
+---
+title: 中心
+description: 拼出六个 2×2 中心——降阶法的第一步。
+puzzle: 4x4
+method: reduction
+level: intermediate
+order: 1
+courseTitle: 四阶（降阶法）
+courseSummary: 把四阶降为三阶：中心、棱块配对、按三阶还原并处理奇偶校验。
+minutes: 60
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: cfb6db12bbd63930
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+**降阶法**把四阶变成一个大号三阶：拼好中心，配对棱块，然后按三阶还原。
+
+四阶的中心块可以移动，所以没有固定的配色。记住：白对黄，绿对蓝，
+红对橙；白色朝上、绿色朝前时，红色在**右边**。
+
+## 拼中心
+
+1. 在一个面上拼出白色中心（2×2 块）。
+2. 在对面拼出黄色中心。
+3. 拼出四个侧面中心。用宽层转动在面与面之间移动块，然后把面转回原位：
+
+<AlgPlayer alg="Rw U Rw'" size={4} title="把中心块带到顶面" />
+<AlgPlayer alg="Rw U2 Rw'" size={4} title="把中心块移到另一侧" />
+
+> 提示：每个中心先拼成两个 1×2 的条，再把两条合在一起。

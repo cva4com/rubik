@@ -1,0 +1,23 @@
+---
+title: Terne di spigoli
+description: Riunisci i tre pezzi di ogni spigolo.
+puzzle: 5x5
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 792ed134eade445a
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Ogni spigolo del 3×3 è formato da tre pezzi sul 5×5: un pezzo centrale e due «ali». Prima unisci le ali al pezzo
+centrale, poi riponi lo spigolo finito nello strato superiore o inferiore.
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={5} title="Accoppia e sostituisci" />
+
+Fai così otto spigoli, poi gli ultimi quattro sul lato. Se proprio alla fine due ali sono scambiate, è
+la **parità degli spigoli**: vedi il passo successivo.

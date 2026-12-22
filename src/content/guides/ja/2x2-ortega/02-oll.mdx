@@ -1,0 +1,35 @@
+---
+title: 上面の向きをそろえる（OLL）
+description: 上の面を一度で黄色にする7つの手順。
+puzzle: 2x2
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 7e42eb56f2791b0e
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+上の面の模様ごとに専用の手順があります。下の面は崩れません。
+
+### Sune と Anti-Sune（上に黄色が1つ）
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" title="Sune" />
+<AlgPlayer alg="R U2 R' U' R U' R'" size={2} expect="f2l" title="Anti-Sune" />
+
+### H と Pi（上に黄色なし）
+
+<AlgPlayer alg="R2 U2 R U2 R2" size={2} expect="f2l" title="H" />
+<AlgPlayer alg="F R U R' U' R U R' U' F'" size={2} expect="f2l" title="Pi" />
+
+### U、T、L（上に黄色が2つ）
+
+<AlgPlayer alg="F R U R' U' F'" size={2} expect="f2l" title="U" />
+<AlgPlayer alg="R U R' U' R' F R F'" size={2} expect="f2l" title="T" />
+<AlgPlayer alg="F R' F' R U R U' R'" size={2} expect="f2l" title="L" />
+
+> ヒント：まずSuneとAnti-Suneを覚えましょう。この2つだけでも、どのケースも2ステップで解けます。

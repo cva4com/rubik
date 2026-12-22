@@ -1,0 +1,25 @@
+---
+title: Croix jaune
+description: Faites une croix jaune sur le dessus avec un seul algorithme.
+puzzle: 3x3
+level: beginner
+order: 5
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 1ee57792c45ad47f
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Regardez les autocollants jaunes du dessus, arêtes et centre seulement. Vous verrez un point, un L, une ligne ou une croix.
+
+Utilisez cet algorithme. Il garde les deux premières couches résolues :
+
+<AlgPlayer alg="F R U R' U' F'" expect="f2l" />
+
+- **Ligne :** tenez-la à l'horizontale, faites l'algorithme : vous obtenez la croix.
+- **L :** placez le L en arrière à gauche (comme les aiguilles d'une horloge à 9 h), faites l'algorithme : vous avez maintenant une ligne.
+- **Point :** faites l'algorithme, vous obtiendrez un L ou une ligne.

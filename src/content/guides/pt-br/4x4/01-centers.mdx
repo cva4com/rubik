@@ -1,0 +1,37 @@
+---
+title: Centros
+description: 'Monte os seis centros 2×2: o primeiro passo do método de redução.'
+puzzle: 4x4
+method: reduction
+level: intermediate
+order: 1
+courseTitle: 4×4 (redução)
+courseSummary: >-
+  Reduza o 4×4 a um 3×3: centros, pares de arestas, resolver como 3×3 e corrigir
+  a paridade.
+minutes: 60
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: cfb6db12bbd63930
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+O método de **redução** transforma o 4×4 em um 3×3 grande: monte os centros, junte as arestas em pares e resolva como um 3×3.
+
+No 4×4 os centros podem se mover, então não há um esquema de cores fixo. Lembre-se: branco oposto ao amarelo, verde oposto ao azul,
+vermelho oposto ao laranja e, com o branco em cima e o verde na frente, o vermelho fica à **direita**.
+
+## Montar os centros
+
+1. Monte o centro branco (bloco 2×2) em uma face.
+2. Monte o centro amarelo na face oposta.
+3. Monte os quatro centros laterais. Mova peças entre as faces com movimentos largos e depois devolva a face ao lugar:
+
+<AlgPlayer alg="Rw U Rw'" size={4} title="Levar uma peça de centro para cima" />
+<AlgPlayer alg="Rw U2 Rw'" size={4} title="Passar uma peça de centro para o outro lado" />
+
+> Dica: monte cada centro como duas barras 1×2 e depois junte as barras.

@@ -1,0 +1,29 @@
+---
+title: 頂面
+description: 只用一個公式（Sune）讓整個頂面變成同一種顏色。
+puzzle: 2x2
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: e5676a5c3e24aa17
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+把魔術方塊翻過來，讓完成的白色層朝下。現在讓整個頂面變成黃色。
+
+## Sune
+
+數一數頂面的黃色貼紙：
+
+- **頂面有一個黃色：** 讓這個角塊位於前左方，做一次 Sune。
+- **零個或兩個：** 讓一個黃色貼紙位於前左角塊的**左側面**，做一次 Sune。
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" />
+
+每做完一次 Sune，再看一眼頂面然後重複。最多三次 Sune 頂面就會全黃，
+而底層仍然保持還原。

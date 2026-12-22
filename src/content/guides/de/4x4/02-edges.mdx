@@ -1,0 +1,27 @@
+---
+title: Kantenpaarung
+description: Paare die 24 Kantenstücke zu 12 Kantenpaaren.
+puzzle: 4x4
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 89b2f978e756a847
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Jede 3×3-Kante besteht beim 4×4 jetzt aus zwei Stücken. Paare sie, ohne die Mitten zu zerstören.
+
+Die Idee: Zwei passende Kantenstücke links und rechts in die vordere Ebene bringen, mit einem breiten Zug (`Uw`) verbinden,
+das Paar gegen eine ungepaarte Kante tauschen und den breiten Zug rückgängig machen.
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={4} title="Paaren und tauschen (3-2-3-Art)" />
+
+Sind nur noch zwei Kanten ungepaart, halte sie vorne links und vorne rechts und nutze dieselbe Idee.
+Ist am Ende ein Paar **gekippt**, nutze den Flip-Algorithmus:
+
+<AlgPlayer alg="Dw R F' U R' F Dw'" size={4} title="Die letzten zwei Kanten" />

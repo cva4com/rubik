@@ -1,0 +1,25 @@
+---
+title: Faccia gialla
+description: Rendi gialla tutta la faccia superiore con il Sune.
+puzzle: 3x3
+level: beginner
+order: 6
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 88ffd55e2350945f
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Ora ruota gli angoli gialli in modo che tutta la parte superiore sia gialla. Ti serve un algoritmo, il **Sune**:
+
+<AlgPlayer alg="R U R' U R U2 R'" expect="f2l" />
+
+- **Un angolo giallo in alto** («pesce»): tieni quell'angolo davanti a sinistra, fai il Sune.
+- **Nessun angolo giallo in alto:** metti un adesivo giallo sul lato sinistro dell'angolo anteriore sinistro, fai il Sune.
+- **Due angoli gialli:** metti un adesivo giallo sul davanti dell'angolo anteriore sinistro, fai il Sune.
+
+Ripeti finché la faccia è gialla. I primi due strati restano risolti ogni volta.

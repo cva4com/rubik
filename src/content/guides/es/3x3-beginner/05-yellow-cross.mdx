@@ -1,0 +1,25 @@
+---
+title: Cruz amarilla
+description: Haz una cruz amarilla arriba con un solo algoritmo.
+puzzle: 3x3
+level: beginner
+order: 5
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 1ee57792c45ad47f
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Mira las pegatinas amarillas de arriba, solo aristas y centro. Verás un punto, una L, una línea o una cruz.
+
+Usa este algoritmo. Mantiene resueltas las dos primeras capas:
+
+<AlgPlayer alg="F R U R' U' F'" expect="f2l" />
+
+- **Línea:** ponla en horizontal y haz el algoritmo: obtienes la cruz.
+- **L:** pon la L detrás a la izquierda (como las agujas de un reloj marcando las 9:00) y haz el algoritmo: ahora tienes una línea.
+- **Punto:** haz el algoritmo y obtendrás una L o una línea.

@@ -29,6 +29,24 @@
 | E-8 | Không tồn tại chữ / route Login, Sign in, Đăng nhập (trừ bình luận giscus) | Playwright | AC-2 |
 | L-1 | Lighthouse mobile ≥ 90 × 4 mục cho trang chủ và 1 bài viết | Lighthouse CI | AC-39 |
 
+### Kết quả đo của AI (T35, T38 · 2026-12-22 · Opus 5.5)
+
+Đo trên máy ảo không GPU, máy chủ tĩnh có gzip như GitHub Pages. Các mục thủ công bên dưới vẫn cần bạn kiểm trên máy thật.
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Vitest | 1 706 test đạt |
+| Playwright | 56 test đạt (thêm tìm kiếm th, ja, zh-cn) |
+| ESLint, Prettier, `astro check` | đạt, 0 lỗi |
+| `check-translations --fail-on=stale` | 0 thiếu, 0 lỗi thời (18 ngôn ngữ) |
+| Lighthouse 12 mobile — `/vi/` | 98 / 98 / 96 / 100 (Best practices trừ điểm vì máy ảo chặn i.ytimg.com) |
+| Lighthouse — `/ja/articles/gods-number-is-20/` | 100 / 100 / 100 / 100 |
+| Lighthouse — `/vi/guides/3x3-beginner/03-corners/` | 78 / 100 / 100 / 100 (trước khi sửa chunk: 51) |
+| Lighthouse — `/vi/play/` | 69 / 100 / 100 / 100 (TBT 1,2 s do WebGL phần mềm) |
+| axe-core WCAG 2.1 AA, 15 trang × sáng / tối | 0 lỗi |
+| Bàn phím (Tab, `/`, Esc) | đúng thứ tự, có vòng focus |
+| `dist/` | 137 MB, 4 822 tệp |
+
 ## Kiểm thử tự động — Bruno
 
 Không áp dụng: trang web không có API riêng. Nếu phương án đếm online chọn C hoặc D (Cloudflare Worker), thêm Bruno collection cho Worker ở T37.
@@ -42,7 +60,7 @@ Lần test gần nhất: chưa test
 | # | Mục kiểm thử | Kết quả | Thời gian | Ghi chú |
 |---|---|---|---|---|
 | HT-1 | Push lên `main` → Actions xanh, trang mới xuất hiện trên GitHub Pages (AC-1) | ⬜ Chưa test | | |
-| HT-2 | Kích thước thư mục `dist/` dưới 1 GB (AC-39) | ⬜ Chưa test | | |
+| HT-2 | Kích thước thư mục `dist/` dưới 1 GB (AC-39) | ⬜ Chưa test | | AI đo 2026-12-22: 137 MB |
 
 ### FE / UI — Chung
 
@@ -53,7 +71,7 @@ Lần test gần nhất: chưa test
 | FE-1 | Duyệt mọi menu, footer: không thấy Login / Đăng ký (AC-2) | ⬜ Chưa test | | |
 | FE-2 | Lần đầu vào trang, máy đang dùng chế độ tối → trang hiện theme tối (AC-3) | ⬜ Chưa test | | |
 | FE-3 | Chọn theme sáng, tải lại trang → vẫn sáng, không nháy tối (AC-3) | ⬜ Chưa test | | |
-| FE-4 | Kiểm tương phản chữ thường, chữ phụ, nút ở 2 theme bằng công cụ kiểm tra → đạt AA (AC-4) | ⬜ Chưa test | | |
+| FE-4 | Kiểm tương phản chữ thường, chữ phụ, nút ở 2 theme bằng công cụ kiểm tra → đạt AA (AC-4) | ⬜ Chưa test | | AI đo 2026-12-22: axe-core 15 trang × 2 theme, 0 lỗi |
 | FE-5 | Xem trang chủ, Hướng dẫn, Chơi online, Mua sắm ở khổ 360px → không tràn ngang, bấm được mọi nút (AC-5) | ⬜ Chưa test | | |
 | FE-7 | Mở `/Rubik/dev/ui/`: mọi component hiện đúng ở cả 2 theme; 9 dòng chữ (Việt, Trung giản / phồn, Nhật, Hàn, Nga, Hindi, Tamil, Thái) không có ô vuông (AC-4, AC-11) | ⬜ Chưa test | | |
 | FE-8 | Mở `/Rubik/dev/cube/` trên máy thật: xoay bằng chuột, bằng ngón tay (điện thoại), phím I/K/J/F; cảm giác mượt, không giật (AC-19) | ⬜ Chưa test | | |
@@ -82,7 +100,7 @@ Lần test gần nhất: chưa test
 | NN-1 | Bộ chọn ngôn ngữ có đủ 18 ngôn ngữ, mỗi ngôn ngữ mở đúng URL `/{mã}/` (AC-6) | ⬜ Chưa test | | |
 | NN-2 | Trình duyệt đặt tiếng Nhật, vào trang gốc → `/ja/`; chọn tiếng Việt, quay lại trang gốc → `/vi/` (AC-7) | ⬜ Chưa test | | |
 | NN-3 | Đang ở `/vi/guides/3x3/`, chọn Deutsch → `/de/guides/3x3/` (AC-8) | ⬜ Chưa test | | |
-| NN-4 | Xem một bài chưa có bản tiếng Ba Lan ở `/pl/` → hiện bản tiếng Anh + thông báo bằng tiếng Ba Lan (AC-9) | ⬜ Chưa test | | |
+| NN-4 | Xem một bài chưa có bản tiếng Ba Lan ở `/pl/` → hiện bản tiếng Anh + thông báo bằng tiếng Ba Lan (AC-9) | ⬜ Chưa test | | Mọi nội dung đã có bản pl (T34): thử với bài mới chưa dịch |
 | NN-5 | Xem mã nguồn một trang: có `lang` đúng và 18 thẻ `hreflang`; mở `sitemap` thấy đủ bản dịch (AC-10) | ⬜ Chưa test | | |
 | NN-6 | Xem trang chủ bằng `zh-cn`, `zh-tw`, `ja`, `ko`, `hi`, `ta`, `th`, `vi` → không có ô vuông, dấu tiếng Việt đúng (AC-11) | ⬜ Chưa test | | |
 | NN-7 | Sửa một câu trong bài tiếng Anh, chạy `check-translations` → báo các bản dịch lỗi thời (AC-12) | ⬜ Chưa test | | |
@@ -157,8 +175,8 @@ Lần test gần nhất: chưa test
 | # | Mục kiểm thử | Kết quả | Thời gian | Ghi chú |
 |---|---|---|---|---|
 | KH-1 | Bình luận giscus hiện dưới bài, đọc được khi chưa đăng nhập GitHub, đổi theo theme (AC-35) | ⬜ Chưa test | | |
-| KH-2 | Tìm "CFOP" ở `/vi/`, `/ja/`, `/th/` → có kết quả đúng ngôn ngữ (AC-36) | ⬜ Chưa test | | |
+| KH-2 | Tìm "CFOP" ở `/vi/`, `/ja/`, `/th/` → có kết quả đúng ngôn ngữ (AC-36) | ⬜ Chưa test | | AI: E2E search.spec đạt cho vi, en, th, ja, zh-cn |
 | KH-3 | Cài PWA, tắt mạng → mở được Chơi online và Timer (AC-37) | ⬜ Chưa test | | |
 | KH-4 | Có Chính sách riêng tư, Điều khoản, Công bố affiliate, Liên hệ, 404 ở 18 ngôn ngữ; không có banner cookie khi không dùng dịch vụ đặt cookie (AC-38) | ⬜ Chưa test | | |
-| KH-5 | Chạy Lighthouse mobile trang chủ và một bài viết → 4 mục từ 90 (AC-39) | ⬜ Chưa test | | |
+| KH-5 | Chạy Lighthouse mobile trang chủ và một bài viết → 4 mục từ 90 (AC-39) | ⬜ Chưa test | | AI đo trên máy ảo: chủ 98/98/96/100, bài viết 100×4 |
 | KH-6 | Bộ đếm online: mở 3 tab → số tăng 3; đóng tab → số giảm; tắt dịch vụ → bộ đếm ẩn (AC-40) | ⬜ Chưa test | | Chờ T36, T37 |

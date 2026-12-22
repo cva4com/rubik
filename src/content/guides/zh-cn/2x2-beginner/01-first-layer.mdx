@@ -1,0 +1,42 @@
+---
+title: 第一层
+description: 完成一整层：四个白色角块，侧面颜色也要彼此对齐。
+puzzle: 2x2
+method: beginner
+level: beginner
+order: 1
+courseTitle: 二阶入门
+courseSummary: 三个简短步骤，只需两个公式。最适合入门的魔方。
+minutes: 20
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 59b9aedc61c87491
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+二阶魔方只有角块，所以是最容易入门的魔方。我们分三步还原：
+第一层、顶面，最后是剩下的角块。
+
+## 选一个颜色
+
+选白色。拿着魔方，让一个白色角块在底部，并保持不动。
+目标：把四个白色角块都放到底部，并且它们的侧面颜色彼此对齐。
+
+## 从上面插入角块
+
+在顶层找到一个白色角块。转动顶层（`U`），直到这个角块位于前右方**它的目标位置正上方**。
+然后重复这个短动作，直到角块白色朝下落到位：
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" size={2} expect="solved" />
+
+有时需要重复三次或五次。这很正常——一直做到角块还原为止。
+只要你始终在前右方插入，已经放好的角块就不会被打乱。
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" size={2} expect="solved" />
+
+> 提示：白色角块卡在底层错误的位置？把它转到前右方，做一次 `R U R' U'`。
+> 它会被带到顶层，然后像平常一样插入即可。

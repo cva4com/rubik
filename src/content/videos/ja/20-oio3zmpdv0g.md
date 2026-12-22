@@ -1,0 +1,16 @@
+---
+title: ピラミンクスの解き方（初心者向け）
+description: ピラミンクス（テトラミンクスにも使える）の初心者向け解法。SpeedSolving の wiki で紹介。
+youtubeId: Oio3ZmPDv0g
+topic: tutorial
+channel: YouTube
+order: 20
+i18n:
+  source: en
+  sourceHash: 6903a5919e097b8d
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+

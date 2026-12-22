@@ -1,0 +1,30 @@
+---
+title: Sudut-sudut terakhir
+description: Tempatkan sudut atas dengan satu algoritma dan selesaikan 2×2.
+puzzle: 2x2
+level: beginner
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 9d81afb96ab65e09
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Sisi atas sudah kuning semua, tetapi posisi sudutnya mungkin salah. Lihat sisi-sisi samping lapisan atas.
+
+## Dua sudut cocok di satu sisi
+
+Jika satu sisi punya dua warna yang sama ("lampu depan"), pegang sisi itu **di belakang** lalu lakukan:
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" />
+
+## Tidak ada sisi yang cocok
+
+Lakukan algoritma di atas sekali dari sisi mana saja. Sekarang satu sisi akan cocok — lakukan kasus di atas.
+Terakhir, putar sisi atas (`U`) sampai kubus selesai. Selamat, kamu sudah menyelesaikan 2×2!
+
+> Selanjutnya: coba [metode Ortega](../../2x2-ortega/) agar jauh lebih cepat.

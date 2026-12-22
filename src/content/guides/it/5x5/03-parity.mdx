@@ -1,0 +1,22 @@
+---
+title: Risolvere come un 3×3 e correggere la parità
+description: Finisci il 5×5 ridotto come un 3×3 e correggi la parità degli spigoli.
+puzzle: 5x5
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: ec00f727e623b438
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Risolvi il cubo con mosse esterne come un 3×3. Dato che i centri sono fissi, il 5×5 non ha parità PLL, ma
+l'**ultimo spigolo** può ritrovarsi con le due ali scambiate (parità degli spigoli). Tieni quello spigolo davanti a sinistra e usa:
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={5} title="Parità degli spigoli" />
+
+Poi accoppia di nuovo lo spigolo e finisci come un 3×3.

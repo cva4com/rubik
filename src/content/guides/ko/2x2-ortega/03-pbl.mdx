@@ -1,0 +1,32 @@
+---
+title: 두 층 위치 맞추기 (PBL)
+description: 위아래 코너를 동시에 제자리로 보냅니다.
+puzzle: 2x2
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: fa2d9ec98f366713
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+이제 두 면이 모두 맞춰졌습니다. 각 층을 보고 같은 색 두 개가 나란한 옆면("바")이 있는지, 없는지("대각선") 확인하세요.
+
+### 윗층만 고치면 될 때
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" title="위: 인접 교환" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" size={2} expect="top-oriented" title="위: 대각선 교환" />
+
+아래층만 고치면 된다면 큐브를 뒤집고(`x2`) 같은 공식을 쓰세요.
+
+### 두 층 모두 고쳐야 할 때
+
+<AlgPlayer alg="R2 F2 R2" size={2} title="대각선 + 대각선" />
+<AlgPlayer alg="R2 U' B2 U2 R2 U' R2" size={2} title="바 + 바" />
+<AlgPlayer alg="R U' R F2 R' U R'" size={2} title="위는 바 + 아래는 대각선" />
+
+마지막으로 위나 아래층을 돌려 마무리합니다. 연습하면 오르테가로 10초 안에 맞출 수 있습니다.

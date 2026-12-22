@@ -1,0 +1,141 @@
+---
+/**
+ * Ô tìm kiếm ở header (T29, AC-36): mở hộp thoại, nạp Pagefind UI khi cần.
+ * Pagefind tách chỉ mục theo `<html lang>` nên mỗi ngôn ngữ chỉ tìm trong nội dung của ngôn ngữ đó.
+ * Chỉ mục được tạo sau `astro build` (`pagefind --site dist`), nên ở `npm run dev` hộp thoại báo chưa có.
+ */
+import { t, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<button type="button" class="search-btn" id="searchOpen" aria-label={t(locale, 'search.open')} aria-keyshortcuts="/">
+  🔍
+</button>
+<dialog id="searchDlg" class="search-dlg" aria-label={t(locale, 'search.open')}>
+  <div class="search-head">
+    <p class="search-title">{t(locale, 'search.title')}</p>
+    <button type="button" class="search-close" id="searchClose" aria-label={t(locale, 'search.close')}>
+      ✕
+    </button>
+  </div>
+  <div id="searchBox" data-bundle={`${import.meta.env.BASE_URL}pagefind/`}></div>
+  <p class="search-msg" id="searchMsg" hidden>
+    {t(locale, 'search.unavailable')}
+  </p>
+</dialog>
+
+<script>
+  declare global {
+    interface Window {
+      PagefindUI?: new (opts: Record<string, unknown>) => unknown;
+    }
+  }
+  const dlg = document.getElementById('searchDlg') as HTMLDialogElement;
+  const box = document.getElementById('searchBox')!;
+  const msg = document.getElementById('searchMsg')!;
+  const bundle = box.dataset.bundle!;
+  let loaded: Promise<void> | null = null;
+
+  function load(): Promise<void> {
+    loaded ??= new Promise<void>((resolve, reject) => {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = `${bundle}pagefind-ui.css`;
+      document.head.append(css);
+      const s = document.createElement('script');
+      s.src = `${bundle}pagefind-ui.js`;
+      s.onload = () => {
+        if (!window.PagefindUI) return reject(new Error('no PagefindUI'));
+        new window.PagefindUI({
+          element: '#searchBox',
+          bundlePath: bundle,
+          showSubResults: true,
+          showImages: false,
+          resetStyles: false,
+          autofocus: true,
+        });
+        resolve();
+      };
+      s.onerror = () => reject(new Error('pagefind missing'));
+      document.head.append(s);
+    }).catch(() => {
+      msg.hidden = false;
+    });
+    return loaded;
+  }
+
+  async function open() {
+    if (!dlg.open) dlg.showModal();
+    await load();
+    dlg.querySelector<HTMLInputElement>('input')?.focus();
+  }
+  document.getElementById('searchOpen')!.addEventListener('click', open);
+  document.getElementById('searchClose')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg) dlg.close();
+  });
+  document.addEventListener('keydown', (e) => {
+    const el = e.target as HTMLElement;
+    if (e.key === '/' && !dlg.open && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && !el.isContentEditable) {
+      e.preventDefault();
+      void open();
+    }
+  });
+</script>
+
+<style>
+  .search-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-pill);
+    border: var(--border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .search-dlg {
+    width: min(720px, 94vw);
+    max-height: 84vh;
+    margin-top: 8vh;
+    border: var(--border);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
+    color: var(--color-text);
+    padding: var(--space-5);
+    --pagefind-ui-scale: 0.9;
+    --pagefind-ui-primary: var(--color-text);
+    --pagefind-ui-text: var(--color-text);
+    --pagefind-ui-background: var(--color-surface);
+    --pagefind-ui-border: var(--color-border, #333);
+    --pagefind-ui-tag: var(--color-surface-2);
+    --pagefind-ui-border-radius: 12px;
+    --pagefind-ui-font: inherit;
+  }
+  .search-dlg::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+  .search-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-3);
+  }
+  .search-title {
+    font-weight: 800;
+  }
+  .search-close {
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .search-msg {
+    color: var(--color-text-muted);
+  }
+</style>

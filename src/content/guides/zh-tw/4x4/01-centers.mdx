@@ -1,0 +1,35 @@
+---
+title: 中心
+description: 拼出六個 2×2 中心——降階法的第一步。
+puzzle: 4x4
+method: reduction
+level: intermediate
+order: 1
+courseTitle: 四階（降階法）
+courseSummary: 把四階降為三階：中心、稜塊配對、按三階還原並處理奇偶校驗。
+minutes: 60
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: cfb6db12bbd63930
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+**降階法**把四階變成一個大號三階：拼好中心，配對稜塊，然後按三階還原。
+
+四階的中心塊可以移動，所以沒有固定的配色。記住：白對黃，綠對藍，
+紅對橙；白色朝上、綠色朝前時，紅色在**右邊**。
+
+## 拼中心
+
+1. 在一個面上拼出白色中心（2×2 塊）。
+2. 在對面拼出黃色中心。
+3. 拼出四個側面中心。用寬層轉動在面與面之間移動塊，然後把面轉回原位：
+
+<AlgPlayer alg="Rw U Rw'" size={4} title="把中心塊帶到頂面" />
+<AlgPlayer alg="Rw U2 Rw'" size={4} title="把中心塊移到另一側" />
+
+> 提示：每個中心先拼成兩個 1×2 的條，再把兩條合在一起。

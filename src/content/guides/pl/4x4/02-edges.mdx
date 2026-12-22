@@ -1,0 +1,27 @@
+---
+title: Parowanie krawędzi
+description: Połącz 24 elementy krawędziowe w 12 par.
+puzzle: 4x4
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 89b2f978e756a847
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Każda krawędź 3×3 to teraz w 4×4 dwa elementy. Połącz je w pary, nie psując środków.
+
+Pomysł: ustaw dwa pasujące elementy krawędziowe po lewej i prawej stronie przedniej warstwy, połącz je szerokim ruchem (`Uw`),
+zamień parę na niesparowaną krawędź i cofnij szeroki ruch.
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={4} title="Połącz i podmień (styl 3-2-3)" />
+
+Gdy zostaną tylko dwie niesparowane krawędzie, trzymaj je z przodu po lewej i z przodu po prawej i użyj tego samego pomysłu.
+Jeśli na końcu para jest **odwrócona**, użyj algorytmu odwracania:
+
+<AlgPlayer alg="Dw R F' U R' F Dw'" size={4} title="Dwie ostatnie krawędzie" />

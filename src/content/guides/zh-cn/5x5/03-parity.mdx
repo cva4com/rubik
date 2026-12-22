@@ -1,0 +1,22 @@
+---
+title: 按三阶还原并处理奇偶校验
+description: 把降阶后的五阶按三阶完成，并处理棱块奇偶。
+puzzle: 5x5
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: ec00f727e623b438
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+用外层转动按三阶还原。由于中心固定，五阶没有 PLL 奇偶，但
+**最后一个棱块**的两个翼棱可能互换（棱块奇偶）。把这个棱块放在前左方，使用：
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={5} title="棱块奇偶" />
+
+然后重新配对棱块，按三阶完成。

@@ -1,0 +1,22 @@
+---
+title: Wie 3×3 lösen und Parität beheben
+description: Löse den reduzierten 5×5 wie einen 3×3 fertig und behebe die Kantenparität.
+puzzle: 5x5
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: ec00f727e623b438
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Löse den Würfel mit äußeren Zügen wie einen 3×3. Weil die Mitten fest sind, hat der 5×5 keine PLL-Parität, aber bei der
+**letzten Kante** können die beiden Flügel vertauscht sein (Kantenparität). Halte diese Kante vorne links und nutze:
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={5} title="Kantenparität" />
+
+Paare die Kante dann erneut und löse wie einen 3×3 fertig.

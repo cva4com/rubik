@@ -1,0 +1,25 @@
+---
+title: 黄色面
+description: 用 Sune 让整个顶面变黄。
+puzzle: 3x3
+level: beginner
+order: 6
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 88ffd55e2350945f
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+现在扭转黄色角块，让整个顶面变成黄色。你只需要一个公式——**Sune**：
+
+<AlgPlayer alg="R U R' U R U2 R'" expect="f2l" />
+
+- **顶面有一个黄色角块**（“小鱼”）：让这个角块位于前左方，做 Sune。
+- **顶面没有黄色角块：** 让一个黄色贴纸位于前左角块的左侧面，做 Sune。
+- **两个黄色角块：** 让一个黄色贴纸位于前左角块的正面，做 Sune。
+
+重复直到顶面全黄。前两层每次都保持还原。

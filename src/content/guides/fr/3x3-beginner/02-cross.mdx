@@ -1,0 +1,39 @@
+---
+title: Croix blanche
+description: >-
+  Placez les quatre arêtes blanches autour du centre blanc, en accordant les
+  centres latéraux.
+puzzle: 3x3
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: bbac9f2ad16ff102
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Objectif : une croix blanche sur la face du **bas**, et l'autre couleur de chaque arête blanche s'accorde avec le centre voisin.
+Tenez le cube avec le **jaune en haut** et le blanc en bas.
+
+## Cas : l'arête blanche est dans la couche du haut
+
+Tournez le haut (`U`) jusqu'à ce que la couleur latérale de l'arête soit au-dessus du centre de même couleur.
+Tournez ensuite cette face deux fois :
+
+<AlgPlayer alg="F2" setup="F2" expect="solved" />
+
+## Cas : l'arête blanche est dans la couche du milieu
+
+Tournez la face latérale une fois pour faire monter l'arête dans la couche du haut (sans casser les arêtes déjà placées), puis faites comme ci-dessus.
+
+<AlgPlayer alg="F'" setup="F" expect="solved" />
+
+## Cas : l'arête blanche est en bas mais mal placée
+
+Tournez cette face deux fois (`F2`) pour la remonter, puis utilisez le premier cas.
+
+> Astuce : n'apprenez pas cette étape par cœur. Observez où va l'arête blanche. Après quelques cubes, ça viendra tout seul.

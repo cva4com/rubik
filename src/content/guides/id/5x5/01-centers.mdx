@@ -1,0 +1,33 @@
+---
+title: Pusat
+description: Bangun enam pusat 3×3 pada 5×5.
+puzzle: 5x5
+method: reduction
+level: intermediate
+order: 1
+courseTitle: 5×5 (reduksi)
+courseSummary: >-
+  Pusat, tiga serangkai rusuk, lalu selesaikan seperti 3×3 — dengan satu paritas
+  untuk diperbaiki.
+minutes: 120
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 68c674933b77b057
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Kubus 5×5 memakai ide reduksi yang sama dengan [4×4](../../4x4/). Berbeda dengan 4×4, ia punya pusat yang tetap, jadi
+skema warnanya ditentukan oleh stiker tengah tiap sisi.
+
+## Membangun pusat
+
+Bangun setiap pusat 3×3 dari batang berisi tiga. Mulai dari putih, lalu kuning, lalu empat sisi samping:
+
+<AlgPlayer alg="Rw U Rw'" size={5} title="Membawa batang pusat ke atas" />
+<AlgPlayer alg="Rw U2 Rw'" size={5} title="Memindahkan batang pusat ke sisi seberang" />
+
+> Tips: dua pusat terakhir paling sulit — gunakan hanya gerakan yang tidak merusak pusat yang sudah jadi (seperti `Rw U2 Rw'`).

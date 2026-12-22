@@ -1,0 +1,30 @@
+---
+title: 最后的角块
+description: 用一个公式把顶层角块归位，完成二阶魔方。
+puzzle: 2x2
+level: beginner
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 9d81afb96ab65e09
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+顶面已经全黄，但角块的位置可能不对。看看顶层的四个侧面。
+
+## 某个侧面有两个角块颜色相同
+
+如果某个侧面有两个相同的颜色（“车灯”），把这一面放在**后面**，然后做：
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" />
+
+## 没有任何侧面颜色相同
+
+从任意一面做一次上面的公式。现在会有一个侧面颜色相同——再按上面的情况做。
+最后转动顶层（`U`）直到魔方还原。恭喜，你还原了二阶魔方！
+
+> 下一步：试试 [Ortega 法](../../2x2-ortega/)，速度会快很多。

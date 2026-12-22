@@ -1,0 +1,25 @@
+---
+title: Silang kuning
+description: Buat silang kuning di atas dengan satu algoritma.
+puzzle: 3x3
+level: beginner
+order: 5
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 1ee57792c45ad47f
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Lihat stiker kuning di atas — hanya rusuk dan pusat. Kamu akan melihat titik, bentuk L, garis, atau silang.
+
+Gunakan algoritma ini. Dua lapisan pertama tetap selesai:
+
+<AlgPlayer alg="F R U R' U' F'" expect="f2l" />
+
+- **Garis:** pegang mendatar, jalankan algoritma — kamu mendapat silang.
+- **L:** taruh L di belakang kiri (seperti jarum jam di 9:00), jalankan algoritma — sekarang kamu punya garis.
+- **Titik:** jalankan algoritma, kamu akan mendapat L atau garis.

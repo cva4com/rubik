@@ -1,0 +1,32 @@
+---
+title: दोनों परतों की जगह ठीक करें (PBL)
+description: ऊपर और नीचे के कोनों को एक साथ सही जगह पर लाएँ।
+puzzle: 2x2
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: fa2d9ec98f366713
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+अब दोनों सतहें बन गई हैं। हर परत देखें: क्या किसी तरफ़ दो एक जैसे रंग हैं ("बार"), या कोई नहीं ("विकर्ण")?
+
+### सिर्फ़ ऊपर की परत ठीक करनी है
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" title="ऊपर: पास-पास की अदला-बदली" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" size={2} expect="top-oriented" title="ऊपर: विकर्ण अदला-बदली" />
+
+अगर सिर्फ़ नीचे की परत ठीक करनी है, तो क्यूब पलटें (`x2`) और वही एल्गोरिदम इस्तेमाल करें।
+
+### दोनों परतें ठीक करनी हैं
+
+<AlgPlayer alg="R2 F2 R2" size={2} title="विकर्ण + विकर्ण" />
+<AlgPlayer alg="R2 U' B2 U2 R2 U' R2" size={2} title="बार + बार" />
+<AlgPlayer alg="R U' R F2 R' U R'" size={2} title="ऊपर बार + नीचे विकर्ण" />
+
+आख़िर में ऊपर या नीचे की परत घुमाकर पूरा करें। अभ्यास से ओर्टेगा से हल 10 सेकंड से कम में हो जाते हैं।

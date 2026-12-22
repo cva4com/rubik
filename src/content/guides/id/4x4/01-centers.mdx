@@ -1,0 +1,37 @@
+---
+title: Pusat
+description: Bangun enam pusat 2×2 — langkah pertama metode reduksi.
+puzzle: 4x4
+method: reduction
+level: intermediate
+order: 1
+courseTitle: 4×4 (reduksi)
+courseSummary: >-
+  Ubah 4×4 menjadi 3×3: pusat, pasangan rusuk, selesaikan seperti 3×3 lalu
+  perbaiki paritas.
+minutes: 60
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: cfb6db12bbd63930
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Metode **reduksi** mengubah 4×4 menjadi 3×3 besar: bangun pusat, pasangkan rusuk, lalu selesaikan seperti 3×3.
+
+Pada 4×4 pusatnya bisa bergerak, jadi tidak ada skema warna yang tetap. Ingat: putih berseberangan dengan kuning, hijau dengan biru,
+merah dengan oranye, dan dengan putih di atas serta hijau di depan, merah ada di **kanan**.
+
+## Membangun pusat
+
+1. Buat pusat putih (blok 2×2) di satu sisi.
+2. Buat pusat kuning di sisi seberangnya.
+3. Bangun empat pusat samping. Pindahkan kepingan antarsisi dengan gerakan lebar, lalu kembalikan sisinya:
+
+<AlgPlayer alg="Rw U Rw'" size={4} title="Membawa kepingan pusat ke atas" />
+<AlgPlayer alg="Rw U2 Rw'" size={4} title="Memindahkan kepingan pusat ke sisi seberang" />
+
+> Tips: bangun setiap pusat sebagai dua batang 1×2, lalu gabungkan batangnya.

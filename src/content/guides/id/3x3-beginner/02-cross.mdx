@@ -1,0 +1,39 @@
+---
+title: Silang putih
+description: >-
+  Pasang empat rusuk putih di sekitar pusat putih, cocokkan dengan pusat di
+  sampingnya.
+puzzle: 3x3
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: bbac9f2ad16ff102
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Tujuan: silang putih di sisi **bawah**, dan warna lain dari setiap rusuk putih cocok dengan pusat di sebelahnya.
+Pegang kubus dengan **kuning di atas** dan putih di bawah.
+
+## Kasus: rusuk putih di lapisan atas
+
+Putar sisi atas (`U`) sampai warna samping rusuk berada di atas pusat yang warnanya sama.
+Lalu putar sisi itu dua kali:
+
+<AlgPlayer alg="F2" setup="F2" expect="solved" />
+
+## Kasus: rusuk putih di lapisan tengah
+
+Putar sisi samping sekali untuk membawa rusuk ke lapisan atas (tanpa merusak rusuk yang sudah terpasang), lalu lakukan seperti di atas.
+
+<AlgPlayer alg="F'" setup="F" expect="solved" />
+
+## Kasus: rusuk putih di bawah tetapi salah
+
+Putar sisi itu dua kali (`F2`) untuk membawanya ke atas, lalu gunakan kasus pertama.
+
+> Tips: jangan menghafal langkah ini. Perhatikan ke mana rusuk putih bergerak. Setelah beberapa kali, kamu akan terbiasa.

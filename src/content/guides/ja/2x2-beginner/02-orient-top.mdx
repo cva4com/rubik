@@ -1,0 +1,29 @@
+---
+title: 上の面をそろえる
+description: 1つの手順「Sune」だけで、上の面全体を1色にします。
+puzzle: 2x2
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: e5676a5c3e24aa17
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+完成した白い段が下になるようにキューブを持ち替えます。次は上の面をすべて黄色にします。
+
+## Sune
+
+上にある黄色のシールを数えます。
+
+- **上に黄色が1つ：** そのコーナーを手前左にして持ち、Suneを行います。
+- **0個または2個：** 手前左のコーナーの**左側面**に黄色のシールが来るように持ち、Suneを行います。
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" />
+
+Suneのたびにもう一度上を見て、繰り返します。多くても3回のSuneで上の面が全部黄色になり、
+下の段はそろったままです。

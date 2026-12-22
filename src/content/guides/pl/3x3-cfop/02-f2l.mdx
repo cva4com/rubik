@@ -1,0 +1,27 @@
+---
+title: F2L
+description: Połącz narożnik z jego krawędzią i wstaw je razem do slotu.
+puzzle: 3x3
+level: advanced
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 8c58d05a2dbbd6ec
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+F2L zastępuje kroki 2 i 3 metody dla początkujących: wstawiasz **narożnik i jego krawędź razem** jako parę.
+Jest 41 przypadków, ale większość układa się intuicyjnie trzema podstawowymi wstawieniami.
+
+## Trzy podstawowe wstawienia
+
+<AlgPlayer alg="R U R'" setup="R U' R'" expect="solved" title="Para gotowa, krawędź z tyłu" />
+<AlgPlayer alg="U R U' R'" setup="R U R' U'" expect="solved" title="Para rozdzielona, narożnik na górze" />
+<AlgPlayer alg="F' U' F" setup="F' U F" expect="solved" title="Lustrzane wstawienie z przodu" />
+
+Wszystkie inne przypadki polegają na **zbudowaniu pary** (narożnik i krawędź obok siebie z pasującymi kolorami) i
+użyciu jednego z tych wstawień. Gdy będziesz gotowy, wszystkie [41 przypadków F2L](../../../algorithms/f2l/) znajdziesz w bibliotece.

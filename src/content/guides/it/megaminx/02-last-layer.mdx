@@ -1,0 +1,31 @@
+---
+title: Ultimo strato
+description: Orienta e permuta l'ultima faccia con algoritmi del 3×3 che già conosci.
+puzzle: megaminx
+level: advanced
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 801c0554f80b215b
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+L'ultima faccia ha cinque spigoli e cinque angoli.
+
+## Spigoli: fai una stella
+
+Usa lo stesso algoritmo della croce gialla del 3×3. Ripeti finché tutti e cinque gli spigoli superiori sono gialli:
+
+<AlgPlayer alg="F R U R' U' F'" puzzle="megaminx" title="Orientare gli spigoli" />
+
+## Angoli
+
+Gira la faccia superiore in modo che un angolo sbagliato sia davanti a destra e ripeti `R' D' R D` (il trucco degli angoli del metodo per principianti) finché
+il suo giallo è rivolto verso l'alto. Gira solo la faccia superiore per portare lì il prossimo angolo sbagliato e ripeti. Il resto del rompicapo
+si sistema da solo quando tutti gli angoli sono fatti.
+
+Permuta l'ultimo strato con le idee del 3×3: fari e cicli di spigoli, ripetuti quanto serve.

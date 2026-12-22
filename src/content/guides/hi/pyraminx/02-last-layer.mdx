@@ -1,0 +1,30 @@
+---
+title: आख़िरी परत
+description: दो एल्गोरिदम आख़िरी तीन किनारों को हिलाते और पलटते हैं।
+puzzle: pyraminx
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: a7b2f6af3a7acb55
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+नीचे की परत पूरी होने के बाद ऊपर सिर्फ़ तीन किनारे बचते हैं।
+
+## तीन किनारों का चक्र
+
+अगर कोई किनारा उल्टा नहीं है लेकिन वे गलत जगह पर हैं, तो उनका चक्र घुमाएँ:
+
+<AlgPlayer alg="R U R' U R U R'" puzzle="pyraminx" title="तीन किनारों का चक्र" />
+<AlgPlayer alg="R' U' R U' R' U' R" puzzle="pyraminx" title="उल्टी दिशा में चक्र" />
+
+## दो किनारे उल्टे
+
+<AlgPlayer alg="R' L R L'" puzzle="pyraminx" title="दो किनारे पलटें" />
+
+> सुझाव: अच्छे पिरामिंक्स सॉल्वर निरीक्षण में पहली परत की योजना बनाते हैं और उनका औसत 5 सेकंड से कम होता है।

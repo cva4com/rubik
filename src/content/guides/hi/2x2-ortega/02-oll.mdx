@@ -1,0 +1,35 @@
+---
+title: ऊपर की दिशा ठीक करें (OLL)
+description: सात एल्गोरिदम जो ऊपर की सतह को एक बार में पीला बना देते हैं।
+puzzle: 2x2
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 7e42eb56f2791b0e
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+ऊपर के हर पैटर्न का अपना एल्गोरिदम है। नीचे की सतह को छुआ नहीं जाता।
+
+### Sune और Anti-Sune (ऊपर एक पीला)
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" title="Sune" />
+<AlgPlayer alg="R U2 R' U' R U' R'" size={2} expect="f2l" title="Anti-Sune" />
+
+### H और Pi (ऊपर कोई पीला नहीं)
+
+<AlgPlayer alg="R2 U2 R U2 R2" size={2} expect="f2l" title="H" />
+<AlgPlayer alg="F R U R' U' R U R' U' F'" size={2} expect="f2l" title="Pi" />
+
+### U, T और L (ऊपर दो पीले)
+
+<AlgPlayer alg="F R U R' U' F'" size={2} expect="f2l" title="U" />
+<AlgPlayer alg="R U R' U' R' F R F'" size={2} expect="f2l" title="T" />
+<AlgPlayer alg="F R' F' R U R U' R'" size={2} expect="f2l" title="L" />
+
+> सुझाव: पहले Sune और Anti-Sune सीखें। सिर्फ़ इन दोनों से भी आप कोई भी केस दो चरणों में हल कर सकते हैं।

@@ -1,0 +1,27 @@
+---
+title: Emparejar aristas
+description: Une las 24 piezas de arista en 12 parejas.
+puzzle: 4x4
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 89b2f978e756a847
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Cada arista del 3×3 son ahora dos piezas en el 4×4. Emparéjalas sin romper los centros.
+
+La idea: coloca dos piezas de arista iguales a la izquierda y a la derecha de la capa frontal, únelas con un movimiento doble (`Uw`),
+cambia la pareja por una arista sin emparejar y deshaz el movimiento doble.
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={4} title="Emparejar y sustituir (estilo 3-2-3)" />
+
+Cuando solo queden dos aristas sin emparejar, ponlas delante a la izquierda y delante a la derecha y usa la misma idea.
+Si al final una pareja está **volteada**, usa el algoritmo de volteo:
+
+<AlgPlayer alg="Dw R F' U R' F Dw'" size={4} title="Últimas dos aristas" />

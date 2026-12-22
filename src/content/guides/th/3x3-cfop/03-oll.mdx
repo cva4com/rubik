@@ -1,0 +1,35 @@
+---
+title: OLL แบบสองขั้น
+description: 'ทำให้หน้าบนเป็นสีเหลืองในสองขั้น: ขอบก่อน แล้วจึงมุม'
+puzzle: 3x3
+level: advanced
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 6c39cce804fee9c3
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+OLL แบบเต็มมี 57 สูตร เริ่มจาก **OLL แบบสองขั้น**: 3 สูตรสำหรับกากบาทสีเหลือง และ 7 สูตรสำหรับมุม
+
+## 1. กากบาทสีเหลือง
+
+<AlgPlayer alg="F R U R' U' F'" expect="f2l" title="เส้นตรง" />
+<AlgPlayer alg="f R U R' U' f'" expect="f2l" title="รูปตัว L" />
+<AlgPlayer alg="F R U R' U' F' f R U R' U' f'" expect="f2l" title="จุด" />
+
+## 2. มุมสีเหลือง
+
+<AlgPlayer alg="R U R' U R U2 R'" expect="f2l" title="Sune" />
+<AlgPlayer alg="R U2 R' U' R U' R'" expect="f2l" title="Anti-Sune" />
+<AlgPlayer alg="R U2 R' U' R U R' U' R U' R'" expect="f2l" title="H" />
+<AlgPlayer alg="R U2 R2 U' R2 U' R2 U2 R" expect="f2l" title="Pi" />
+<AlgPlayer alg="R2 D' R U2 R' D R U2 R" expect="f2l" title="ไฟหน้า" />
+<AlgPlayer alg="r U R' U' r' F R F'" expect="f2l" title="T" />
+<AlgPlayer alg="F' r U R' U' r' F R" expect="f2l" title="หูกระต่าย" />
+
+ทั้ง 57 กรณีอยู่ใน[คลังสูตร OLL](../../../algorithms/oll/)

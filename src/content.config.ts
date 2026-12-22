@@ -123,39 +123,39 @@ const products = defineCollection({
   }),
 });
 
-const STORES = [
-  'amazon',
-  'aliexpress',
-  'temu',
-  'shopee',
-  'lazada',
-  'tiki',
-  'thecubicle',
-  'speedcubeshop',
-  'taobao',
-  'jd',
-  'other',
+export const PRODUCT_TYPES = [
+  '2x2',
+  '3x3',
+  '4x4',
+  '5x5',
+  '6x6',
+  '7x7',
+  'pyraminx',
+  'megaminx',
+  'skewb',
+  'square-1',
+  'timer',
+  'mat',
+  'lube',
+  'bag',
+  'stand',
 ] as const;
 
-/** Dữ liệu sản phẩm không phụ thuộc ngôn ngữ (T27 viết quy tắc chọn link theo khu vực). */
+/**
+ * Dữ liệu sản phẩm không phụ thuộc ngôn ngữ (T27). Link mua được dựng từ `query` theo khu vực
+ * (`src/shop/stores.ts`); không lưu giá, không lưu ảnh của cửa hàng.
+ */
 const productData = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/data/products' }),
   schema: z.object({
     brand: z.string(),
-    type: z.enum([...PUZZLES.filter((p) => p !== 'notation'), 'accessory']),
+    type: z.enum(PRODUCT_TYPES),
+    /** Từ khoá tìm kiếm trên cửa hàng (tiếng Anh, tên model). */
+    query: z.string().min(3),
     magnetic: z.boolean().default(false),
-    image: z.string(),
-    links: z
-      .array(
-        z.object({
-          store: z.enum(STORES),
-          /** Mã khu vực: `global`, `us`, `de`, `jp`, `vn`, `my`, `id`, `th`, `cn`... */
-          region: z.string(),
-          url: z.url(),
-          affiliate: z.boolean().default(false),
-        }),
-      )
-      .min(1),
+    /** Phù hợp trẻ em / người mới (xoay nhẹ, bền, giá thấp). */
+    kids: z.boolean().default(false),
+    order: z.number().int(),
   }),
 });
 
@@ -205,4 +205,28 @@ const records = defineCollection({
   }),
 });
 
-export const collections = { guides, articles, blog, videos, gallery, products, productData, algorithms, records };
+/** Trang pháp lý (T33): Chính sách riêng tư, Điều khoản, Công bố affiliate. Bản mẫu, không phải tư vấn pháp lý. */
+const legal = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    /** Tóm tắt một câu, hiện trong khung đầu trang. */
+    summary: z.string(),
+    updatedDate: z.coerce.date(),
+    i18n: i18nMeta,
+  }),
+});
+
+export const collections = {
+  guides,
+  articles,
+  blog,
+  videos,
+  gallery,
+  products,
+  productData,
+  algorithms,
+  records,
+  legal,
+};

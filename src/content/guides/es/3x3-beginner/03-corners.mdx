@@ -1,0 +1,31 @@
+---
+title: Esquinas blancas
+description: Inserta las cuatro esquinas blancas para terminar la primera capa.
+puzzle: 3x3
+level: beginner
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 0780566d27fa2f40
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Mantén la cruz blanca abajo. Busca una esquina con blanco en la capa superior.
+
+Gira arriba hasta que la esquina esté **encima de su sitio** —el sitio entre los dos centros de sus otros colores—
+y pon ese sitio **delante a la derecha**. Luego repite `R U R' U'` hasta que la esquina quede resuelta:
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" expect="solved" />
+
+Puede que tengas que repetirlo 3 o 5 veces:
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" expect="solved" />
+
+Si una esquina blanca está abajo pero en el sitio equivocado o girada, ponla delante a la derecha y haz
+`R U R' U'` una vez para subirla.
+
+Con las cuatro esquinas dentro, toda la capa blanca está hecha, incluida una fila de colores a juego en cada lado.

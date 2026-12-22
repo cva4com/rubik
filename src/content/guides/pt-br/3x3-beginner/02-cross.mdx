@@ -1,0 +1,39 @@
+---
+title: Cruz branca
+description: >-
+  Coloque as quatro arestas brancas em volta do centro branco, combinando com os
+  centros laterais.
+puzzle: 3x3
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: bbac9f2ad16ff102
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Objetivo: uma cruz branca na face de **baixo**, e a outra cor de cada aresta branca combina com o centro ao lado.
+Segure o cubo com o **amarelo em cima** e o branco embaixo.
+
+## Caso: a aresta branca está na camada de cima
+
+Gire o topo (`U`) até a cor lateral da aresta ficar acima do centro da mesma cor.
+Depois gire essa face duas vezes:
+
+<AlgPlayer alg="F2" setup="F2" expect="solved" />
+
+## Caso: a aresta branca está na camada do meio
+
+Gire a face lateral uma vez para levar a aresta à camada de cima (sem desmontar as arestas já colocadas) e faça como acima.
+
+<AlgPlayer alg="F'" setup="F" expect="solved" />
+
+## Caso: a aresta branca está embaixo, mas errada
+
+Gire essa face duas vezes (`F2`) para levá-la para cima e use o primeiro caso.
+
+> Dica: não decore este passo. Observe para onde vai a aresta branca. Depois de alguns cubos, vai sair naturalmente.

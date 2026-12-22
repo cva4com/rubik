@@ -1,0 +1,31 @@
+---
+title: センター
+description: 5×5の6つの3×3センターを作ります。
+puzzle: 5x5
+method: reduction
+level: intermediate
+order: 1
+courseTitle: 5×5（リダクション法）
+courseSummary: センター、エッジの3つ組、そして3×3として解く。直すパリティは1つです。
+minutes: 120
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 68c674933b77b057
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+5×5も[4×4](../../4x4/)と同じリダクションの考え方を使います。4×4と違って固定されたセンターがあるので、
+各面の真ん中のシールが配色を決めます。
+
+## センターを作る
+
+3個並んだバーで各3×3センターを作ります。白から始め、次に黄色、最後に4つの側面です。
+
+<AlgPlayer alg="Rw U Rw'" size={5} title="センターバーを上に出す" />
+<AlgPlayer alg="Rw U2 Rw'" size={5} title="センターバーを反対側へ移す" />
+
+> ヒント：最後の2つのセンターが一番難しいです。完成したセンターを崩さない手（`Rw U2 Rw'` のような手）だけを使いましょう。

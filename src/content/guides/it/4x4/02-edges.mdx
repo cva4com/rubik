@@ -1,0 +1,27 @@
+---
+title: Accoppiamento degli spigoli
+description: Unisci i 24 pezzi di spigolo in 12 coppie.
+puzzle: 4x4
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 89b2f978e756a847
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Ogni spigolo del 3×3 ora è formato da due pezzi sul 4×4. Accoppiali senza rompere i centri.
+
+L'idea: porta due pezzi di spigolo uguali a sinistra e a destra dello strato frontale, uniscili con una mossa doppia (`Uw`),
+scambia la coppia con uno spigolo non accoppiato e annulla la mossa doppia.
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={4} title="Accoppia e sostituisci (stile 3-2-3)" />
+
+Quando restano solo due spigoli non accoppiati, tienili davanti a sinistra e davanti a destra e usa la stessa idea.
+Se alla fine una coppia è **capovolta**, usa l'algoritmo di capovolgimento:
+
+<AlgPlayer alg="Dw R F' U R' F Dw'" size={4} title="Ultimi due spigoli" />

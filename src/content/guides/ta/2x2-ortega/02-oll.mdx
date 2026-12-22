@@ -1,0 +1,35 @@
+---
+title: மேல் முகத்தின் திசை (OLL)
+description: மேல் முகத்தை ஒரே முறையில் மஞ்சளாக்கும் ஏழு அல்காரிதம்கள்.
+puzzle: 2x2
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 7e42eb56f2791b0e
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+மேலே உள்ள ஒவ்வொரு வடிவத்துக்கும் தனி அல்காரிதம் உண்டு. கீழ் முகம் தொடப்படாது.
+
+### Sune மற்றும் Anti-Sune (மேலே ஒரு மஞ்சள்)
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" title="Sune" />
+<AlgPlayer alg="R U2 R' U' R U' R'" size={2} expect="f2l" title="Anti-Sune" />
+
+### H மற்றும் Pi (மேலே மஞ்சள் இல்லை)
+
+<AlgPlayer alg="R2 U2 R U2 R2" size={2} expect="f2l" title="H" />
+<AlgPlayer alg="F R U R' U' R U R' U' F'" size={2} expect="f2l" title="Pi" />
+
+### U, T மற்றும் L (மேலே இரண்டு மஞ்சள்)
+
+<AlgPlayer alg="F R U R' U' F'" size={2} expect="f2l" title="U" />
+<AlgPlayer alg="R U R' U' R' F R F'" size={2} expect="f2l" title="T" />
+<AlgPlayer alg="F R' F' R U R U' R'" size={2} expect="f2l" title="L" />
+
+> குறிப்பு: முதலில் Sune, Anti-Sune கற்றுக்கொள்ளுங்கள். இவை இரண்டை மட்டும் வைத்தே எந்த நிலையையும் இரண்டு படிகளில் தீர்க்கலாம்.

@@ -1,0 +1,23 @@
+---
+title: 三連稜塊
+description: 把每個稜塊的三塊拼在一起。
+puzzle: 5x5
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 792ed134eade445a
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+三階的每個稜塊在五階上由三塊組成：一箇中稜和兩個「翼稜」。先把翼稜和中稜
+配好，再把完成的稜塊存到頂層或底層。
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={5} title="配對並替換" />
+
+用這種方法做好八個稜塊，然後在側面做最後四個。如果最後兩個翼稜互換了，這就是
+**稜塊奇偶**——見下一步。

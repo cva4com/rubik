@@ -1,0 +1,34 @@
+---
+title: Resolver como 3×3 e corrigir a paridade
+description: >-
+  Resolva o cubo reduzido com movimentos de 3×3 e corrija as duas paridades do
+  4×4.
+puzzle: 4x4
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 1ca5dbd88b1b427d
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Agora use só movimentos externos (`R U F L D B`) e resolva o cubo como um 3×3. Podem aparecer duas situações impossíveis em um 3×3: são
+as **paridades**.
+
+## Paridade de OLL: uma aresta invertida
+
+Ao fazer a cruz amarela, você pode ver um número ímpar de arestas invertidas. Segure o par invertido na frente e faça:
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={4} expect="f2l" title="Paridade de OLL" />
+
+## Paridade de PLL: duas arestas trocadas
+
+No final, duas arestas opostas podem estar trocadas. Segure-as na frente e atrás e faça:
+
+<AlgPlayer alg="2R2 U2 2R2 Uw2 2R2 Uw2" size={4} title="Paridade de PLL" />
+
+Depois termine o cubo como um 3×3.

@@ -1,0 +1,39 @@
+---
+title: Weißes Kreuz
+description: >-
+  Setze die vier weißen Kanten um den weißen Mittelstein, passend zu den
+  seitlichen Mittelsteinen.
+puzzle: 3x3
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: bbac9f2ad16ff102
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Ziel: ein weißes Kreuz auf der **unteren** Fläche, und die andere Farbe jeder weißen Kante passt zum Mittelstein daneben.
+Halte den Würfel mit **Gelb oben** und Weiß unten.
+
+## Fall: Die weiße Kante ist in der oberen Ebene
+
+Drehe oben (`U`), bis die Seitenfarbe der Kante über dem Mittelstein derselben Farbe steht.
+Drehe dann diese Fläche zweimal:
+
+<AlgPlayer alg="F2" setup="F2" expect="solved" />
+
+## Fall: Die weiße Kante ist in der mittleren Ebene
+
+Drehe die Seitenfläche einmal, sodass die Kante nach oben kommt (ohne schon platzierte Kanten zu zerstören), dann wie oben.
+
+<AlgPlayer alg="F'" setup="F" expect="solved" />
+
+## Fall: Die weiße Kante ist unten, aber falsch
+
+Drehe diese Fläche zweimal (`F2`), um sie nach oben zu holen, und nutze dann den ersten Fall.
+
+> Tipp: Lerne diesen Schritt nicht auswendig. Beobachte, wohin die weiße Kante geht. Nach ein paar Würfeln geht es von allein.

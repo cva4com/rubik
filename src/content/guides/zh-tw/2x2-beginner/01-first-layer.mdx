@@ -1,0 +1,42 @@
+---
+title: 第一層
+description: 完成一整層：四個白色角塊，側面顏色也要彼此對齊。
+puzzle: 2x2
+method: beginner
+level: beginner
+order: 1
+courseTitle: 二階入門
+courseSummary: 三個簡短步驟，只需兩個公式。最適合入門的魔術方塊。
+minutes: 20
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 59b9aedc61c87491
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+二階魔術方塊只有角塊，所以是最容易入門的魔術方塊。我們分三步還原：
+第一層、頂面，最後是剩下的角塊。
+
+## 選一個顏色
+
+選白色。拿著魔術方塊，讓一個白色角塊在底部，並保持不動。
+目標：把四個白色角塊都放到底部，並且它們的側面顏色彼此對齊。
+
+## 從上面插入角塊
+
+在頂層找到一個白色角塊。轉動頂層（`U`），直到這個角塊位於前右方**它的目標位置正上方**。
+然後重複這個短動作，直到角塊白色朝下落到位：
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" size={2} expect="solved" />
+
+有時需要重複三次或五次。這很正常——一直做到角塊還原為止。
+只要你始終在前右方插入，已經放好的角塊就不會被打亂。
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" size={2} expect="solved" />
+
+> 提示：白色角塊卡在底層錯誤的位置？把它轉到前右方，做一次 `R U R' U'`。
+> 它會被帶到頂層，然後像平常一樣插入即可。

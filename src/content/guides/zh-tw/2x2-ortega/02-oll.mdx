@@ -1,0 +1,35 @@
+---
+title: 頂面朝向（OLL）
+description: 七個公式，一次讓頂面變黃。
+puzzle: 2x2
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 7e42eb56f2791b0e
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+頂面的每種圖案都有對應的公式。底面不會被打亂。
+
+### Sune 和 Anti-Sune（頂面一個黃色）
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" title="Sune" />
+<AlgPlayer alg="R U2 R' U' R U' R'" size={2} expect="f2l" title="Anti-Sune" />
+
+### H 和 Pi（頂面沒有黃色）
+
+<AlgPlayer alg="R2 U2 R U2 R2" size={2} expect="f2l" title="H" />
+<AlgPlayer alg="F R U R' U' R U R' U' F'" size={2} expect="f2l" title="Pi" />
+
+### U、T 和 L（頂面兩個黃色）
+
+<AlgPlayer alg="F R U R' U' F'" size={2} expect="f2l" title="U" />
+<AlgPlayer alg="R U R' U' R' F R F'" size={2} expect="f2l" title="T" />
+<AlgPlayer alg="F R' F' R U R U' R'" size={2} expect="f2l" title="L" />
+
+> 提示：先學 Sune 和 Anti-Sune。只用這兩個，任何情況都能在兩步內解決。

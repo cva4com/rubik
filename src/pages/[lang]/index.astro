@@ -1,5 +1,5 @@
 ---
-/** Trang chủ theo mockup M1b (T10). Các khối Video / Bài viết / Mua sắm thêm khi có dữ liệu (T24, T25, T28). */
+/** Trang chủ theo mockup M1b (T10). Có khối Video, Đọc gì hôm nay, Mua sắm (T24, T25, T28). */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BentoGrid from '../../components/ui/BentoGrid.astro';
 import Tile from '../../components/ui/Tile.astro';
@@ -9,6 +9,8 @@ import HeroCube from '../../components/HeroCube.astro';
 import { getCollection, getEntry } from 'astro:content';
 import { resolveLocalized } from '../../i18n/fallback';
 import { getPosts } from '../../lib/posts';
+import { getProducts } from '../../lib/shop';
+import ProductArt from '../../components/shop/ProductArt.astro';
 import { LOCALES, localizePath, t, type Locale } from '../../i18n';
 
 export function getStaticPaths() {
@@ -27,6 +29,8 @@ const reads = [
 ]
   .sort((a, b) => b.entry.data.pubDate.getTime() - a.entry.data.pubDate.getTime())
   .slice(0, 3);
+const SHOP_PICKS = ['moyu-rs3m', 'qiyi-ms-2x2', 'speedstacks-timer'];
+const shopPicks = (await getProducts(locale)).filter((p) => SHOP_PICKS.includes(p.id));
 const ticker = ['3x3', 'CFOP', 'F2L', 'OLL', 'PLL', '2x2', 'Megaminx', 'Pyraminx', 'Sub-10', 'Speedcubing'];
 const stats: [string, string][] = [
   ['9', 'home.stat.puzzles'],
@@ -179,7 +183,20 @@ const tools = [
           ))}
         </ul>
       </Tile>
-      <Tile span={4} href={l('about/')} label={t(locale, 'home.about.label')} title={t(locale, 'home.about.title')}>
+      <Tile span={2} href={l('shop/')} label={t(locale, 'home.shop.label')} title={t(locale, 'home.shop.title')}>
+        <ul class="shop">
+          {shopPicks.map((p) => (
+            <li>
+              <ProductArt type={p.type} />
+              <span>{p.name}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="small">
+          <b>{t(locale, 'home.shop.link')} →</b>
+        </p>
+      </Tile>
+      <Tile span={2} href={l('about/')} label={t(locale, 'home.about.label')} title={t(locale, 'home.about.title')}>
         <p class="small">
           <b>{t(locale, 'home.about.link')} →</b>
         </p>
@@ -189,6 +206,20 @@ const tools = [
 </BaseLayout>
 
 <style>
+  .shop {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+  .shop li {
+    display: grid;
+    gap: 4px;
+  }
   .home {
     padding-block: var(--space-6) 0;
   }

@@ -1,0 +1,39 @@
+---
+title: Biały krzyż
+description: >-
+  Ustaw cztery białe krawędzie wokół białego środka, dopasowując je do środków
+  bocznych.
+puzzle: 3x3
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: bbac9f2ad16ff102
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Cel: biały krzyż na **dolnej** ścianie, a drugi kolor każdej białej krawędzi pasuje do sąsiedniego środka.
+Trzymaj kostkę **żółtym do góry**, białym w dół.
+
+## Przypadek: biała krawędź jest w górnej warstwie
+
+Obracaj górę (`U`), aż boczny kolor krawędzi znajdzie się nad środkiem tego samego koloru.
+Potem obróć tę ścianę dwa razy:
+
+<AlgPlayer alg="F2" setup="F2" expect="solved" />
+
+## Przypadek: biała krawędź jest w środkowej warstwie
+
+Obróć raz boczną ścianę, aby krawędź trafiła do górnej warstwy (nie psując już ułożonych krawędzi), a potem postępuj jak wyżej.
+
+<AlgPlayer alg="F'" setup="F" expect="solved" />
+
+## Przypadek: biała krawędź jest na dole, ale źle
+
+Obróć tę ścianę dwa razy (`F2`), aby wynieść ją na górę, i użyj pierwszego przypadku.
+
+> Wskazówka: nie ucz się tego kroku na pamięć. Obserwuj, gdzie idzie biała krawędź. Po kilku kostkach zacznie wychodzić samo.

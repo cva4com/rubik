@@ -1,0 +1,31 @@
+---
+title: Última capa
+description: Orienta y permuta la última cara con algoritmos conocidos del 3×3.
+puzzle: megaminx
+level: advanced
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 801c0554f80b215b
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+La última cara tiene cinco aristas y cinco esquinas.
+
+## Aristas: haz una estrella
+
+Usa el mismo algoritmo que para la cruz amarilla del 3×3. Repite hasta que las cinco aristas de arriba sean amarillas:
+
+<AlgPlayer alg="F R U R' U' F'" puzzle="megaminx" title="Orientar aristas" />
+
+## Esquinas
+
+Gira arriba para tener una esquina mal delante a la derecha y repite `R' D' R D` (el truco de esquinas del método principiante) hasta que
+su amarillo mire hacia arriba. Gira solo la capa de arriba para llevar ahí la siguiente esquina mal y repite. El resto del puzle
+se arregla solo cuando todas las esquinas están hechas.
+
+Permuta la última capa con las ideas del 3×3: faros y ciclos de aristas, repetidos según haga falta.

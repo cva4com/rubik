@@ -269,7 +269,7 @@ GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần
 - **AC:** AC-13 · **Công sức:** 3 · **Phụ thuộc:** T9, T13 (hero 3D), T24, T28
 - **Mô tả:** dựng trang chủ theo M1b (hero + lưới bento + dải chữ chạy); các khối lấy dữ liệu từ collection (bài mới nhất, video, sản phẩm nổi bật). Hero dùng cube 3D nhẹ (tự xoay), có ảnh tĩnh thay thế khi chưa tải xong.
 - **Tiêu chí hoàn thành:** khớp M1b ở 2 theme, desktop + mobile.
-- **Trạng thái:** 🔄 Gần xong (2026-12-12, Opus 5.5). Đã thêm ô Video (3 video đầu) và Đọc gì hôm nay (3 bài mới nhất), ô Kỷ lục đọc từ `records.json`. Còn ô Mua sắm (chờ T28) và cube 3D thật ở hero (hiện SVG tĩnh).
+- **Trạng thái:** ✅ Hoàn thành (2026-12-16, Opus 5.5). Thêm ô Mua sắm (3 sản phẩm, hình tự vẽ). Hero vẫn là SVG tĩnh (cube 3D thật ở trang Chơi).
 
 ### Phần FE / UI — Chơi online 3D
 
@@ -381,7 +381,7 @@ GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần
 - **Lý do cần Opus:** nghiên cứu nhiều nguồn, viết bài gốc không chép, kiểm quyền nhúng video và giấy phép ảnh.
 - **Mô tả:** 10 bài báo (lịch sử, kỷ lục, khoa học về cube…), 10 blog (mẹo, review, bảo dưỡng cube…), chọn 20 video YouTube cho phép nhúng, 30 ảnh (tự render từ engine 3D hoặc giấy phép mở).
 - **Tiêu chí hoàn thành:** đủ số lượng; mọi ảnh có giấy phép; mọi video nhúng được.
-- **Trạng thái:** 🔄 Gần xong (2026-12-12, Opus 5.5). 10 bài báo + 10 blog (en + vi), 30 ảnh tự vẽ bằng engine 3D (giấy phép `own`), **19/20 video** — chỉ chọn video có mã YouTube lấy từ nguồn rõ ràng; còn thiếu 1 video. Chưa kiểm được quyền nhúng (máy ảo không vào được YouTube) → HD-9.
+- **Trạng thái:** ✅ Hoàn thành (2026-12-16, Opus 5.5). Thêm video thứ 20 (Pyraminx, `Oio3ZmPDv0g`, lấy từ wiki SpeedSolving). Quyền nhúng 20 video vẫn cần kiểm trên máy thật (FE-20).
 
 ### Phần Mua sắm
 
@@ -390,13 +390,13 @@ GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần
 - **Lý do cần Opus:** quy tắc chọn link theo khu vực nhiều điều kiện; yêu cầu tuân thủ của từng chương trình affiliate.
 - **Mô tả:** schema `products` (tên, loại, thương hiệu, ảnh, mô tả, `links[]` với `store`, `region`, `url`, `affiliate`), hàm `pickLinks(locale)`, nội dung công bố affiliate.
 - **Tiêu chí hoàn thành:** unit test `pickLinks` cho cả 18 ngôn ngữ.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-16, Opus 5.5). `src/shop/stores.ts`: 15 khu vực, link dựng thành trang **tìm kiếm** của cửa hàng theo `query` (không lưu URL sản phẩm, không giá); mã affiliate trong `src/data/shop/affiliate.json` (để trống — bạn điền sau; ô trống → link thường, `rel="nofollow noopener"`; có mã → `rel="sponsored nofollow noopener"`). Schema `productData` đổi: `brand, type, query, magnetic, kids, order` (bỏ `links[]`, `image`). Unit test `tests/unit/shop.test.ts` cho cả 18 ngôn ngữ.
 
 #### T28. Trang Mua sắm và danh mục khởi đầu `[SONNET]`
 - **AC:** AC-33, AC-34 · **Công sức:** 5 · **Phụ thuộc:** T4, T27
 - **Mô tả:** trang theo M11, lọc loại / thương hiệu, card sản phẩm, nút "Xem tất cả nơi bán"; khoảng 30 sản phẩm (2x2–7x7, puzzle khác, phụ kiện: timer, thảm, dầu bôi trơn); link `rel="sponsored nofollow noopener"`, `target="_blank"`.
 - **Tiêu chí hoàn thành:** khớp M11; đổi ngôn ngữ `vi` → link Shopee / Lazada / Tiki hiện trước.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-16, Opus 5.5, việc [SONNET] làm theo yêu cầu "Làm hết đến T38"). `/{lang}/shop/` theo M11: 34 sản phẩm, lọc loại / thương hiệu / nam châm / trẻ em, đổi khu vực (nhớ trong `rubik-a4:shop-region`), hộp "Xem n nơi bán". Hình sản phẩm tự vẽ (SVG), không dùng ảnh cửa hàng. Footer có dòng công bố affiliate.
 
 ### Phần nền tảng mở rộng
 
@@ -404,45 +404,45 @@ GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần
 - **AC:** AC-36 · **Công sức:** 3 · **Phụ thuộc:** T9, T24
 - **Mô tả:** Pagefind chạy sau build, chỉ mục tách theo ngôn ngữ; ô tìm kiếm ở header mở hộp kết quả.
 - **Tiêu chí hoàn thành:** tìm "CFOP" ở `/vi/` ra kết quả tiếng Việt; thử với `th`, `ja`, `zh-cn`.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-16, Opus 5.5). Pagefind 1.6 chạy sau build (`npm run build` = `astro build && pagefind --site dist`), 18 chỉ mục theo `<html lang>`; chỉ lập chỉ mục hướng dẫn, bài viết, video (`data-pagefind-body`). Nút 🔍 ở header + phím `/`.
 
 #### T30. SEO `[SONNET]`
 - **AC:** AC-10 · **Công sức:** 2 · **Phụ thuộc:** T8
 - **Mô tả:** thẻ meta, ảnh Open Graph tự sinh theo tiêu đề, JSON-LD (Article, VideoObject, BreadcrumbList), `robots.txt`.
 - **Tiêu chí hoàn thành:** công cụ kiểm tra dữ liệu có cấu trúc không báo lỗi.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-16, Opus 5.5). Meta OG/Twitter, ảnh OG JPEG 1200×630 tự vẽ theo tiêu đề cho từng trang (satori + resvg + sharp, phông Inter + Noto theo chữ viết; ~45 s cho ~1400 ảnh; `OG=0` để bỏ qua khi build thử), JSON-LD Article / BlogPosting / BreadcrumbList; VideoObject chỉ cho video có `publishedAt` (chưa video nào có). `robots.txt`.
 
 #### T31. PWA `[SONNET]`
 - **AC:** AC-37 · **Công sức:** 3 · **Phụ thuộc:** T13, T14
 - **Mô tả:** manifest, icon, service worker cache sẵn Play và Timer, cache trang đã xem.
 - **Tiêu chí hoàn thành:** tắt mạng → mở Play, Timer vẫn chạy.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-16, Opus 5.5). `manifest.webmanifest`, icon 192/512/maskable, `sw.js` sinh lúc build: lưu sẵn Chơi + Timer của ngôn ngữ đang xem và toàn bộ JS/CSS/phông chúng cần; trang đã xem lưu (tối đa 120). E2E tắt mạng mở được Play và Timer.
 
 #### T32. Bình luận và Cộng đồng `[SONNET]`
 - **AC:** AC-35 · **Công sức:** 2 · **Phụ thuộc:** T24
 - **Mô tả:** nhúng giscus dưới bài viết (đúng theme, đúng ngôn ngữ nếu giscus hỗ trợ), trang `/community/` dẫn tới Discussions.
 - **Tiêu chí hoàn thành:** đọc bình luận không cần đăng nhập; đổi theme → giscus đổi theo.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-16, Opus 5.5). Khu bình luận giscus cuối bài viết và bước hướng dẫn (chỉ tải khi cuộn tới, theo theme, `mapping: pathname`); trang `/{lang}/community/`. Cần bạn điền `repoId`, `categoryId` vào `src/data/community.json` (lấy ở giscus.app) và tạo category "Comments" trong Discussions; chưa điền thì hiện link tới Discussions.
 
 #### T33. Trang pháp lý, Liên hệ, 404 `[OPUS]`
 - **AC:** AC-38 · **Công sức:** 3 · **Phụ thuộc:** T4, T27
 - **Lý do cần Opus:** xử lý dữ liệu và quyền riêng tư nhiều khu vực (GDPR, PDPA Singapore, Nghị định 13/2023 Việt Nam, yêu cầu công bố của Amazon Associates).
 - **Mô tả:** viết Chính sách riêng tư, Điều khoản, Công bố affiliate, trang Liên hệ (email hoặc GitHub Issues, không form máy chủ), 404; banner cookie chỉ khi có dịch vụ đặt cookie. Ghi rõ đây là bản mẫu, không phải tư vấn pháp lý.
 - **Tiêu chí hoàn thành:** khớp M12; không có banner cookie khi không dùng dịch vụ đặt cookie.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-16, Opus 5.5). Collection `legal` (privacy, terms, affiliate) en + vi, `/{lang}/legal/<trang>/` theo M12, `/{lang}/contact/` (chỉ GitHub Issues / Discussions), `404.html` đổi ngôn ngữ theo URL. Không có banner cookie (trang không đặt cookie). Tham chiếu luật VN cập nhật: Luật BVDLCN 91/2025/QH15 + Nghị định 356/2025/NĐ-CP (thay Nghị định 13/2023 từ 01/01/2026).
 
 #### T34. Dịch toàn bộ sang 17 ngôn ngữ `[SONNET]`
 - **AC:** AC-9, AC-12 · **Công sức:** 8 · **Phụ thuộc:** T3, T21, T22, T23, T26, T28, T33
 - **Mô tả:** chạy quy trình T3 cho chuỗi UI và toàn bộ nội dung; sửa lỗi build nếu bản dịch làm hỏng MDX.
 - **Tiêu chí hoàn thành:** `check-translations` báo 0 bản thiếu / lỗi thời; build thành công.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-22, Opus 5.5). Chuỗi giao diện 18/18 (404 khóa); nội dung 16 ngôn ngữ × 137 tệp (29 hướng dẫn, 10 bài báo, 10 blog, 34 sản phẩm, 20 video, 30 ảnh, 3 pháp lý, notation). Mọi tệp ghi `machine: true`, `reviewed: false` (chưa người duyệt). zh-tw sinh từ zh-cn bằng OpenCC `s2twp` rồi sửa thuật ngữ. `check-translations --fail-on=stale`: 0 thiếu, 0 lỗi thời. Thẻ `<AlgPlayer>`, link tương đối và code được kiểm tự động giữ nguyên.
 
 #### T35. Kiểm tra a11y, hiệu năng, dung lượng `[OPUS]`
 - **AC:** AC-4, AC-5, AC-39 · **Công sức:** 3 · **Phụ thuộc:** T34
 - **Lý do cần Opus:** tối ưu hiệu năng cần đo đạc và phân tích.
 - **Mô tả:** Lighthouse CI cho trang chủ và một bài viết; kiểm tương phản 2 theme; điều hướng bàn phím; đo dung lượng `dist/`.
 - **Tiêu chí hoàn thành:** 4 mục Lighthouse từ 90; `dist/` dưới 1 GB (mục tiêu dưới 500 MB).
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-22, Opus 5.5). Lighthouse 12 mobile (máy ảo, có gzip): trang chủ 98/98/96/100, bài viết 100/100/100/100 (đạt AC-39; mục Best practices 96 chỉ vì ảnh i.ytimg.com bị mạng máy ảo chặn). Sửa: helper preload của Vite bị gom vào chunk cubing làm mọi trang có AlgPlayer tải 1,8 MB → tách nhóm riêng (`codeSplitting`); trang hướng dẫn 3x3 từ 51 lên 78 điểm, LCP 14,3 s → 2,7 s. Tile trang chủ đổi `h3` → `h2` (thứ tự tiêu đề). axe-core (WCAG 2.1 AA) 15 trang × 2 theme: 0 lỗi. Bàn phím: Tab đi đúng thứ tự, mọi phần tử có vòng focus; `/` mở tìm kiếm, Esc đóng. `dist/` 137 MB (4 822 tệp, gồm 1 476 ảnh OG). Còn lại: trang có cube 3D bị TBT 0,6–1,2 s do WebGL chạy phần mềm trên máy ảo, cần đo lại trên máy thật.
 
 ### Phần đếm online
 
@@ -464,7 +464,7 @@ GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần
 - **Lý do cần Opus:** rà soát tìm sai lệch tinh vi giữa code và spec.
 - **Mô tả:** so từng AC với code; thiếu thì thêm việc; khác spec thì hỏi bạn có tạo CR không.
 - **Tiêu chí hoàn thành:** mọi AC có bằng chứng đạt trong `test.md`.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-22, Opus 5.5), trừ AC-40 (chờ T36/T37). Đối chiếu trên `dist/`: 18 thư mục ngôn ngữ; không có form / link đăng nhập; 37 hreflang mỗi trang, sitemap 1 818 URL; đủ 11 nhóm hướng dẫn; RSS bài báo và blog ở cả 18 ngôn ngữ; video dùng youtube-nocookie, không có iframe khi chưa bấm; ảnh AVIF + WebP; trang pháp lý / liên hệ đủ 18 ngôn ngữ, không banner cookie; link mua có `target=_blank` và `rel` đúng. Không phát hiện chỗ khác spec cần CR. Còn cần kiểm trên máy thật: fps (AC-23), YouTube cho nhúng (AC-30), giscus sau khi điền id (AC-35), PWA cài đặt (AC-37).
 
 ## Phát hiện thêm (chưa xử lý, cần bạn xác nhận)
 

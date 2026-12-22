@@ -1,0 +1,22 @@
+---
+title: Résoudre comme un 3×3 et corriger la parité
+description: Terminez le 5×5 réduit comme un 3×3 et corrigez la parité d'arête.
+puzzle: 5x5
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: ec00f727e623b438
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Résolvez le cube avec les mouvements extérieurs comme un 3×3. Les centres étant fixes, le 5×5 n'a pas de parité PLL, mais
+la **dernière arête** peut se retrouver avec ses deux ailes échangées (parité d'arête). Placez cette arête devant à gauche et utilisez :
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={5} title="Parité d'arête" />
+
+Réassociez ensuite l'arête et terminez comme un 3×3.

@@ -29,6 +29,9 @@ const legal = [
       </p>
       <p class="muted">{t(locale, 'footer.tagline')}</p>
       <p class="muted small">{t(locale, 'footer.trademark')}</p>
+      <p class="muted small">
+        {t(locale, 'footer.affiliateNote')} <a href={l('legal/affiliate/')}>{t(locale, 'footer.affiliate')}</a>
+      </p>
     </div>
     <nav aria-label="Rubik A4">
       {content.map(([k, p]) => (
@@ -69,6 +72,9 @@ const legal = [
   .muted {
     color: var(--color-text-muted);
     margin-top: var(--space-2);
+  }
+  .small a {
+    color: inherit;
   }
   .small {
     font-size: var(--text-xs);

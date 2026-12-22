@@ -1,0 +1,22 @@
+---
+title: แก้แบบ 3×3 และแก้พาริตี
+description: แก้ 5×5 ที่ลดรูปแล้วให้เสร็จแบบ 3×3 และแก้พาริตีขอบ
+puzzle: 5x5
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: ec00f727e623b438
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+แก้ลูกบาศก์ด้วยการหมุนชั้นนอกแบบ 3×3 เนื่องจากชิ้นกลางคงที่ 5×5 จึงไม่มีพาริตี PLL แต่
+**ขอบเส้นสุดท้าย** อาจมีปีกสองชิ้นสลับกัน (พาริตีขอบ) ถือขอบนั้นไว้ด้านหน้าซ้ายแล้วใช้:
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={5} title="พาริตีขอบ" />
+
+จากนั้นจับคู่ขอบใหม่และแก้ให้เสร็จแบบ 3×3

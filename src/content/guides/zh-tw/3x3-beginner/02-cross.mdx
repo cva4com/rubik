@@ -1,0 +1,37 @@
+---
+title: 白色十字
+description: 把四個白色稜塊放到白色中心周圍，並與側面中心塊對齊。
+puzzle: 3x3
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: bbac9f2ad16ff102
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+目標：在**底面**做出白色十字，並且每個白色稜塊的另一個顏色與旁邊的中心塊對齊。
+拿魔術方塊時**黃色朝上**，白色朝下。
+
+## 情況：白色稜塊在頂層
+
+轉動頂層（`U`），直到稜塊的側面顏色位於同色中心塊的上方。
+然後把這一面轉兩次：
+
+<AlgPlayer alg="F2" setup="F2" expect="solved" />
+
+## 情況：白色稜塊在中間層
+
+轉動一次側面，把稜塊帶到頂層（不要打亂已放好的稜塊），然後按上面的方法做。
+
+<AlgPlayer alg="F'" setup="F" expect="solved" />
+
+## 情況：白色稜塊在底層但位置不對
+
+把這一面轉兩次（`F2`）帶到頂層，然後用第一種情況。
+
+> 提示：這一步不用死記。觀察白色稜塊往哪裡走。多還原幾次就會自然掌握。

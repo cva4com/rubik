@@ -1,0 +1,33 @@
+---
+title: Lapisan terakhir
+description: >-
+  Orientasikan dan permutasikan muka terakhir dengan algoritma 3×3 yang sudah
+  dikenali.
+puzzle: megaminx
+level: advanced
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 801c0554f80b215b
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Muka terakhir ada lima tepi dan lima bucu.
+
+## Tepi: buat bintang
+
+Gunakan algoritma yang sama seperti pangkah kuning 3×3. Ulang sehingga kelima-lima tepi atas berwarna kuning:
+
+<AlgPlayer alg="F R U R' U' F'" puzzle="megaminx" title="Orientasi tepi" />
+
+## Bucu
+
+Pusingkan muka atas supaya bucu yang salah berada di depan kanan, dan ulang `R' D' R D` (helah bucu kaedah pemula) sehingga
+kuningnya menghala ke atas. Pusingkan muka atas sahaja untuk membawa bucu salah yang seterusnya ke situ dan ulang. Selebihnya teka-teki
+akan kembali dengan sendirinya apabila semua bucu sudah siap.
+
+Permutasikan lapisan terakhir dengan idea 3×3: lampu hadapan dan kitaran tepi, diulang mengikut keperluan.

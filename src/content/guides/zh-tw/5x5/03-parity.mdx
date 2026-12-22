@@ -1,0 +1,22 @@
+---
+title: 按三階還原並處理奇偶校驗
+description: 把降階後的五階按三階完成，並處理稜塊奇偶。
+puzzle: 5x5
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: ec00f727e623b438
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+用外層轉動按三階還原。由於中心固定，五階沒有 PLL 奇偶，但
+**最後一個稜塊**的兩個翼稜可能互換（稜塊奇偶）。把這個稜塊放在前左方，使用：
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={5} title="稜塊奇偶" />
+
+然後重新配對稜塊，按三階完成。

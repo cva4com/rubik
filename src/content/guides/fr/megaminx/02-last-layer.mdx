@@ -1,0 +1,31 @@
+---
+title: Dernière couche
+description: Orientez et permutez la dernière face avec des algorithmes connus du 3×3.
+puzzle: megaminx
+level: advanced
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 801c0554f80b215b
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+La dernière face a cinq arêtes et cinq coins.
+
+## Arêtes : faire une étoile
+
+Utilisez le même algorithme que pour la croix jaune du 3×3. Répétez jusqu'à ce que les cinq arêtes du dessus soient jaunes :
+
+<AlgPlayer alg="F R U R' U' F'" puzzle="megaminx" title="Orienter les arêtes" />
+
+## Coins
+
+Tournez le haut pour placer un coin mal orienté devant à droite et répétez `R' D' R D` (l'astuce des coins de la méthode débutant) jusqu'à ce que
+son jaune soit vers le haut. Tournez uniquement le haut pour amener le coin suivant à cet endroit et recommencez. Le reste du casse-tête
+se remet en place tout seul quand tous les coins sont faits.
+
+Permutez la dernière couche avec les idées du 3×3 : phares et cycles d'arêtes, répétés autant que nécessaire.

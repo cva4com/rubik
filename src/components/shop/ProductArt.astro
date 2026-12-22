@@ -1,0 +1,38 @@
+---
+/** Hình minh hoạ sản phẩm tự vẽ (không dùng ảnh của cửa hàng): cube / puzzle qua PuzzleIcon, phụ kiện bằng SVG. */
+import PuzzleIcon from '../PuzzleIcon.astro';
+
+interface Props {
+  type: string;
+}
+const { type } = Astro.props;
+const accessories: Record<string, string> = {
+  timer:
+    '<rect x="18" y="58" width="114" height="62" rx="14" fill="var(--cube-core)"/><rect x="40" y="72" width="70" height="24" rx="5" fill="#0b2a12"/><text x="75" y="90" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#7CFF6B">0:09.42</text><ellipse cx="30" cy="108" rx="10" ry="6" fill="var(--cube-red)"/><ellipse cx="120" cy="108" rx="10" ry="6" fill="var(--cube-red)"/>',
+  mat: '<path d="M14 92 L75 62 L136 92 L75 122 Z" fill="var(--cube-blue)" stroke="var(--cube-core)" stroke-width="4" stroke-linejoin="round"/><path d="M40 92 L75 75 L110 92 L75 109 Z" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>',
+  lube: '<rect x="56" y="22" width="38" height="18" rx="4" fill="var(--cube-core)"/><path d="M60 40 h30 v14 c14 6 18 16 18 30 v34 a10 10 0 0 1 -10 10 h-46 a10 10 0 0 1 -10 -10 v-34 c0 -14 4 -24 18 -30 z" fill="var(--cube-green)" stroke="var(--cube-core)" stroke-width="4"/><path d="M75 78 c8 10 10 15 10 20 a10 10 0 0 1 -20 0 c0 -5 2 -10 10 -20z" fill="#fff" fill-opacity=".85"/>',
+  bag: '<path d="M52 50 a23 23 0 0 1 46 0" fill="none" stroke="var(--cube-core)" stroke-width="7"/><rect x="24" y="50" width="102" height="72" rx="14" fill="var(--cube-orange)" stroke="var(--cube-core)" stroke-width="4"/><line x1="24" y1="72" x2="126" y2="72" stroke="var(--cube-core)" stroke-width="3"/>',
+  stand:
+    '<rect x="50" y="34" width="50" height="50" rx="6" fill="var(--cube-yellow)" stroke="var(--cube-core)" stroke-width="4"/><path d="M60 84 L44 118 H106 L90 84" fill="none" stroke="var(--color-text-muted, #999)" stroke-width="6" stroke-linejoin="round"/>',
+};
+const acc = accessories[type];
+---
+
+<div class="art" aria-hidden="true">
+  {acc ? <svg viewBox="0 0 150 150" set:html={acc} /> : <PuzzleIcon puzzle={type} />}
+</div>
+
+<style>
+  .art {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-md, 16px);
+    background: var(--color-surface-2, rgba(127, 127, 127, 0.08));
+    padding: var(--space-3);
+  }
+  .art :global(svg) {
+    width: min(150px, 70%);
+    height: auto;
+  }
+</style>

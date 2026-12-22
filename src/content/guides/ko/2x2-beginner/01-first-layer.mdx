@@ -1,0 +1,42 @@
+---
+title: 첫 번째 층
+description: 한 층을 완성합니다. 흰색 코너 네 개를 옆면 색까지 서로 맞게 맞춥니다.
+puzzle: 2x2
+method: beginner
+level: beginner
+order: 1
+courseTitle: 2×2 입문
+courseSummary: 짧은 3단계와 공식 두 개뿐. 처음 시작하기에 딱 좋은 퍼즐입니다.
+minutes: 20
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 59b9aedc61c87491
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+2×2에는 코너만 있어서 처음 시작하기 가장 쉬운 큐브입니다. 세 단계로 맞춥니다.
+첫 번째 층, 윗면, 그리고 마지막 코너입니다.
+
+## 색 정하기
+
+흰색을 고르세요. 흰색 코너 하나를 아래에 두고 그대로 둡니다.
+목표: 흰색 코너 네 개를 모두 아래로 가져오고, 옆면 색도 서로 맞추는 것입니다.
+
+## 위에서 코너 넣기
+
+윗층에서 흰색 코너를 찾습니다. 윗면(`U`)을 돌려 코너를 앞쪽 오른쪽의 **들어갈 자리 바로 위**로 가져옵니다.
+그런 다음 코너가 흰색을 아래로 향한 채 제자리에 들어갈 때까지 이 짧은 동작을 반복합니다.
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" size={2} expect="solved" />
+
+세 번이나 다섯 번 반복해야 할 때도 있습니다. 정상이니 코너가 맞춰질 때까지
+계속하세요. 앞쪽 오른쪽에만 넣는다면 이미 넣은 코너는 절대 흐트러지지 않습니다.
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" size={2} expect="solved" />
+
+> 팁: 흰색 코너가 아래층 엉뚱한 자리에 끼어 있나요? 앞쪽 오른쪽에 두고 `R U R' U'`를
+> 한 번 하면 위로 올라오므로, 평소처럼 넣으면 됩니다.

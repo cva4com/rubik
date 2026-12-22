@@ -1,0 +1,27 @@
+---
+title: F2L
+description: Соедините угол с его ребром и вставьте их вместе в слот.
+puzzle: 3x3
+level: advanced
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 8c58d05a2dbbd6ec
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+F2L заменяет шаги 2 и 3 метода для начинающих: вы вставляете **угол и его ребро вместе** как пару.
+Всего 41 случай, но большинство решается интуитивно тремя базовыми вставками.
+
+## Три базовые вставки
+
+<AlgPlayer alg="R U R'" setup="R U' R'" expect="solved" title="Пара готова, ребро сзади" />
+<AlgPlayer alg="U R U' R'" setup="R U R' U'" expect="solved" title="Пара разделена, угол сверху" />
+<AlgPlayer alg="F' U' F" setup="F' U F" expect="solved" title="Зеркальная вставка спереди" />
+
+Все остальные случаи сводятся к тому, чтобы **собрать пару** (угол и ребро рядом с совпадающими цветами), а затем
+использовать одну из этих вставок. Когда будете готовы, все [41 случай F2L](../../../algorithms/f2l/) есть в библиотеке.

@@ -1,0 +1,46 @@
+---
+title: Première couche
+description: >-
+  Construisez une couche complète : quatre coins blancs qui s'accordent aussi
+  sur les côtés.
+puzzle: 2x2
+method: beginner
+level: beginner
+order: 1
+courseTitle: 2×2 débutant
+courseSummary: >-
+  Trois étapes courtes et seulement deux algorithmes. Le casse-tête idéal pour
+  commencer.
+minutes: 20
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 59b9aedc61c87491
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Le 2×2 n'a que des coins : c'est donc le cube le plus facile pour débuter. On le résout en trois étapes :
+la première couche, puis la face du dessus, puis les derniers coins.
+
+## Choisissez une couleur
+
+Prenez le blanc. Tenez le cube avec un coin blanc en bas et laissez-le là.
+Votre objectif : mettre les quatre coins blancs en bas, avec leurs couleurs latérales qui s'accordent.
+
+## Insérer un coin depuis le haut
+
+Trouvez un coin blanc dans la couche du haut. Tournez le haut (`U`) jusqu'à ce que le coin soit **au-dessus de sa place**,
+devant à droite. Répétez ensuite ce petit mouvement jusqu'à ce que le coin descende à sa place, blanc vers le bas :
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" size={2} expect="solved" />
+
+Il faut parfois le répéter trois ou cinq fois. C'est normal : continuez jusqu'à ce que le
+coin soit résolu. Vous ne casserez jamais les coins déjà placés tant que vous insérez devant à droite.
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" size={2} expect="solved" />
+
+> Astuce : un coin blanc bloqué en bas au mauvais endroit ? Placez-le devant à droite et faites `R U R' U'`
+> une fois. Il remonte et vous pouvez l'insérer normalement.

@@ -1,0 +1,31 @@
+---
+title: 2룩 PLL
+description: '마지막 층을 제자리에. 먼저 코너, 그다음 엣지.'
+puzzle: 3x3
+level: advanced
+order: 4
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 087335c6170fb01e
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+완전한 PLL은 공식 21개입니다. 2룩 PLL은 6개면 됩니다. 먼저 코너, 그다음 엣지입니다.
+
+## 1. 코너
+
+<AlgPlayer alg="R' F R' B2 R F' R' B2 R2" expect="top-oriented" title="헤드라이트가 뒤쪽 (A perm)" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" expect="top-oriented" title="헤드라이트 없음 (Y perm)" />
+
+## 2. 엣지
+
+<AlgPlayer alg="R U' R U R U R U' R' U' R2" expect="top-oriented" title="Ua" />
+<AlgPlayer alg="R2 U R U R' U' R' U' R' U R'" expect="top-oriented" title="Ub" />
+<AlgPlayer alg="M2 U M2 U2 M2 U M2" expect="top-oriented" title="H" />
+<AlgPlayer alg="M' U M2 U M2 U M' U2 M2" expect="top-oriented" title="Z" />
+
+21개는 모두 [PLL 라이브러리](../../../algorithms/pll/)에 있습니다. 완전한 OLL과 PLL을 쓰는 실력자들은 평균 12초 안에 맞춥니다.

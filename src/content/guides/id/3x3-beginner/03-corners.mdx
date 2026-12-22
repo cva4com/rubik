@@ -1,0 +1,31 @@
+---
+title: Sudut putih
+description: Masukkan empat sudut putih untuk menyelesaikan lapisan pertama.
+puzzle: 3x3
+level: beginner
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 0780566d27fa2f40
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Biarkan silang putih tetap di bawah. Cari sudut di lapisan atas yang punya warna putih.
+
+Putar sisi atas sampai sudut itu berada **tepat di atas tempatnya** — tempat di antara dua pusat warna lainnya —
+dan pegang tempat itu di **depan kanan**. Lalu ulangi `R U R' U'` sampai sudutnya selesai:
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" expect="solved" />
+
+Mungkin kamu perlu mengulanginya 3 atau 5 kali:
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" expect="solved" />
+
+Jika sudut putih ada di bawah tetapi di tempat yang salah atau terpelintir, taruh di depan kanan dan lakukan
+`R U R' U'` sekali untuk membawanya ke atas.
+
+Setelah keempat sudut masuk, seluruh lapisan putih selesai — termasuk satu baris warna yang cocok di setiap sisi.

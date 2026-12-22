@@ -1,0 +1,25 @@
+---
+title: Żółty krzyż
+description: Zrób na górze żółty krzyż jednym algorytmem.
+puzzle: 3x3
+level: beginner
+order: 5
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 1ee57792c45ad47f
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Spójrz na żółte naklejki na górze — tylko krawędzie i środek. Zobaczysz kropkę, literę L, linię albo krzyż.
+
+Użyj tego algorytmu. Nie psuje dwóch pierwszych warstw:
+
+<AlgPlayer alg="F R U R' U' F'" expect="f2l" />
+
+- **Linia:** trzymaj ją poziomo, wykonaj algorytm — dostaniesz krzyż.
+- **L:** ustaw L z tyłu po lewej (jak wskazówki zegara na 9:00), wykonaj algorytm — teraz masz linię.
+- **Kropka:** wykonaj algorytm, a dostaniesz L albo linię.

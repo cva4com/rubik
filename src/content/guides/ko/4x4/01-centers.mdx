@@ -1,0 +1,35 @@
+---
+title: 센터
+description: 2×2 센터 여섯 개를 만듭니다. 리덕션 방법의 첫 단계입니다.
+puzzle: 4x4
+method: reduction
+level: intermediate
+order: 1
+courseTitle: 4×4 (리덕션)
+courseSummary: '4×4를 3×3으로 줄이기: 센터, 엣지 짝 맞추기, 3×3처럼 풀고 패리티 해결.'
+minutes: 60
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: cfb6db12bbd63930
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+**리덕션** 방법은 4×4를 커다란 3×3으로 바꿉니다. 센터를 만들고, 엣지를 짝지은 뒤, 3×3처럼 풉니다.
+
+4×4는 센터가 움직이므로 정해진 색 배치가 없습니다. 기억하세요: 흰색 반대는 노란색, 초록색 반대는 파란색,
+빨간색 반대는 주황색. 흰색을 위, 초록색을 앞에 두면 빨간색은 **오른쪽**입니다.
+
+## 센터 만들기
+
+1. 한 면에 흰색 센터(2×2 블록)를 만듭니다.
+2. 반대쪽 면에 노란색 센터를 만듭니다.
+3. 옆면 센터 네 개를 만듭니다. 두 층 돌리기로 조각을 면에서 면으로 옮긴 뒤, 면을 원래대로 돌려 놓습니다.
+
+<AlgPlayer alg="Rw U Rw'" size={4} title="센터 조각을 위로 올리기" />
+<AlgPlayer alg="Rw U2 Rw'" size={4} title="센터 조각을 반대편으로 옮기기" />
+
+> 팁: 센터마다 1×2 막대 두 개를 만들고, 그 막대를 합치세요.

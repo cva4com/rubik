@@ -1,0 +1,33 @@
+---
+title: 斜转基础
+description: 用 sledgehammer 还原斜转：先第一层，再完成其余部分。
+puzzle: skewb
+method: beginner
+level: beginner
+order: 1
+courseTitle: 斜转
+courseSummary: 只有四个转轴。学会一个简短的序列就能还原。
+minutes: 30
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 1b73141cdd3d70af
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+斜转魔方绕着角块转动。每一步都会转动魔方的**一半**。
+
+## Sledgehammer
+
+斜转上几乎所有操作都用这个四步序列完成：
+
+<AlgPlayer alg="R' L R L'" puzzle="skewb" title="Sledgehammer" />
+
+## 步骤
+
+1. **第一层：** 还原一个面及其四个角块。凭直觉做——每一步只影响少数几个块。
+2. **顶层角块：** 让已还原的层朝下，重复 sledgehammer 来扭转和移动顶层角块。
+3. **中心：** 从不同方向使用 sledgehammer 完成最后的中心。

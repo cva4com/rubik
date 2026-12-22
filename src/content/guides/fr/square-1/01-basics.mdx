@@ -1,0 +1,35 @@
+---
+title: Les bases du Square-1
+description: 'Remettez le Square-1 en forme de cube, puis résolvez-le.'
+puzzle: square-1
+method: beginner
+level: advanced
+order: 1
+courseTitle: Square-1
+courseSummary: >-
+  Un casse-tête qui change de forme : on revient d'abord au cube, puis on trie
+  les pièces.
+minutes: 120
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: bfebee04ef05a362
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Le Square-1 change de forme. Sa notation est différente : `(x, y)` tourne le haut de `x` crans et le bas de `y`
+(un cran = 30°), et `/` fait tourner la moitié droite de 180°.
+
+<AlgPlayer alg="(1,0) / (-1,0) /" puzzle="square-1" title="Exemple de notation" />
+
+## Étapes
+
+1. **Forme de cube :** ramenez les deux couches à une forme carrée. Apprenez les formes étape par étape : c'est la partie la plus difficile.
+2. **Coins :** regroupez les coins de chaque couche.
+3. **Arêtes :** placez les arêtes.
+4. **Parité :** parfois deux pièces finissent échangées ; il faut alors un algorithme plus long.
+
+Ce casse-tête s'adresse aux cubeurs expérimentés. Regardez un tutoriel vidéo pendant que vous apprenez les formes.

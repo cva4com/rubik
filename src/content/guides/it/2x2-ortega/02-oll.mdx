@@ -1,0 +1,35 @@
+---
+title: Orientare la faccia superiore (OLL)
+description: Sette algoritmi che rendono gialla la faccia superiore in un colpo solo.
+puzzle: 2x2
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 7e42eb56f2791b0e
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Ogni schema della faccia superiore ha il suo algoritmo. La faccia inferiore non viene toccata.
+
+### Sune e Anti-Sune (un giallo in alto)
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" title="Sune" />
+<AlgPlayer alg="R U2 R' U' R U' R'" size={2} expect="f2l" title="Anti-Sune" />
+
+### H e Pi (nessun giallo in alto)
+
+<AlgPlayer alg="R2 U2 R U2 R2" size={2} expect="f2l" title="H" />
+<AlgPlayer alg="F R U R' U' R U R' U' F'" size={2} expect="f2l" title="Pi" />
+
+### U, T e L (due gialli in alto)
+
+<AlgPlayer alg="F R U R' U' F'" size={2} expect="f2l" title="U" />
+<AlgPlayer alg="R U R' U' R' F R F'" size={2} expect="f2l" title="T" />
+<AlgPlayer alg="F R' F' R U R U' R'" size={2} expect="f2l" title="L" />
+
+> Consiglio: impara prima Sune e Anti-Sune. Solo con questi puoi già risolvere qualsiasi caso in due passaggi.

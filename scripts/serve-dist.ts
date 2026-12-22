@@ -4,7 +4,8 @@
  *   npx tsx scripts/serve-dist.ts --port 4321
  */
 import { createReadStream, existsSync, statSync } from 'node:fs';
-import { createServer } from 'node:http';
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { createGzip } from 'node:zlib';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -20,15 +21,26 @@ const TYPES: Record<string, string> = {
   '.xml': 'application/xml; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
   '.webp': 'image/webp',
   '.avif': 'image/avif',
   '.woff2': 'font/woff2',
   '.webmanifest': 'application/manifest+json',
 };
 
-function send(res: import('node:http').ServerResponse, status: number, file: string) {
-  res.writeHead(status, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
-  createReadStream(file).pipe(res);
+/** Nén gzip các tệp văn bản như GitHub Pages, để số đo Lighthouse (T35) sát thực tế. */
+const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.json', '.xml', '.svg', '.webmanifest']);
+
+function send(req: IncomingMessage, res: ServerResponse, status: number, file: string) {
+  const type = TYPES[extname(file)] ?? 'application/octet-stream';
+  const gzip = COMPRESSIBLE.has(extname(file)) && /\bgzip\b/.test(String(req.headers['accept-encoding'] ?? ''));
+  res.writeHead(
+    status,
+    gzip ? { 'content-type': type, 'content-encoding': 'gzip', vary: 'Accept-Encoding' } : { 'content-type': type },
+  );
+  const stream = createReadStream(file);
+  if (gzip) stream.pipe(createGzip()).pipe(res);
+  else stream.pipe(res);
 }
 
 createServer((req, res) => {
@@ -40,7 +52,7 @@ createServer((req, res) => {
       res.writeHead(301, { location: BASE }).end();
       return;
     }
-    return existsSync(notFound) ? send(res, 404, notFound) : res.writeHead(404).end();
+    return existsSync(notFound) ? send(req, res, 404, notFound) : res.writeHead(404).end();
   }
   let file = normalize(join(DIST, pathname.slice(BASE.length)));
   if (!file.startsWith(DIST)) return res.writeHead(403).end();
@@ -51,6 +63,6 @@ createServer((req, res) => {
     }
     file = join(file, 'index.html');
   }
-  if (existsSync(file)) return send(res, 200, file);
-  return existsSync(notFound) ? send(res, 404, notFound) : res.writeHead(404).end();
+  if (existsSync(file)) return send(req, res, 200, file);
+  return existsSync(notFound) ? send(req, res, 404, notFound) : res.writeHead(404).end();
 }).listen(Number(values.port), () => console.log(`dist/ tại http://localhost:${values.port}${BASE}`));

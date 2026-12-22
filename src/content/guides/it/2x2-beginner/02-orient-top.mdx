@@ -1,0 +1,29 @@
+---
+title: La faccia superiore
+description: 'Rendi tutta la faccia superiore di un colore con un solo algoritmo, il Sune.'
+puzzle: 2x2
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: e5676a5c3e24aa17
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Capovolgi il cubo in modo che lo strato bianco finito sia in basso. Ora rendi tutta la faccia superiore gialla.
+
+## Il Sune
+
+Conta gli adesivi gialli in alto:
+
+- **Un adesivo giallo in alto:** tieni il cubo con quell'angolo davanti a sinistra e fai il Sune.
+- **Nessuno o due:** metti un adesivo giallo sul **lato sinistro** dell'angolo anteriore sinistro e fai il Sune.
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" />
+
+Dopo ogni Sune guarda di nuovo in alto e ripeti. Con al massimo tre Sune tutta la faccia superiore è gialla,
+e lo strato inferiore è ancora risolto.

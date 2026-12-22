@@ -1,0 +1,31 @@
+---
+title: 白いコーナー
+description: 4つの白いコーナーを入れて1段目を完成させます。
+puzzle: 3x3
+level: beginner
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 0780566d27fa2f40
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+白い十字は下のままにします。上の段で白を含むコーナーを探します。
+
+上面を回して、コーナーを**入れる場所の真上**（そのコーナーのほかの2色のセンターの間）に持ってきて、
+その場所を**手前右**にして持ちます。そしてコーナーがそろうまで `R U R' U'` を繰り返します。
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" expect="solved" />
+
+3回か5回繰り返すこともあります。
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" expect="solved" />
+
+白いコーナーが下にあるのに場所が違う、または向きが違う場合は、手前右に持ってきて
+`R U R' U'` を1回行うと上に出せます。
+
+4つのコーナーが入れば白い段は完成です。各側面にも色のそろった列ができます。

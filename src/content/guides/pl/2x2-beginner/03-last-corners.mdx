@@ -1,0 +1,30 @@
+---
+title: Ostatnie narożniki
+description: Ustaw górne narożniki na miejsca jednym algorytmem i dokończ 2×2.
+puzzle: 2x2
+level: beginner
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 9d81afb96ab65e09
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Góra jest cała żółta, ale narożniki mogą być w złych miejscach. Spójrz na boki górnej warstwy.
+
+## Dwa narożniki pasują na jednym boku
+
+Jeśli jeden bok ma dwa takie same kolory („reflektory”), trzymaj ten bok **z tyłu** i wykonaj:
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" />
+
+## Żaden bok nie pasuje
+
+Wykonaj powyższy algorytm raz z dowolnej strony. Teraz jeden bok pasuje — zrób przypadek powyżej.
+Na koniec obracaj górę (`U`), aż kostka będzie ułożona. Gratulacje, ułożyłeś 2×2!
+
+> Dalej: wypróbuj [metodę Ortega](../../2x2-ortega/), aby układać dużo szybciej.

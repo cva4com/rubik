@@ -1,0 +1,30 @@
+---
+title: Termina las últimas esquinas
+description: Lleva las esquinas superiores a su sitio con un algoritmo y termina el 2×2.
+puzzle: 2x2
+level: beginner
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 9d81afb96ab65e09
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Arriba todo es amarillo, pero puede que las esquinas estén en sitios equivocados. Mira los lados de la capa superior.
+
+## Dos esquinas coinciden en un lado
+
+Si un lado tiene dos colores iguales («faros»), pon ese lado **detrás** y haz:
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" />
+
+## Ningún lado coincide
+
+Haz el algoritmo anterior una vez desde cualquier lado. Ahora un lado coincide: haz el caso de arriba.
+Por último gira arriba (`U`) hasta que el cubo quede resuelto. ¡Enhorabuena, has resuelto el 2×2!
+
+> Siguiente paso: prueba el [método Ortega](../../2x2-ortega/) para ser mucho más rápido.

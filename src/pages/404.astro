@@ -1,15 +1,132 @@
 ---
-/** Trang 404 tạm (T2). Trang 404 đa ngôn ngữ đầy đủ làm ở T33. */
+/**
+ * Trang 404 theo mockup M12 (T33, AC-38). GitHub Pages chỉ phục vụ một file 404.html cho cả site,
+ * nên trang dựng sẵn bằng tiếng Anh rồi script đổi chữ và link sang ngôn ngữ đọc được từ URL
+ * (`/Rubik/vi/...`) hoặc ngôn ngữ đã chọn trước đó.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { localizePath, t } from '../i18n';
+import HeroCube from '../components/HeroCube.astro';
+import { LOCALES, localizePath, t, type UiKey } from '../i18n';
+
+const KEYS = ['notFound.title', 'notFound.body', 'notFound.back', 'nav.guides', 'nav.play', 'notFound.search'] as const;
+const dict = Object.fromEntries(
+  LOCALES.map((l) => [
+    l.code,
+    { lang: l.htmlLang, ...Object.fromEntries(KEYS.map((k) => [k, t(l.code, k as UiKey)])) },
+  ]),
+);
 ---
 
-<BaseLayout locale="en" title={t('en', 'notFound.title')}>
-  <main style="max-width:720px;margin:10vh auto;padding:0 20px">
-    <h1>{t('en', 'notFound.title')}</h1>
-    <p>{t('en', 'notFound.body')}</p>
-    <p>
-      <a href={localizePath('en')}>{t('en', 'notFound.back')}</a>
+<BaseLayout locale="en" title={t('en', 'notFound.title')} noindex>
+  <main class="container nf">
+    <p class="big" aria-hidden="true">
+      <span>4</span>
+      <HeroCube />
+      <span>4</span>
     </p>
+    <h1 data-k="notFound.title">{t('en', 'notFound.title')}</h1>
+    <p class="body" data-k="notFound.body">
+      {t('en', 'notFound.body')}
+    </p>
+    <p class="actions">
+      <a class="btn primary" data-href="" href={localizePath('en')}>
+        ← <span data-k="notFound.back">{t('en', 'notFound.back')}</span>
+      </a>
+      <a class="btn" data-href="guides/" href={localizePath('en', 'guides/')}>
+        🎓 <span data-k="nav.guides">{t('en', 'nav.guides')}</span>
+      </a>
+      <a class="btn" data-href="play/" href={localizePath('en', 'play/')}>
+        🎮 <span data-k="nav.play">{t('en', 'nav.play')}</span>
+      </a>
+    </p>
+    <button type="button" class="search" id="nfSearch">
+      🔍 <span data-k="notFound.search">{t('en', 'notFound.search')}</span>
+    </button>
   </main>
+  <script is:inline type="application/json" id="nfDict" set:html={JSON.stringify(dict)} />
 </BaseLayout>
+
+<script>
+  import { LOCALE_STORAGE_KEY, isLocale } from '../i18n/locales';
+
+  const dict = JSON.parse(document.getElementById('nfDict')!.textContent!) as Record<string, Record<string, string>>;
+  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+  const fromUrl = location.pathname.startsWith(base) ? location.pathname.slice(base.length).split('/')[0] : '';
+  let saved: string | null = null;
+  try {
+    saved = localStorage.getItem(LOCALE_STORAGE_KEY);
+  } catch {
+    /* bỏ qua */
+  }
+  const lang = isLocale(fromUrl) ? fromUrl : isLocale(saved) ? saved : 'en';
+  if (lang !== 'en' && dict[lang]) {
+    const d = dict[lang];
+    document.documentElement.lang = d.lang;
+    document.title = `${d['notFound.title']} · Rubik A4`;
+    document
+      .querySelectorAll<HTMLElement>('[data-k]')
+      .forEach((el) => (el.textContent = d[el.dataset.k!] ?? el.textContent));
+    document
+      .querySelectorAll<HTMLAnchorElement>('a[data-href]')
+      .forEach((a) => (a.href = `${base}${lang}/${a.dataset.href}`));
+  }
+  document.getElementById('nfSearch')!.addEventListener('click', () => document.getElementById('searchOpen')?.click());
+</script>
+
+<style>
+  .nf {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-4);
+    padding-block: 10vh;
+  }
+  .big {
+    display: flex;
+    align-items: center;
+    font-size: clamp(6rem, 20vw, 11rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .big :global(.hero-cube) {
+    width: clamp(110px, 18vw, 170px);
+  }
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+  }
+  .body {
+    color: var(--color-text-muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+  .btn {
+    font-weight: 800;
+    padding: 8px 16px;
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .btn.primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    box-shadow: var(--shadow-hard);
+  }
+  .search {
+    font: inherit;
+    width: min(420px, 100%);
+    text-align: left;
+    padding: 12px 16px;
+    border: var(--border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+</style>

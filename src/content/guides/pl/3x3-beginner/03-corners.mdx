@@ -1,0 +1,31 @@
+---
+title: Białe narożniki
+description: 'Wstaw cztery białe narożniki, aby dokończyć pierwszą warstwę.'
+puzzle: 3x3
+level: beginner
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 0780566d27fa2f40
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Biały krzyż zostaje na dole. Znajdź w górnej warstwie narożnik z białym kolorem.
+
+Obracaj górę, aż narożnik znajdzie się **nad swoim miejscem** — między dwoma środkami jego pozostałych kolorów —
+i trzymaj to miejsce **z przodu po prawej**. Potem powtarzaj `R U R' U'`, aż narożnik będzie ułożony:
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" expect="solved" />
+
+Może trzeba będzie powtórzyć 3 albo 5 razy:
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" expect="solved" />
+
+Jeśli biały narożnik jest na dole, ale w złym miejscu lub obrócony, ustaw go z przodu po prawej i zrób raz
+`R U R' U'`, aby wynieść go na górę.
+
+Gdy wszystkie cztery narożniki są na miejscu, cała biała warstwa jest gotowa — razem z pasującym rzędem kolorów na każdym boku.

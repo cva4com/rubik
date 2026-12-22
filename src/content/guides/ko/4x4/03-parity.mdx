@@ -1,0 +1,32 @@
+---
+title: 3×3처럼 풀고 패리티 해결
+description: 줄인 큐브를 3×3 동작으로 풀고 4×4의 패리티 두 가지를 해결합니다.
+puzzle: 4x4
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 1ca5dbd88b1b427d
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+이제 바깥층 회전(`R U F L D B`)만 써서 3×3처럼 풉니다. 3×3에서는 나올 수 없는 상황이 두 가지 생길 수 있는데,
+이것이 **패리티**입니다.
+
+## OLL 패리티: 엣지 하나가 뒤집힘
+
+노란색 십자를 만들 때 뒤집힌 엣지가 홀수 개일 수 있습니다. 뒤집힌 쌍을 앞에 두고 다음을 합니다.
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={4} expect="f2l" title="OLL 패리티" />
+
+## PLL 패리티: 엣지 두 개가 바뀜
+
+마지막에 마주 보는 엣지 두 개가 바뀌어 있을 수 있습니다. 그 엣지를 앞과 뒤에 두고 다음을 합니다.
+
+<AlgPlayer alg="2R2 U2 2R2 Uw2 2R2 Uw2" size={4} title="PLL 패리티" />
+
+그다음 3×3처럼 마무리합니다.

@@ -1,0 +1,35 @@
+---
+title: Oben orientieren (OLL)
+description: 'Sieben Algorithmen, die die Oberseite in einem Zug gelb machen.'
+puzzle: 2x2
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 7e42eb56f2791b0e
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Jedes Muster oben hat seinen eigenen Algorithmus. Die untere Fläche bleibt dabei unberührt.
+
+### Sune und Anti-Sune (ein Gelb oben)
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" title="Sune" />
+<AlgPlayer alg="R U2 R' U' R U' R'" size={2} expect="f2l" title="Anti-Sune" />
+
+### H und Pi (kein Gelb oben)
+
+<AlgPlayer alg="R2 U2 R U2 R2" size={2} expect="f2l" title="H" />
+<AlgPlayer alg="F R U R' U' R U R' U' F'" size={2} expect="f2l" title="Pi" />
+
+### U, T und L (zwei Gelb oben)
+
+<AlgPlayer alg="F R U R' U' F'" size={2} expect="f2l" title="U" />
+<AlgPlayer alg="R U R' U' R' F R F'" size={2} expect="f2l" title="T" />
+<AlgPlayer alg="F R' F' R U R U' R'" size={2} expect="f2l" title="L" />
+
+> Tipp: Lerne zuerst Sune und Anti-Sune. Allein damit löst du schon jeden Fall in zwei Schritten.

@@ -1,0 +1,31 @@
+---
+title: 마지막 층
+description: 익숙한 3×3 공식으로 마지막 면의 방향과 위치를 맞춥니다.
+puzzle: megaminx
+level: advanced
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 801c0554f80b215b
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+마지막 면에는 엣지 다섯 개와 코너 다섯 개가 있습니다.
+
+## 엣지: 별 만들기
+
+3×3 노란색 십자와 같은 공식을 씁니다. 위쪽 엣지 다섯 개가 모두 노란색이 될 때까지 반복합니다.
+
+<AlgPlayer alg="F R U R' U' F'" puzzle="megaminx" title="엣지 방향 맞추기" />
+
+## 코너
+
+윗면을 돌려 방향이 틀린 코너를 앞쪽 오른쪽에 두고, 그 노란색이 위를 향할 때까지 `R' D' R D`(입문 방법의 코너 기술)를 반복합니다.
+윗면만 돌려 다음 틀린 코너를 그 자리로 가져와 반복합니다. 코너가 모두 맞으면
+퍼즐의 나머지 부분은 저절로 원래대로 돌아옵니다.
+
+마지막 층의 위치는 3×3 아이디어로 맞춥니다. 헤드라이트와 엣지 순환을 필요한 만큼 반복하세요.

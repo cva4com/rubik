@@ -1,0 +1,27 @@
+---
+title: F2L
+description: 把角塊和對應的稜塊配成一對，一起插入槽位。
+puzzle: 3x3
+level: advanced
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 8c58d05a2dbbd6ec
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+F2L 取代了入門方法的第 2 步和第 3 步：把**一個角塊和它的稜塊一起**作為一對插入。
+共有 41 種情況，但大多數用三種基本插入方式就能憑直覺解決。
+
+## 三種基本插入
+
+<AlgPlayer alg="R U R'" setup="R U' R'" expect="solved" title="已配對，稜塊在後" />
+<AlgPlayer alg="U R U' R'" setup="R U R' U'" expect="solved" title="分開，角塊在上" />
+<AlgPlayer alg="F' U' F" setup="F' U F" expect="solved" title="從前面映象插入" />
+
+其他所有情況都是先**組成一對**（角塊和稜塊並排、顏色對齊），然後
+用其中一種插入方式。準備好後，可以在公式庫裡檢視全部 [41 種 F2L 情況](../../../algorithms/f2l/)。

@@ -1,0 +1,35 @@
+---
+title: Mengorientasi muka atas (OLL)
+description: Tujuh algoritma yang menjadikan muka atas kuning sekali gus.
+puzzle: 2x2
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 7e42eb56f2791b0e
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Setiap corak di muka atas ada algoritmanya sendiri. Muka bawah tidak terganggu.
+
+### Sune dan Anti-Sune (satu kuning di atas)
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" title="Sune" />
+<AlgPlayer alg="R U2 R' U' R U' R'" size={2} expect="f2l" title="Anti-Sune" />
+
+### H dan Pi (tiada kuning di atas)
+
+<AlgPlayer alg="R2 U2 R U2 R2" size={2} expect="f2l" title="H" />
+<AlgPlayer alg="F R U R' U' R U R' U' F'" size={2} expect="f2l" title="Pi" />
+
+### U, T dan L (dua kuning di atas)
+
+<AlgPlayer alg="F R U R' U' F'" size={2} expect="f2l" title="U" />
+<AlgPlayer alg="R U R' U' R' F R F'" size={2} expect="f2l" title="T" />
+<AlgPlayer alg="F R' F' R U R U' R'" size={2} expect="f2l" title="L" />
+
+> Petua: belajar Sune dan Anti-Sune dahulu. Dengan dua ini sahaja, anda sudah boleh menyelesaikan apa-apa kes dalam dua langkah.

@@ -1,0 +1,27 @@
+---
+title: 棱块配对
+description: 把 24 个棱块配成 12 对。
+puzzle: 4x4
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 89b2f978e756a847
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+三阶的每个棱块在四阶上由两块组成。在不打乱中心的情况下把它们配对。
+
+思路：把两个相配的棱块放在前层的左右两边，用宽层转动（`Uw`）把它们合在一起，
+把这一对换成一个未配对的棱块，再撤销宽层转动。
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={4} title="配对并替换（3-2-3 式）" />
+
+只剩两个未配对的棱块时，把它们放在前左和前右，用同样的思路。
+如果最后有一对**翻转**了，使用翻棱公式：
+
+<AlgPlayer alg="Dw R F' U R' F Dw'" size={4} title="最后两个棱块" />

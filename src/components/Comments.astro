@@ -1,0 +1,131 @@
+---
+/**
+ * Bình luận qua GitHub Discussions bằng giscus (T32, AC-35).
+ * - Chỉ nạp iframe khi người đọc cuộn tới (không tải trước, không cookie khi chưa đăng nhập GitHub).
+ * - Đọc không cần đăng nhập; viết bình luận thì đăng nhập GitHub ngay trong khung giscus.
+ * - Theo theme của trang; đổi theme → gửi `setConfig` cho iframe.
+ * - Mỗi trang (theo pathname, nên mỗi ngôn ngữ) có một luồng thảo luận riêng.
+ */
+import { t, type Locale } from '../i18n';
+import community from '../data/community.json';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+/** Ngôn ngữ giscus hỗ trợ; còn lại dùng tiếng Anh. */
+const GISCUS_LANGS: Partial<Record<Locale, string>> = {
+  en: 'en',
+  vi: 'vi',
+  'zh-cn': 'zh-CN',
+  'zh-tw': 'zh-TW',
+  ja: 'ja',
+  ko: 'ko',
+  pl: 'pl',
+  ru: 'ru',
+  'pt-br': 'pt',
+  fr: 'fr',
+  de: 'de',
+  es: 'es',
+  it: 'it',
+  id: 'id',
+  th: 'th',
+};
+const ready = Boolean(community.repoId && community.categoryId);
+---
+
+<section class="comments" aria-labelledby="comments-h" data-pagefind-ignore>
+  <h2 id="comments-h">{t(locale, 'comments.title')}</h2>
+  {ready ? (
+    <div
+      class="giscus-slot"
+      data-repo={community.repo}
+      data-repo-id={community.repoId}
+      data-category={community.category}
+      data-category-id={community.categoryId}
+      data-lang={GISCUS_LANGS[locale] ?? 'en'}
+    >
+      <p class="muted">{t(locale, 'comments.loading')}</p>
+    </div>
+  ) : (
+    <p class="muted" data-comments-off>
+      {t(locale, 'comments.notConfigured')}{' '}
+      <a href={community.discussionsUrl} target="_blank" rel="noopener">
+        GitHub Discussions ↗
+      </a>
+    </p>
+  )}
+</section>
+
+<script>
+  const slot = document.querySelector<HTMLElement>('.giscus-slot');
+  const root = document.documentElement;
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  const theme = () => ((root.dataset.theme ?? (mq.matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light');
+
+  function send() {
+    const frame = document.querySelector<HTMLIFrameElement>('iframe.giscus-frame');
+    frame?.contentWindow?.postMessage({ giscus: { setConfig: { theme: theme() } } }, 'https://giscus.app');
+  }
+
+  function load() {
+    if (!slot || slot.dataset.loaded) return;
+    slot.dataset.loaded = '1';
+    const d = slot.dataset;
+    const s = document.createElement('script');
+    s.src = 'https://giscus.app/client.js';
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    const attrs: Record<string, string> = {
+      'data-repo': d.repo!,
+      'data-repo-id': d.repoId!,
+      'data-category': d.category!,
+      'data-category-id': d.categoryId!,
+      'data-mapping': 'pathname',
+      'data-strict': '1',
+      'data-reactions-enabled': '1',
+      'data-emit-metadata': '0',
+      'data-input-position': 'top',
+      'data-theme': theme(),
+      'data-lang': d.lang!,
+      'data-loading': 'lazy',
+    };
+    for (const [k, v] of Object.entries(attrs)) s.setAttribute(k, v);
+    slot.replaceChildren(s);
+  }
+
+  if (slot) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          load();
+        }
+      },
+      { rootMargin: '400px' },
+    );
+    io.observe(slot);
+    new MutationObserver(send).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    mq.addEventListener('change', send);
+  }
+</script>
+
+<style>
+  .comments {
+    margin-top: var(--space-10, 40px);
+    padding-top: var(--space-6);
+    border-top: var(--border);
+    display: grid;
+    gap: var(--space-3);
+  }
+  .comments h2 {
+    font-size: var(--text-xl);
+  }
+  .muted {
+    color: var(--color-text-muted);
+  }
+  .muted a {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+</style>

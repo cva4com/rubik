@@ -1,0 +1,37 @@
+---
+title: 白色十字
+description: 把四个白色棱块放到白色中心周围，并与侧面中心块对齐。
+puzzle: 3x3
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: bbac9f2ad16ff102
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+目标：在**底面**做出白色十字，并且每个白色棱块的另一个颜色与旁边的中心块对齐。
+拿魔方时**黄色朝上**，白色朝下。
+
+## 情况：白色棱块在顶层
+
+转动顶层（`U`），直到棱块的侧面颜色位于同色中心块的上方。
+然后把这一面转两次：
+
+<AlgPlayer alg="F2" setup="F2" expect="solved" />
+
+## 情况：白色棱块在中间层
+
+转动一次侧面，把棱块带到顶层（不要打乱已放好的棱块），然后按上面的方法做。
+
+<AlgPlayer alg="F'" setup="F" expect="solved" />
+
+## 情况：白色棱块在底层但位置不对
+
+把这一面转两次（`F2`）带到顶层，然后用第一种情况。
+
+> 提示：这一步不用死记。观察白色棱块往哪里走。多还原几次就会自然掌握。

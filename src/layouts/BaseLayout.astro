@@ -1,5 +1,5 @@
 ---
-import { alternates, getLocaleInfo, localizePath, t, type Locale } from '../i18n';
+import { alternates, getLocaleInfo, localizePath, t, type Locale, type UiKey } from '../i18n';
 import '../styles/global.css';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
@@ -14,9 +14,42 @@ interface Props {
   noindex?: boolean;
   /** false: không vẽ header/footer (trang dev). */
   chrome?: boolean;
+  /** `article` cho bài viết / bước hướng dẫn; mặc định `website`. */
+  ogType?: 'website' | 'article';
+  /** Dùng chung ảnh OG của trang khác (vd. trang tag / phân trang dùng ảnh của trang danh sách). */
+  ogPath?: string;
+  /** Dữ liệu có cấu trúc schema.org (T30); BreadcrumbList được thêm tự động. */
+  jsonLd?: Record<string, unknown>[];
+  /** Đường dẫn vụn bánh mì [tên, path]; mặc định: Trang chủ → mục → trang. */
+  breadcrumbs?: [string, string][];
 }
 
-const { locale, title, description, path = '', noindex = false, chrome = true } = Astro.props;
+/** Nhãn mục cho ảnh OG và breadcrumb, theo đoạn đầu của path. */
+const SECTIONS: Record<string, UiKey> = {
+  guides: 'nav.guides',
+  articles: 'posts.articles',
+  blog: 'posts.blog',
+  videos: 'videos.title',
+  gallery: 'gallery.title',
+  shop: 'nav.shop',
+  algorithms: 'algs.title',
+  play: 'nav.play',
+  timer: 'nav.timer',
+  about: 'nav.explore',
+};
+
+const {
+  locale,
+  title,
+  description,
+  path = '',
+  noindex = false,
+  chrome = true,
+  ogType = 'website',
+  ogPath,
+  jsonLd = [],
+  breadcrumbs,
+} = Astro.props;
 const site = Astro.site ?? new URL(Astro.url.origin);
 const fullTitle = title
   ? `${title} · ${t(locale, 'site.name')}`
@@ -25,10 +58,39 @@ const metaDescription = description ?? t(locale, 'site.description');
 const links = alternates(path, site);
 const canonical = new URL(localizePath(locale, path), site).href;
 const xDefault = new URL(import.meta.env.BASE_URL, site).href;
+const info = getLocaleInfo(locale);
+const head = path.split('/')[0];
+const sectionKey = SECTIONS[head];
+const section = sectionKey ? t(locale, sectionKey) : '';
+const ogSlug = (ogPath ?? path).replace(/\/+$/, '') || 'index';
+const ogImage = new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}og/${locale}/${ogSlug}.jpg`, site).href;
+const ogTitle = title ?? `${t(locale, 'site.name')} — ${t(locale, 'site.tagline')}`;
+const crumbs: [string, string][] = breadcrumbs ?? [
+  [t(locale, 'site.name'), ''] as [string, string],
+  ...(sectionKey && path !== `${head}/` ? [[section, `${head}/`] as [string, string]] : []),
+  ...(path ? [[title ?? section, path] as [string, string]] : []),
+];
+const structured = [
+  ...jsonLd,
+  ...(crumbs.length > 1
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: crumbs.map(([name, p], i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name,
+            item: new URL(localizePath(locale, p), site).href,
+          })),
+        },
+      ]
+    : []),
+];
 ---
 
 <!doctype html>
-<html lang={getLocaleInfo(locale).htmlLang} dir="ltr">
+<html lang={info.htmlLang} dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,6 +101,24 @@ const xDefault = new URL(import.meta.env.BASE_URL, site).href;
     {!noindex && <link rel="canonical" href={canonical} />}
     {!noindex && links.map((l) => <link rel="alternate" hreflang={l.hreflang} href={l.href} />)}
     {!noindex && <link rel="alternate" hreflang="x-default" href={xDefault} />}
+    {!noindex && (
+      <>
+        <meta property="og:type" content={ogType} />
+        <meta property="og:site_name" content={t(locale, 'site.name')} />
+        <meta property="og:title" content={ogTitle} />
+        <meta property="og:description" content={metaDescription} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:locale" content={info.htmlLang.replace('-', '_')} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="rubik:section" content={section} />
+        {structured.map((d) => (
+          <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />
+        ))}
+      </>
+    )}
     <script is:inline>
       // Đặt theme trước khi vẽ trang để không bị nháy (AC-3). Chưa chọn → theo hệ điều hành.
       try {
@@ -49,6 +129,20 @@ const xDefault = new URL(import.meta.env.BASE_URL, site).href;
       }
     </script>
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <link rel="manifest" href={`${import.meta.env.BASE_URL}manifest.webmanifest`} />
+    <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}icons/apple-touch-icon.png`} />
+    <meta name="theme-color" content="#0b0b10" />
+    {import.meta.env.PROD && !noindex && <script
+      is:inline
+      define:vars={{ swBase: import.meta.env.BASE_URL.replace(/\/?$/, '/'), swLang: locale }}
+    >
+      // PWA (T31): service worker chỉ có ở bản build; đổi ngôn ngữ → lưu sẵn Play / Timer của ngôn ngữ đó.
+      if ('serviceWorker' in navigator) {
+        addEventListener('load', () => {
+          navigator.serviceWorker.register(`${swBase}sw.js?lang=${swLang}`, { scope: swBase }).catch(() => {});
+        });
+      }
+    </script>}
     <slot name="head" />
   </head>
   <body>

@@ -1,0 +1,25 @@
+---
+title: Cruz amarela
+description: Faça uma cruz amarela em cima com um único algoritmo.
+puzzle: 3x3
+level: beginner
+order: 5
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 1ee57792c45ad47f
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Olhe os adesivos amarelos em cima, só arestas e centro. Você verá um ponto, um L, uma linha ou uma cruz.
+
+Use este algoritmo. Ele mantém as duas primeiras camadas resolvidas:
+
+<AlgPlayer alg="F R U R' U' F'" expect="f2l" />
+
+- **Linha:** segure-a na horizontal e faça o algoritmo: você terá a cruz.
+- **L:** segure o L atrás à esquerda (como os ponteiros do relógio às 9:00) e faça o algoritmo: agora você tem uma linha.
+- **Ponto:** faça o algoritmo e você terá um L ou uma linha.

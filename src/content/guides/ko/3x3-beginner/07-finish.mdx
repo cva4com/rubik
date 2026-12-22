@@ -1,0 +1,35 @@
+---
+title: 큐브 완성하기
+description: 마지막 코너와 엣지를 제자리에. 공식 두 개입니다.
+puzzle: 3x3
+level: beginner
+order: 7
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: b271096960db4a0f
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+## 코너
+
+윗층 옆면에서 **같은 색 코너 두 개**가 나란히 있는 곳("헤드라이트")을 찾습니다.
+헤드라이트를 **뒤쪽**에 두고 다음을 합니다.
+
+<AlgPlayer alg="R' F R' B2 R F' R' B2 R2" expect="top-oriented" />
+
+헤드라이트가 어디에도 없나요? 아무 방향에서나 공식을 한 번 하면 생깁니다.
+
+## 엣지
+
+윗면을 돌려 코너를 각자의 옆면에 맞춥니다. 한 옆면이 완전히 맞춰져 있다면 그 면을 **뒤쪽**에 둡니다.
+그런 다음 이 공식을 한두 번 합니다.
+
+<AlgPlayer alg="R U' R U R U R U' R' U' R2" expect="top-oriented" />
+
+맞춰진 옆면이 없나요? 먼저 아무 방향에서나 한 번 하세요.
+
+🎉 **루빅스 큐브를 맞췄습니다!** [타이머](../../../timer/)로 몇 번 기록을 재 보고, 다음에는 [CFOP](../../3x3-cfop/)에 도전해 보세요.

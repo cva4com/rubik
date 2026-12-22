@@ -1,0 +1,33 @@
+---
+title: Centres
+description: Construisez les six centres 3×3 du 5×5.
+puzzle: 5x5
+method: reduction
+level: intermediate
+order: 1
+courseTitle: 5×5 (réduction)
+courseSummary: >-
+  Centres, triplets d'arêtes, puis résolution comme un 3×3, avec une parité à
+  corriger.
+minutes: 120
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 68c674933b77b057
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Le 5×5 reprend l'idée de réduction du [4×4](../../4x4/). Contrairement au 4×4, il a des centres fixes : c'est donc
+l'autocollant central de chaque face qui fixe le schéma de couleurs.
+
+## Construire les centres
+
+Construisez chaque centre 3×3 à partir de barres de trois. Commencez par le blanc, puis le jaune, puis les quatre côtés :
+
+<AlgPlayer alg="Rw U Rw'" size={5} title="Remonter une barre de centre" />
+<AlgPlayer alg="Rw U2 Rw'" size={5} title="Faire passer une barre de centre de l'autre côté" />
+
+> Astuce : les deux derniers centres sont les plus difficiles ; n'utilisez que des mouvements qui ne cassent pas ceux déjà faits (comme `Rw U2 Rw'`).

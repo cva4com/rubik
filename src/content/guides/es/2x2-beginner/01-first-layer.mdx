@@ -1,0 +1,44 @@
+---
+title: Primera capa
+description: >-
+  Construye una capa completa: cuatro esquinas blancas que además coinciden
+  entre sí por los lados.
+puzzle: 2x2
+method: beginner
+level: beginner
+order: 1
+courseTitle: 2×2 para principiantes
+courseSummary: Tres pasos cortos y solo dos algoritmos. El puzle perfecto para empezar.
+minutes: 20
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 59b9aedc61c87491
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+El 2×2 solo tiene esquinas, así que es el cubo más fácil para empezar. Lo resolvemos en tres pasos:
+la primera capa, luego la cara superior y por último las esquinas finales.
+
+## Elige un color
+
+Elige el blanco. Sujeta el cubo con una esquina blanca abajo y mantenla ahí.
+Tu objetivo es poner las cuatro esquinas blancas abajo, con sus colores laterales coincidiendo entre sí.
+
+## Insertar una esquina desde arriba
+
+Busca una esquina blanca en la capa superior. Gira arriba (`U`) hasta que la esquina quede **encima de su sitio**,
+delante a la derecha. Luego repite este movimiento corto hasta que la esquina baje a su sitio con el blanco hacia abajo:
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" size={2} expect="solved" />
+
+A veces tendrás que repetirlo tres o cinco veces. Es normal: sigue hasta que la
+esquina quede resuelta. Nunca romperás las esquinas ya colocadas si solo insertas delante a la derecha.
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" size={2} expect="solved" />
+
+> Consejo: ¿una esquina blanca atascada abajo en el sitio equivocado? Ponla delante a la derecha y haz `R U R' U'`
+> una vez. Sube arriba y podrás insertarla como siempre.

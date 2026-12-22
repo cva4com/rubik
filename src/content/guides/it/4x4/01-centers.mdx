@@ -1,0 +1,37 @@
+---
+title: Centri
+description: 'Costruisci i sei centri 2×2: il primo passo del metodo di riduzione.'
+puzzle: 4x4
+method: reduction
+level: intermediate
+order: 1
+courseTitle: 4×4 (riduzione)
+courseSummary: >-
+  Riduci il 4×4 a un 3×3: centri, coppie di spigoli, risolvilo come un 3×3 e
+  correggi la parità.
+minutes: 60
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: cfb6db12bbd63930
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Il metodo di **riduzione** trasforma il 4×4 in un grande 3×3: costruisci i centri, accoppia gli spigoli, poi risolvi come un 3×3.
+
+Su un 4×4 i centri possono muoversi, quindi non c'è uno schema di colori fisso. Ricorda: bianco opposto al giallo, verde opposto al blu,
+rosso opposto all'arancione, e con il bianco in alto e il verde davanti il rosso è a **destra**.
+
+## Costruire i centri
+
+1. Fai il centro bianco (blocco 2×2) su una faccia.
+2. Fai il centro giallo sulla faccia opposta.
+3. Costruisci i quattro centri laterali. Sposta i pezzi tra le facce con mosse doppie, poi rimetti a posto la faccia:
+
+<AlgPlayer alg="Rw U Rw'" size={4} title="Portare su un pezzo di centro" />
+<AlgPlayer alg="Rw U2 Rw'" size={4} title="Portare un pezzo di centro dall'altra parte" />
+
+> Consiglio: costruisci ogni centro come due barre 1×2, poi unisci le barre.

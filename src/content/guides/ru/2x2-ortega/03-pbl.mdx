@@ -1,0 +1,32 @@
+---
+title: Перестановка обоих слоёв (PBL)
+description: Расставьте верхние и нижние углы одновременно.
+puzzle: 2x2
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: fa2d9ec98f366713
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
+Теперь обе грани собраны. Посмотрите на каждый слой: есть ли сторона с двумя одинаковыми цветами («полоса») или такой нет («диагональ»)?
+
+### Исправить нужно только верхний слой
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" title="Верх: соседний обмен" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" size={2} expect="top-oriented" title="Верх: диагональный обмен" />
+
+Если исправить нужно только низ, переверните кубик (`x2`) и используйте те же алгоритмы.
+
+### Исправить нужно оба слоя
+
+<AlgPlayer alg="R2 F2 R2" size={2} title="Диагональ + диагональ" />
+<AlgPlayer alg="R2 U' B2 U2 R2 U' R2" size={2} title="Полоса + полоса" />
+<AlgPlayer alg="R U' R F2 R' U R'" size={2} title="Полоса сверху + диагональ снизу" />
+
+Закончите поворотом верхнего или нижнего слоя. С практикой сборки методом Ортеги укладываются меньше чем в 10 секунд.

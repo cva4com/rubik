@@ -1,0 +1,12 @@
+---
+name: MoYu RS3M
+blurb: 3×3 แม่เหล็กราคาย่อมเยา แนะนำมือใหม่ได้ง่าย
+i18n:
+  source: en
+  sourceHash: 8322ff881b628e4c
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-16'
+  model: claude-opus-5-5
+---
+
