@@ -46,6 +46,8 @@
 | axe-core WCAG 2.1 AA, 15 trang × sáng / tối | 0 lỗi |
 | Bàn phím (Tab, `/`, Esc) | đúng thứ tự, có vòng focus |
 | `dist/` | 137 MB, 4 822 tệp |
+| Bộ đếm online (`wrangler dev` + Playwright) | 3 tab → 3; đóng 1 → 2; tắt Worker → ẩn; origin lạ → 403; 360 px không tràn |
+| Unit test bộ đếm (`online-counter.test.ts`) | 5 test: origin, thông điệp, backoff, cấu hình |
 
 ## Kiểm thử tự động — Bruno
 
@@ -179,4 +181,4 @@ Lần test gần nhất: chưa test
 | KH-3 | Cài PWA, tắt mạng → mở được Chơi online và Timer (AC-37) | ⬜ Chưa test | | |
 | KH-4 | Có Chính sách riêng tư, Điều khoản, Công bố affiliate, Liên hệ, 404 ở 18 ngôn ngữ; không có banner cookie khi không dùng dịch vụ đặt cookie (AC-38) | ⬜ Chưa test | | |
 | KH-5 | Chạy Lighthouse mobile trang chủ và một bài viết → 4 mục từ 90 (AC-39) | ⬜ Chưa test | | AI đo trên máy ảo: chủ 98/98/96/100, bài viết 100×4 |
-| KH-6 | Bộ đếm online: mở 3 tab → số tăng 3; đóng tab → số giảm; tắt dịch vụ → bộ đếm ẩn (AC-40) | ⬜ Chưa test | | Chờ T36, T37 |
+| KH-6 | Bộ đếm online: mở 3 tab → số tăng 3; đóng tab → số giảm; tắt dịch vụ → bộ đếm ẩn (AC-40) | ⬜ Chưa test | | Cần deploy Worker trước. AI thử với wrangler dev 22/12: 3 → 2, tắt Worker → ẩn |

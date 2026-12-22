@@ -6,13 +6,13 @@ description: >-
 summary: >-
   Keine Konten und keine Tracking-Cookies. Deine Timer-Ergebnisse, dein
   Lernfortschritt, Theme und Sprache bleiben in deinem eigenen Browser.
-updatedDate: 2026-12-16T00:00:00.000Z
+updatedDate: 2026-12-22
 i18n:
   source: en
-  sourceHash: 1fee84b2a5018824
+  sourceHash: 67fc54ffc11a56f5
   machine: true
   reviewed: false
-  translatedAt: '2026-12-16'
+  translatedAt: '2026-12-22'
   model: claude-opus-5-5
 ---
 
@@ -44,7 +44,7 @@ Einige Funktionen laden Inhalte anderer Unternehmen. Diese erhalten dann deine I
 - **Hosting – GitHub Pages (GitHub, Inc.).** Jeder Besuch wird von GitHub ausgeliefert; GitHub kann technische Protokolle einschließlich IP-Adressen zu Sicherheitszwecken speichern.
 - **Videos – YouTube (Google).** Die Video- und Startseite zeigen Vorschaubilder von `i.ytimg.com`. Der eigentliche Player (erweiterter Datenschutzmodus, `youtube-nocookie.com`) lädt erst, wenn du auf Abspielen drückst; ab dann kann YouTube Daten in deinem Browser speichern.
 - **Kommentare – giscus und GitHub Discussions.** Der Kommentarbereich am Ende einer Anleitung oder eines Artikels lädt von `giscus.app`, wenn du dorthin scrollst. Lesen geht ohne Konto; zum Schreiben meldest du dich in diesem Bereich bei GitHub an.
-- **Online-Besucherzähler.** Falls diese Funktion hinzukommt, wird diese Erklärung vorher aktualisiert und nennt den Dienst und die Daten, die er erhält.
+- **Online-Besucherzähler — Cloudflare Workers.** Wenn der Zähler im Header angezeigt wird, hält dein Browser eine WebSocket-Verbindung zu unserem kleinen Zähler auf Cloudflare Workers (Cloudflare, Inc.) offen. Er zählt nur, wie viele Verbindungen offen sind, und schickt diese Zahl zurück. Es wird nichts gespeichert und kein Cookie oder Kennzeichen gesetzt. Wie bei jeder Web-Anfrage sieht Cloudflare deine IP-Adresse, um die Verbindung herzustellen. Die Verbindung endet, wenn du die Seite verlässt, oder nach 5 Minuten in einem Hintergrund-Tab.
 
 Rubik A4 nutzt keine Analysewerkzeuge, keine Werbenetzwerke und keine Tracking-Pixel. Schriften und Skripte kommen von dieser Seite, nicht von einem fremden CDN.
 

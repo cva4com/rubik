@@ -6,13 +6,13 @@ description: >-
 summary: >-
   Pas de compte ni de cookies de suivi. Vos temps, votre progression, le thème
   et la langue restent dans votre propre navigateur.
-updatedDate: 2026-12-16T00:00:00.000Z
+updatedDate: 2026-12-22
 i18n:
   source: en
-  sourceHash: 1fee84b2a5018824
+  sourceHash: 67fc54ffc11a56f5
   machine: true
   reviewed: false
-  translatedAt: '2026-12-16'
+  translatedAt: '2026-12-22'
   model: claude-opus-5-5
 ---
 
@@ -44,7 +44,7 @@ Certaines fonctions chargent du contenu d'autres entreprises. Celles-ci reçoive
 - **Hébergement — GitHub Pages (GitHub, Inc.).** Chaque visite est servie par GitHub, qui peut conserver des journaux techniques, adresses IP comprises, pour des raisons de sécurité.
 - **Vidéos — YouTube (Google).** Les pages Vidéos et Accueil affichent des miniatures chargées depuis `i.ytimg.com`. Le lecteur (mode de confidentialité renforcée, `youtube-nocookie.com`) ne se charge que lorsque vous appuyez sur lecture ; à partir de là, YouTube peut enregistrer des données dans votre navigateur.
 - **Commentaires — giscus et GitHub Discussions.** La zone de commentaires en bas d'un guide ou d'un article se charge depuis `giscus.app` lorsque vous y arrivez. La lecture ne demande aucun compte ; pour écrire, vous vous connectez à GitHub dans cette zone.
-- **Compteur de visiteurs en ligne.** Si cette fonction est ajoutée, cette politique sera mise à jour avant son activation pour indiquer le service et les données qu'il reçoit.
+- **Compteur de visiteurs en ligne — Cloudflare Workers.** Lorsque le compteur s'affiche dans l'en-tête, votre navigateur garde une connexion WebSocket ouverte avec notre petit compteur hébergé sur Cloudflare Workers (Cloudflare, Inc.). Il compte seulement les connexions ouvertes et renvoie ce nombre. Rien n'est enregistré et aucun cookie ni identifiant n'est déposé. Comme pour toute requête web, Cloudflare voit votre adresse IP pour acheminer la connexion. La connexion se ferme quand vous quittez la page, ou après 5 minutes dans un onglet en arrière-plan.
 
 Rubik A4 n'utilise ni outil de mesure d'audience, ni régie publicitaire, ni pixel de suivi. Les polices et scripts sont servis par ce site, pas par un CDN tiers.
 

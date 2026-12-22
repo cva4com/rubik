@@ -6,13 +6,13 @@ description: >-
 summary: >-
   Bez kont i bez ciasteczek śledzących. Twoje czasy, postępy, motyw i język
   zostają w Twojej przeglądarce.
-updatedDate: 2026-12-16T00:00:00.000Z
+updatedDate: 2026-12-22
 i18n:
   source: en
-  sourceHash: 1fee84b2a5018824
+  sourceHash: 67fc54ffc11a56f5
   machine: true
   reviewed: false
-  translatedAt: '2026-12-16'
+  translatedAt: '2026-12-22'
   model: claude-opus-5-5
 ---
 
@@ -44,7 +44,7 @@ Niektóre funkcje wczytują treści innych firm. Otrzymują one wtedy Twój adre
 - **Hosting — GitHub Pages (GitHub, Inc.).** Każdą wizytę obsługuje GitHub, który może przechowywać logi techniczne, w tym adresy IP, ze względów bezpieczeństwa.
 - **Filmy — YouTube (Google).** Strony Filmy i Strona główna pokazują miniatury z `i.ytimg.com`. Odtwarzacz (tryb rozszerzonej prywatności, `youtube-nocookie.com`) wczytuje się dopiero po naciśnięciu odtwarzania; od tej chwili YouTube może zapisywać dane w Twojej przeglądarce.
 - **Komentarze — giscus i GitHub Discussions.** Pole komentarzy na końcu poradnika lub artykułu wczytuje się z `giscus.app`, gdy do niego przewiniesz. Czytanie nie wymaga konta; aby pisać, logujesz się do GitHuba w tym polu.
-- **Licznik osób online.** Jeśli ta funkcja zostanie dodana, polityka zostanie wcześniej zaktualizowana o nazwę usługi i dane, które otrzymuje.
+- **Licznik osób online — Cloudflare Workers.** Gdy licznik jest widoczny w nagłówku, przeglądarka utrzymuje jedno połączenie WebSocket z naszym małym licznikiem działającym w Cloudflare Workers (Cloudflare, Inc.). Liczy on tylko otwarte połączenia i odsyła tę liczbę. Nic nie jest zapisywane i nie są ustawiane żadne pliki cookie ani identyfikatory. Jak przy każdym żądaniu sieciowym Cloudflare widzi twój adres IP, aby obsłużyć połączenie. Połączenie zamyka się po opuszczeniu strony lub po 5 minutach w karcie w tle.
 
 Rubik A4 nie używa narzędzi analitycznych, sieci reklamowych ani pikseli śledzących. Czcionki i skrypty pochodzą z tej strony, a nie z zewnętrznego CDN.
 

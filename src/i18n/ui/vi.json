@@ -402,5 +402,7 @@
   "contact.question.title": "Hỏi hoặc góp ý",
   "contact.question.body": "Câu hỏi về cách giải, ý tưởng cho trang, hay bất cứ điều gì: mở một thảo luận.",
   "contact.question.cta": "Mở Discussions",
-  "contact.privacy": "Issue và thảo luận đều công khai trên GitHub. Đừng đăng thông tin cá nhân. Xem thêm:"
+  "contact.privacy": "Issue và thảo luận đều công khai trên GitHub. Đừng đăng thông tin cá nhân. Xem thêm:",
+  "online.count": "{n} đang online",
+  "online.title": "Số người đang xem Rubik A4 lúc này"
 }

@@ -402,5 +402,7 @@
   "contact.question.title": "질문 · 제안",
   "contact.question.body": "푸는 법 질문, 사이트 아이디어, 무엇이든 토론을 시작해 주세요.",
   "contact.question.cta": "Discussions 열기",
-  "contact.privacy": "issue와 토론은 GitHub에 공개돼요. 개인정보는 올리지 마세요. 함께 보기:"
+  "contact.privacy": "issue와 토론은 GitHub에 공개돼요. 개인정보는 올리지 마세요. 함께 보기:",
+  "online.count": "{n}명 접속 중",
+  "online.title": "지금 Rubik A4를 보고 있는 사람 수"
 }

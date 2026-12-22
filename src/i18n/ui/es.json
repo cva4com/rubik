@@ -402,5 +402,7 @@
   "contact.question.title": "Preguntar o sugerir",
   "contact.question.body": "Preguntas sobre cómo resolver, ideas para el sitio o cualquier otra cosa: abre una conversación.",
   "contact.question.cta": "Abrir Discussions",
-  "contact.privacy": "Los issues y las conversaciones son públicos en GitHub. No publiques datos personales. Consulta también:"
+  "contact.privacy": "Los issues y las conversaciones son públicos en GitHub. No publiques datos personales. Consulta también:",
+  "online.count": "{n} en línea",
+  "online.title": "Personas que ven Rubik A4 ahora mismo"
 }

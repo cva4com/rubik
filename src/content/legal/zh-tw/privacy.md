@@ -2,13 +2,13 @@
 title: 隱私政策
 description: Rubik A4 儲存什麼、頁面可能連線哪些第三方服務，以及你的權利。
 summary: 沒有賬號，也沒有跟蹤 Cookie。你的成績、學習進度、主題和語言都只儲存在你自己的瀏覽器裡。
-updatedDate: 2026-12-16T00:00:00.000Z
+updatedDate: 2026-12-22
 i18n:
   source: en
-  sourceHash: 1fee84b2a5018824
+  sourceHash: 67fc54ffc11a56f5
   machine: true
   reviewed: false
-  translatedAt: '2026-12-16'
+  translatedAt: '2026-12-22'
   model: claude-opus-5-5
 ---
 
@@ -40,7 +40,7 @@ Rubik A4 是一個業餘專案，透過 GitHub Pages 從倉庫 [cva4com/Rubik](h
 - **託管 — GitHub Pages（GitHub, Inc.）。** 每次訪問都由 GitHub 提供，GitHub 可能出於安全目的儲存包括 IP 地址在內的技術日誌。
 - **影片 — YouTube（Google）。** 影片頁和首頁會顯示從 `i.ytimg.com` 載入的縮圖。播放器本身（隱私增強模式，`youtube-nocookie.com`）只有在你點選播放後才會載入；從那時起 YouTube 可能會在你的瀏覽器中儲存資料。
 - **評論 — giscus 和 GitHub Discussions。** 教學或文章末尾的評論區在你滾動到它時才從 `giscus.app` 載入。閱讀無需賬號；要發表評論，需在評論區內登入 GitHub。
-- **線上人數統計。** 如果以後加入這項功能，我們會在啟用前更新本政策，寫明所用服務及其接收的資料。
+- **線上人數統計 — Cloudflare Workers。** 當頁首顯示線上人數時，你的瀏覽器會與我們部署在 Cloudflare Workers（Cloudflare, Inc.）上的小型計數器保持一個 WebSocket 連線。它只統計目前開啟的連線數並把這個數字傳回，不儲存任何資料，也不設定 Cookie 或識別碼。與任何網頁請求一樣，Cloudflare 會看到你的 IP 位址以建立連線。離開頁面或分頁在背景停留 5 分鐘後，連線會關閉。
 
 Rubik A4 不使用統計分析工具、廣告網路或跟蹤畫素。字型和指令碼由本站提供，而不是第三方 CDN。
 

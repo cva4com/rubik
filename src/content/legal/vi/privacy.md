@@ -6,10 +6,10 @@ description: >-
 summary: >-
   Không có tài khoản, không cookie theo dõi. Thành tích Timer, tiến độ học,
   theme và ngôn ngữ chỉ lưu trong trình duyệt của bạn.
-updatedDate: 2026-12-16T00:00:00.000Z
+updatedDate: 2026-12-22
 i18n:
   source: en
-  sourceHash: 1fee84b2a5018824
+  sourceHash: 67fc54ffc11a56f5
   machine: true
   reviewed: false
   translatedAt: '2026-12-16'
@@ -44,7 +44,7 @@ Một số tính năng tải nội dung từ công ty khác. Khi đó họ nhậ
 - **Lưu trữ trang — GitHub Pages (GitHub, Inc.).** Mỗi lượt truy cập do GitHub phục vụ; GitHub có thể lưu nhật ký kỹ thuật, kể cả địa chỉ IP, vì mục đích bảo mật.
 - **Video — YouTube (Google).** Trang Video và trang chủ hiện ảnh xem trước tải từ `i.ytimg.com`. Trình phát (chế độ tăng cường quyền riêng tư, `youtube-nocookie.com`) chỉ tải khi bạn bấm phát; từ lúc đó YouTube có thể lưu dữ liệu trong trình duyệt của bạn.
 - **Bình luận — giscus và GitHub Discussions.** Khung bình luận cuối bài hướng dẫn hoặc bài viết tải từ `giscus.app` khi bạn cuộn tới. Đọc không cần tài khoản; muốn viết thì đăng nhập GitHub ngay trong khung đó.
-- **Bộ đếm người đang online.** Nếu tính năng này được thêm, chính sách này sẽ được cập nhật để nêu tên dịch vụ và dữ liệu dịch vụ nhận được trước khi bật.
+- **Bộ đếm người đang online — Cloudflare Workers.** Khi bộ đếm hiện ở header, trình duyệt giữ một kết nối WebSocket tới bộ đếm nhỏ của chúng tôi chạy trên Cloudflare Workers (Cloudflare, Inc.). Bộ đếm chỉ đếm số kết nối đang mở và gửi lại con số đó. Không có gì được lưu, không đặt cookie hay mã định danh nào. Như mọi yêu cầu web, Cloudflare thấy địa chỉ IP của bạn để chuyển kết nối. Kết nối đóng khi bạn rời trang, hoặc sau 5 phút ở tab chạy nền.
 
 Rubik A4 không dùng công cụ phân tích, mạng quảng cáo hay pixel theo dõi. Phông chữ và mã chạy được phục vụ từ chính trang này, không qua CDN bên thứ ba.
 

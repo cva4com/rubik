@@ -2,13 +2,13 @@
 title: プライバシーポリシー
 description: Rubik A4 が保存する情報、ページが接続しうる外部サービス、そしてあなたの権利について。
 summary: アカウントも追跡用 Cookie もありません。タイム、学習の進み具合、テーマ、言語はあなたのブラウザの中だけに保存されます。
-updatedDate: 2026-12-16T00:00:00.000Z
+updatedDate: 2026-12-22
 i18n:
   source: en
-  sourceHash: 1fee84b2a5018824
+  sourceHash: 67fc54ffc11a56f5
   machine: true
   reviewed: false
-  translatedAt: '2026-12-16'
+  translatedAt: '2026-12-22'
   model: claude-opus-5-5
 ---
 
@@ -40,7 +40,7 @@ Rubik A4 は、リポジトリ [cva4com/Rubik](https://github.com/cva4com/Rubik)
 - **ホスティング — GitHub Pages(GitHub, Inc.)。** すべてのアクセスは GitHub が配信します。GitHub はセキュリティのため、IP アドレスを含む技術ログを保存することがあります。
 - **動画 — YouTube(Google)。** 動画ページとホームには `i.ytimg.com` から読み込むサムネイルが表示されます。プレーヤー本体(プライバシー強化モード、`youtube-nocookie.com`)は再生ボタンを押したときだけ読み込まれ、それ以降 YouTube がブラウザにデータを保存することがあります。
 - **コメント — giscus と GitHub Discussions。** 解説や記事の最後にあるコメント欄は、そこまでスクロールしたときに `giscus.app` から読み込まれます。読むだけならアカウント不要で、書き込むにはその欄の中で GitHub にログインします。
-- **オンライン人数カウンター。** この機能を追加する場合は、その前に本ポリシーを更新し、サービス名と受け取るデータを明記します。
+- **オンライン人数カウンター — Cloudflare Workers。** ヘッダーにカウンターが表示されているとき、ブラウザは Cloudflare Workers（Cloudflare, Inc.）上の小さなカウンターと WebSocket 接続を1本保ちます。開いている接続の数を数えてその数を返すだけで、何も保存せず、Cookie や識別子も設定しません。通常のウェブ通信と同様、接続のために Cloudflare はあなたの IP アドレスを受け取ります。ページを離れたとき、またはバックグラウンドのタブで5分経ったときに接続は閉じます。
 
 Rubik A4 はアクセス解析、広告ネットワーク、トラッキングピクセルを使用しません。フォントとスクリプトは外部 CDN ではなくこのサイトから配信しています。
 

@@ -1,7 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "node_modules"],
+  "exclude": ["dist", "node_modules", "workers/*/node_modules", "workers/online-counter/src/index.ts"],
   "compilerOptions": {
     "resolveJsonModule": true,
     "types": ["node"]

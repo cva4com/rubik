@@ -2,7 +2,7 @@
 title: Privacy policy
 description: What Rubik A4 stores, which third-party services a page may contact, and your rights.
 summary: No accounts and no tracking cookies. Your timer results, learning progress, theme and language stay in your own browser.
-updatedDate: 2026-12-16
+updatedDate: 2026-12-22
 ---
 
 This is a template written for a small, non-commercial static website. It is not legal advice; if you run a copy of Rubik A4 for an organisation, have it checked by a lawyer.
@@ -33,7 +33,7 @@ A few features load content from other companies. They receive your IP address a
 - **Hosting — GitHub Pages (GitHub, Inc.).** Every visit is served by GitHub, which may keep technical logs, including IP addresses, for security.
 - **Videos — YouTube (Google).** Video and home pages show preview images loaded from `i.ytimg.com`. The video player itself (privacy-enhanced mode, `youtube-nocookie.com`) loads only after you press play; from then on YouTube may store data in your browser.
 - **Comments — giscus and GitHub Discussions.** The comment box at the end of a guide or article loads from `giscus.app` when you scroll to it. Reading needs no account; to write, you sign in with GitHub inside that box.
-- **Online visitor counter.** If this feature is added, this policy will be updated to name the service and what it receives before it goes live.
+- **Online visitor counter — Cloudflare Workers.** When the counter is shown in the header, your browser keeps one WebSocket connection open to our small counter running on Cloudflare Workers (Cloudflare, Inc.). It only counts how many connections are open and sends that number back. Nothing is stored, and no cookie or identifier is set. Like any web request, Cloudflare sees your IP address to deliver the connection. The connection closes when you leave the page, or after 5 minutes in a background tab.
 
 Rubik A4 does not use analytics, advertising networks or tracking pixels. Fonts and scripts are served from this site, not from a third-party CDN.
 

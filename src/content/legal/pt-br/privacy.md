@@ -6,13 +6,13 @@ description: >-
 summary: >-
   Sem contas e sem cookies de rastreamento. Seus tempos, seu progresso, o tema e
   o idioma ficam no seu próprio navegador.
-updatedDate: 2026-12-16T00:00:00.000Z
+updatedDate: 2026-12-22
 i18n:
   source: en
-  sourceHash: 1fee84b2a5018824
+  sourceHash: 67fc54ffc11a56f5
   machine: true
   reviewed: false
-  translatedAt: '2026-12-16'
+  translatedAt: '2026-12-22'
   model: claude-opus-5-5
 ---
 
@@ -44,7 +44,7 @@ Alguns recursos carregam conteúdo de outras empresas. Nesse momento elas recebe
 - **Hospedagem — GitHub Pages (GitHub, Inc.).** Cada visita é servida pelo GitHub, que pode guardar registros técnicos, incluindo endereços IP, por segurança.
 - **Vídeos — YouTube (Google).** As páginas de Vídeos e Início mostram miniaturas carregadas de `i.ytimg.com`. O player (modo de privacidade aprimorada, `youtube-nocookie.com`) só carrega quando você aperta play; a partir daí o YouTube pode guardar dados no seu navegador.
 - **Comentários — giscus e GitHub Discussions.** A caixa de comentários no fim de um guia ou artigo carrega de `giscus.app` quando você rola até ela. Para ler não precisa de conta; para escrever, você entra no GitHub dentro dessa caixa.
-- **Contador de visitantes online.** Se esse recurso for adicionado, esta política será atualizada antes, dizendo qual é o serviço e quais dados ele recebe.
+- **Contador de visitantes online — Cloudflare Workers.** Quando o contador aparece no cabeçalho, seu navegador mantém uma conexão WebSocket aberta com nosso pequeno contador no Cloudflare Workers (Cloudflare, Inc.). Ele só conta quantas conexões estão abertas e devolve esse número. Nada é armazenado e nenhum cookie ou identificador é definido. Como em qualquer requisição web, a Cloudflare vê seu endereço IP para entregar a conexão. A conexão fecha quando você sai da página ou após 5 minutos numa aba em segundo plano.
 
 O Rubik A4 não usa ferramentas de análise, redes de anúncios nem pixels de rastreamento. Fontes e scripts vêm deste site, não de uma CDN de terceiros.
 

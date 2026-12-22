@@ -148,7 +148,7 @@ Mọi collection có chữ đều có trường tùy chọn `i18n` {source, sour
 - Không lưu giá cố định (giá thay đổi liên tục); chỉ ghi "khoảng giá tham khảo" kèm ngày cập nhật, hoặc không ghi giá.
 - Mỗi chương trình affiliate (Amazon Associates từng thị trường, AliExpress Portals, Shopee / Lazada Affiliate, shop chuyên Rubik) phải được **bạn tự đăng ký**; khi chưa có mã affiliate thì dùng link thường.
 
-### Đếm số người online — các phương án (chưa chốt)
+### Đếm số người online — các phương án (đã chốt: C, 2026-12-22)
 
 GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần một dịch vụ ngoài.
 
@@ -161,6 +161,19 @@ GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần
 | E | **Không đếm online**, chỉ hiện tổng lượt xem (GoatCounter / Cloudflare Web Analytics) | Miễn phí | Không phải bảo trì | Không đáp ứng "số người online" |
 
 **Đề xuất của AI:** C (hoặc D nếu muốn đơn giản), vì không có trần 100 / 200 người và không bị tạm dừng. Bạn chốt ở việc T36.
+
+**Quyết định (T36, 2026-12-22):** bạn chọn **C**. Giới hạn đã kiểm lại ngày 22/12, không đổi so với bảng: Firebase Spark 100 kết nối; Supabase Free 200 kết nối và tạm dừng sau 1 tuần ít hoạt động; Workers Free 100.000 request/ngày, tính cả tin nhắn WebSocket gửi tới Durable Object.
+
+Thiết kế (T37):
+- **Worker:** `workers/online-counter/` (Worker `rubik-a4-online`). Một Durable Object `Presence` tên `global`, dùng SQLite (gói Free bắt buộc), WebSocket Hibernation.
+- **Giao thức:** server chỉ đẩy `{"n": số}` khi có tab vào / ra; trình duyệt không gửi gì lên. Mỗi lượt mở trang tốn khoảng 2 request, nên quota đủ cho khoảng 50.000 lượt mỗi ngày.
+- **Origin:** chỉ nhận origin trong `ALLOWED_ORIGINS` (`https://cva4com.github.io`, `http://localhost:*`); origin khác bị trả 403.
+- **Trình duyệt:** `OnlineCounter.astro` (header) và `src/lib/online-counter.ts`.
+  - Không có endpoint (`src/data/online.json` hoặc `PUBLIC_ONLINE_ENDPOINT`) thì không render gì và không mở kết nối.
+  - Kết nối lúc trình duyệt rảnh. Lỗi, vượt quota hoặc Worker tắt thì ẩn, thử lại tối đa 4 lần (2 → 16 s).
+  - Tab ẩn quá 5 phút thì ngắt; hiện lại thì nối lại.
+  - Màn hẹp chỉ hiện chấm xanh và con số.
+- **Riêng tư:** không lưu dữ liệu, không cookie. Chính sách riêng tư (18 ngôn ngữ) đã ghi tên Cloudflare và dữ liệu Cloudflare nhận.
 
 ### Nguyên tắc áp dụng
 
@@ -451,20 +464,20 @@ GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần
 - **Lý do cần Opus:** quyết định có đánh đổi lâu dài (chi phí, giới hạn, bảo trì).
 - **Mô tả:** cập nhật bảng phương án (giới hạn dịch vụ có thể đã đổi), hỏi bạn chốt bằng popup, ghi quyết định vào mục Thiết kế.
 - **Tiêu chí hoàn thành:** phương án được bạn chọn và ghi lại.
-- **Trạng thái:** ❌ Bị chặn (chờ bạn chốt phương án)
+- **Trạng thái:** ✅ Hoàn thành (2026-12-22, Opus 5.5). Bạn chọn C (Cloudflare Worker + Durable Object). Quyết định và thiết kế ghi ở mục "Đếm số người online".
 
 #### T37. Làm bộ đếm online `[SONNET]`
 - **AC:** AC-40 · **Công sức:** 3 · **Phụ thuộc:** T36, T9
 - **Mô tả:** làm theo phương án đã chốt; hiển thị ở header; tự ẩn khi lỗi / vượt giới hạn; không gửi dữ liệu cá nhân.
 - **Tiêu chí hoàn thành:** mở 3 tab → số tăng 3; đóng tab → số giảm trong thời gian dự kiến của phương án.
-- **Trạng thái:** ❌ Bị chặn (chờ T36)
+- **Trạng thái:** ✅ Code xong (2026-12-22, Opus 5.5; việc [SONNET] làm luôn theo yêu cầu "Làm hết đến T38"). Thử với `wrangler dev` trên máy ảo: mở 3 tab (vi, ja, th) thì hiện 3; đóng 1 tab còn 2 trong khoảng 2 giây; tắt Worker thì bộ đếm ẩn; origin lạ bị 403; màn 360 px không tràn. ⏸ Chờ bạn deploy Worker và điền endpoint (`workers/online-counter/README.md`).
 
 #### T38. Đối chiếu code với spec `[OPUS]`
 - **AC:** AC-1 → AC-40 · **Công sức:** 2 · **Phụ thuộc:** mọi việc còn lại
 - **Lý do cần Opus:** rà soát tìm sai lệch tinh vi giữa code và spec.
 - **Mô tả:** so từng AC với code; thiếu thì thêm việc; khác spec thì hỏi bạn có tạo CR không.
 - **Tiêu chí hoàn thành:** mọi AC có bằng chứng đạt trong `test.md`.
-- **Trạng thái:** ✅ Hoàn thành (2026-12-22, Opus 5.5), trừ AC-40 (chờ T36/T37). Đối chiếu trên `dist/`: 18 thư mục ngôn ngữ; không có form / link đăng nhập; 37 hreflang mỗi trang, sitemap 1 818 URL; đủ 11 nhóm hướng dẫn; RSS bài báo và blog ở cả 18 ngôn ngữ; video dùng youtube-nocookie, không có iframe khi chưa bấm; ảnh AVIF + WebP; trang pháp lý / liên hệ đủ 18 ngôn ngữ, không banner cookie; link mua có `target=_blank` và `rel` đúng. Không phát hiện chỗ khác spec cần CR. Còn cần kiểm trên máy thật: fps (AC-23), YouTube cho nhúng (AC-30), giscus sau khi điền id (AC-35), PWA cài đặt (AC-37).
+- **Trạng thái:** ✅ Hoàn thành (2026-12-22, Opus 5.5). AC-40 đạt trên máy ảo; cần bạn deploy Worker để chạy thật. Đối chiếu trên `dist/`: 18 thư mục ngôn ngữ; không có form / link đăng nhập; 37 hreflang mỗi trang, sitemap 1 818 URL; đủ 11 nhóm hướng dẫn; RSS bài báo và blog ở cả 18 ngôn ngữ; video dùng youtube-nocookie, không có iframe khi chưa bấm; ảnh AVIF + WebP; trang pháp lý / liên hệ đủ 18 ngôn ngữ, không banner cookie; link mua có `target=_blank` và `rel` đúng. Không phát hiện chỗ khác spec cần CR. Còn cần kiểm trên máy thật: fps (AC-23), YouTube cho nhúng (AC-30), giscus sau khi điền id (AC-35), PWA cài đặt (AC-37).
 
 ## Phát hiện thêm (chưa xử lý, cần bạn xác nhận)
 

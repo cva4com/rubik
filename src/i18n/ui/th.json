@@ -402,5 +402,7 @@
   "contact.question.title": "ถามหรือเสนอแนะ",
   "contact.question.body": "คำถามเรื่องวิธีแก้ ไอเดียสำหรับเว็บ หรืออะไรก็ได้: เริ่มการพูดคุย",
   "contact.question.cta": "เปิด Discussions",
-  "contact.privacy": "issue และการพูดคุยเป็นสาธารณะบน GitHub อย่าโพสต์ข้อมูลส่วนตัว ดูเพิ่มเติม:"
+  "contact.privacy": "issue และการพูดคุยเป็นสาธารณะบน GitHub อย่าโพสต์ข้อมูลส่วนตัว ดูเพิ่มเติม:",
+  "online.count": "ออนไลน์ {n} คน",
+  "online.title": "จำนวนคนที่กำลังดู Rubik A4 ตอนนี้"
 }

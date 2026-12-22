@@ -402,5 +402,7 @@
   "contact.question.title": "提问或建议",
   "contact.question.body": "关于还原的问题、对网站的想法或其他任何事：发起一个讨论。",
   "contact.question.cta": "打开 Discussions",
-  "contact.privacy": "issue 和讨论在 GitHub 上是公开的。请不要发布个人信息。另见："
+  "contact.privacy": "issue 和讨论在 GitHub 上是公开的。请不要发布个人信息。另见：",
+  "online.count": "{n} 人在线",
+  "online.title": "正在浏览 Rubik A4 的人数"
 }

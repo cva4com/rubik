@@ -6,13 +6,13 @@ description: >-
 summary: >-
   Tiada akaun dan tiada kuki penjejak. Masa, kemajuan belajar, tema dan bahasa
   anda kekal dalam pelayar anda sendiri.
-updatedDate: 2026-12-16T00:00:00.000Z
+updatedDate: 2026-12-22
 i18n:
   source: en
-  sourceHash: 1fee84b2a5018824
+  sourceHash: 67fc54ffc11a56f5
   machine: true
   reviewed: false
-  translatedAt: '2026-12-16'
+  translatedAt: '2026-12-22'
   model: claude-opus-5-5
 ---
 
@@ -44,7 +44,7 @@ Sesetengah ciri memuatkan kandungan daripada syarikat lain. Ketika itu mereka me
 - **Pengehosan — GitHub Pages (GitHub, Inc.).** Setiap lawatan dihantar oleh GitHub, yang mungkin menyimpan log teknikal, termasuk alamat IP, untuk keselamatan.
 - **Video — YouTube (Google).** Halaman Video dan laman utama memaparkan gambar pratonton dari `i.ytimg.com`. Pemain video (mod privasi dipertingkat, `youtube-nocookie.com`) hanya dimuatkan apabila anda menekan main; sejak itu YouTube mungkin menyimpan data dalam pelayar anda.
 - **Komen — giscus dan GitHub Discussions.** Kotak komen di hujung panduan atau artikel dimuatkan dari `giscus.app` apabila anda menatal ke situ. Membaca tidak memerlukan akaun; untuk menulis, anda log masuk ke GitHub di dalam kotak itu.
-- **Pembilang pelawat dalam talian.** Jika ciri ini ditambah, dasar ini akan dikemas kini lebih dahulu dengan nama perkhidmatan dan data yang diterimanya.
+- **Pembilang pelawat dalam talian — Cloudflare Workers.** Apabila pembilang dipaparkan di pengepala, pelayar anda mengekalkan satu sambungan WebSocket ke pembilang kecil kami di Cloudflare Workers (Cloudflare, Inc.). Ia hanya mengira bilangan sambungan yang terbuka dan menghantar semula nombor itu. Tiada apa-apa disimpan dan tiada kuki atau pengecam ditetapkan. Seperti mana-mana permintaan web, Cloudflare melihat alamat IP anda untuk menghantar sambungan. Sambungan ditutup apabila anda meninggalkan halaman atau selepas 5 minit di tab latar belakang.
 
 Rubik A4 tidak menggunakan alat analitik, rangkaian iklan atau piksel penjejak. Fon dan skrip dihantar dari laman ini, bukan dari CDN pihak ketiga.
 

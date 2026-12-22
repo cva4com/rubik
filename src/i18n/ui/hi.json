@@ -402,5 +402,7 @@
   "contact.question.title": "पूछें या सुझाएँ",
   "contact.question.body": "हल करने के सवाल, साइट के लिए आइडिया या कुछ और: चर्चा शुरू करें।",
   "contact.question.cta": "Discussions खोलें",
-  "contact.privacy": "issue और चर्चाएँ GitHub पर सार्वजनिक हैं। निजी जानकारी पोस्ट न करें। यह भी देखें:"
+  "contact.privacy": "issue और चर्चाएँ GitHub पर सार्वजनिक हैं। निजी जानकारी पोस्ट न करें। यह भी देखें:",
+  "online.count": "{n} ऑनलाइन",
+  "online.title": "अभी Rubik A4 देख रहे लोग"
 }

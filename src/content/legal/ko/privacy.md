@@ -2,13 +2,13 @@
 title: 개인정보 처리방침
 description: 'Rubik A4가 무엇을 저장하는지, 페이지가 어떤 외부 서비스에 연결될 수 있는지, 그리고 여러분의 권리.'
 summary: '계정도, 추적 쿠키도 없어요. 기록, 학습 진도, 테마, 언어는 모두 여러분의 브라우저에만 저장돼요.'
-updatedDate: 2026-12-16T00:00:00.000Z
+updatedDate: 2026-12-22
 i18n:
   source: en
-  sourceHash: 1fee84b2a5018824
+  sourceHash: 67fc54ffc11a56f5
   machine: true
   reviewed: false
-  translatedAt: '2026-12-16'
+  translatedAt: '2026-12-22'
   model: claude-opus-5-5
 ---
 
@@ -40,7 +40,7 @@ Rubik A4는 [cva4com/Rubik](https://github.com/cva4com/Rubik) 저장소에서 Gi
 - **호스팅 — GitHub Pages(GitHub, Inc.).** 모든 방문은 GitHub가 전달하며, GitHub는 보안을 위해 IP 주소를 포함한 기술 로그를 보관할 수 있어요.
 - **동영상 — YouTube(Google).** 동영상 페이지와 홈에는 `i.ytimg.com`에서 불러온 미리보기 이미지가 보여요. 실제 플레이어(개인정보 보호 강화 모드, `youtube-nocookie.com`)는 재생을 누를 때만 불러오며, 그때부터 YouTube가 브라우저에 데이터를 저장할 수 있어요.
 - **댓글 — giscus와 GitHub Discussions.** 가이드나 아티클 끝의 댓글 영역은 그 위치까지 스크롤하면 `giscus.app`에서 불러와요. 읽기에는 계정이 필요 없고, 쓰려면 그 영역 안에서 GitHub에 로그인해요.
-- **온라인 접속자 수.** 이 기능을 추가하게 되면, 그 전에 이 방침을 업데이트해 서비스 이름과 받는 데이터를 밝힐게요.
+- **온라인 접속자 수 — Cloudflare Workers.** 헤더에 접속자 수가 보일 때, 브라우저는 Cloudflare Workers(Cloudflare, Inc.)에서 실행되는 작은 카운터와 WebSocket 연결 하나를 유지해요. 열린 연결 수만 세어 그 숫자를 돌려줄 뿐, 아무것도 저장하지 않고 쿠키나 식별자도 설정하지 않아요. 일반적인 웹 요청과 마찬가지로 Cloudflare는 연결을 위해 IP 주소를 받아요. 페이지를 떠나거나 백그라운드 탭에서 5분이 지나면 연결이 닫혀요.
 
 Rubik A4는 분석 도구, 광고 네트워크, 추적 픽셀을 쓰지 않아요. 글꼴과 스크립트는 외부 CDN이 아니라 이 사이트에서 제공해요.
 

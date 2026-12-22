@@ -402,5 +402,7 @@
   "contact.question.title": "Tanya atau cadang",
   "contact.question.body": "Soalan tentang cara menyelesaikan, idea untuk laman ini atau apa sahaja: mulakan perbincangan.",
   "contact.question.cta": "Buka Discussions",
-  "contact.privacy": "Issue dan perbincangan adalah awam di GitHub. Jangan siarkan maklumat peribadi. Lihat juga:"
+  "contact.privacy": "Issue dan perbincangan adalah awam di GitHub. Jangan siarkan maklumat peribadi. Lihat juga:",
+  "online.count": "{n} dalam talian",
+  "online.title": "Bilangan orang yang sedang melihat Rubik A4"
 }

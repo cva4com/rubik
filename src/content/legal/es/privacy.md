@@ -6,13 +6,13 @@ description: >-
 summary: >-
   Sin cuentas ni cookies de seguimiento. Tus tiempos, tu progreso, el tema y el
   idioma se quedan en tu propio navegador.
-updatedDate: 2026-12-16T00:00:00.000Z
+updatedDate: 2026-12-22
 i18n:
   source: en
-  sourceHash: 1fee84b2a5018824
+  sourceHash: 67fc54ffc11a56f5
   machine: true
   reviewed: false
-  translatedAt: '2026-12-16'
+  translatedAt: '2026-12-22'
   model: claude-opus-5-5
 ---
 
@@ -44,7 +44,7 @@ Algunas funciones cargan contenido de otras empresas. En ese momento reciben tu 
 - **Alojamiento: GitHub Pages (GitHub, Inc.).** Cada visita la sirve GitHub, que puede guardar registros técnicos, incluidas direcciones IP, por seguridad.
 - **Vídeos: YouTube (Google).** Las páginas de vídeos y de inicio muestran miniaturas cargadas desde `i.ytimg.com`. El reproductor (modo de privacidad mejorada, `youtube-nocookie.com`) solo se carga cuando pulsas reproducir; a partir de ahí YouTube puede guardar datos en tu navegador.
 - **Comentarios: giscus y GitHub Discussions.** El cuadro de comentarios al final de una guía o artículo se carga desde `giscus.app` cuando llegas a él. Leer no requiere cuenta; para escribir, inicias sesión con GitHub dentro de ese cuadro.
-- **Contador de visitantes en línea.** Si se añade esta función, esta política se actualizará antes para indicar el servicio y qué datos recibe.
+- **Contador de visitantes en línea — Cloudflare Workers.** Cuando el contador aparece en la cabecera, tu navegador mantiene una conexión WebSocket abierta con nuestro pequeño contador alojado en Cloudflare Workers (Cloudflare, Inc.). Solo cuenta cuántas conexiones hay abiertas y devuelve ese número. No se guarda nada ni se establece ninguna cookie o identificador. Como en cualquier petición web, Cloudflare ve tu dirección IP para entregar la conexión. La conexión se cierra al salir de la página o tras 5 minutos en una pestaña en segundo plano.
 
 Rubik A4 no usa analítica, redes de publicidad ni píxeles de seguimiento. Las fuentes y los scripts se sirven desde este sitio, no desde un CDN de terceros.
 

@@ -6,13 +6,13 @@ description: >-
 summary: >-
   Niente account e niente cookie di tracciamento. Tempi, progressi, tema e
   lingua restano nel tuo browser.
-updatedDate: 2026-12-16T00:00:00.000Z
+updatedDate: 2026-12-22
 i18n:
   source: en
-  sourceHash: 1fee84b2a5018824
+  sourceHash: 67fc54ffc11a56f5
   machine: true
   reviewed: false
-  translatedAt: '2026-12-16'
+  translatedAt: '2026-12-22'
   model: claude-opus-5-5
 ---
 
@@ -44,7 +44,7 @@ Alcune funzioni caricano contenuti di altre aziende. In quel momento ricevono il
 - **Hosting — GitHub Pages (GitHub, Inc.).** Ogni visita è servita da GitHub, che può conservare log tecnici, compresi indirizzi IP, per motivi di sicurezza.
 - **Video — YouTube (Google).** Le pagine Video e Home mostrano anteprime caricate da `i.ytimg.com`. Il lettore (modalità privacy avanzata, `youtube-nocookie.com`) si carica solo quando premi play; da quel momento YouTube può salvare dati nel tuo browser.
 - **Commenti — giscus e GitHub Discussions.** Il riquadro dei commenti in fondo a una guida o a un articolo si carica da `giscus.app` quando ci arrivi. Per leggere non serve un account; per scrivere accedi a GitHub dentro quel riquadro.
-- **Contatore dei visitatori online.** Se questa funzione verrà aggiunta, l'informativa sarà aggiornata prima, indicando il servizio e i dati che riceve.
+- **Contatore dei visitatori online — Cloudflare Workers.** Quando il contatore compare nell'intestazione, il browser tiene aperta una connessione WebSocket con il nostro piccolo contatore su Cloudflare Workers (Cloudflare, Inc.). Conta solo quante connessioni sono aperte e rimanda quel numero. Non viene salvato nulla e non viene impostato alcun cookie o identificativo. Come per qualsiasi richiesta web, Cloudflare vede il tuo indirizzo IP per consegnare la connessione. La connessione si chiude quando lasci la pagina o dopo 5 minuti in una scheda in background.
 
 Rubik A4 non usa strumenti di analisi, reti pubblicitarie o pixel di tracciamento. Font e script sono serviti da questo sito, non da un CDN esterno.
 

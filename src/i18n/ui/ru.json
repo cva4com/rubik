@@ -402,5 +402,7 @@
   "contact.question.title": "Вопрос или предложение",
   "contact.question.body": "Вопросы о сборке, идеи для сайта или что-то ещё: начните обсуждение.",
   "contact.question.cta": "Открыть Discussions",
-  "contact.privacy": "Issues и обсуждения публичны на GitHub. Не публикуйте личные данные. См. также:"
+  "contact.privacy": "Issues и обсуждения публичны на GitHub. Не публикуйте личные данные. См. также:",
+  "online.count": "{n} онлайн",
+  "online.title": "Сколько человек сейчас на Rubik A4"
 }

@@ -1,0 +1,86 @@
+---
+/** Bộ đếm người đang xem (T37, AC-40). Ẩn hoàn toàn khi chưa cấu hình endpoint, khi lỗi hoặc vượt quota. */
+import online from '../../data/online.json';
+import { t, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+// Biến môi trường lúc build (vd. trong GitHub Actions) được ưu tiên hơn file cấu hình.
+const endpoint = (import.meta.env.PUBLIC_ONLINE_ENDPOINT || online.endpoint).trim();
+---
+
+{endpoint && (
+  <span
+    class="online"
+    hidden
+    data-online
+    data-endpoint={endpoint}
+    data-template={t(locale, 'online.count')}
+    title={t(locale, 'online.title')}
+    role="status"
+  >
+    <span class="dot" aria-hidden="true" />
+    <span class="full" data-online-n />
+    <span class="short" data-online-short aria-hidden="true" />
+  </span>
+)}
+
+<script>
+  import { mountOnlineCounter } from '../../lib/online-counter';
+
+  document.querySelectorAll<HTMLElement>('[data-online]').forEach((el) => {
+    const tpl = el.dataset.template ?? '{n}';
+    const nf = new Intl.NumberFormat(document.documentElement.lang || undefined);
+    const short = el.querySelector<HTMLElement>('[data-online-short]');
+    mountOnlineCounter(el, el.dataset.endpoint ?? '', (n) => {
+      if (short) short.textContent = nf.format(n);
+      return tpl.replace('{n}', nf.format(n));
+    });
+  });
+</script>
+
+<style>
+  .online {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: var(--border);
+    border-radius: 999px;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    white-space: nowrap;
+  }
+  .online[hidden] {
+    display: none;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-success);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-success) 25%, transparent);
+  }
+  .short {
+    display: none;
+  }
+  /* Màn hẹp: chỉ hiện chấm xanh + con số; câu đầy đủ vẫn còn cho trình đọc màn hình. */
+  @media (max-width: 640px) {
+    .online {
+      padding: 4px 8px;
+    }
+    .short {
+      display: inline;
+    }
+    .full {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+</style>

@@ -1,0 +1,4 @@
+{
+  "_readme": "Bộ đếm online (T37). Điền địa chỉ WebSocket của Worker sau khi deploy, ví dụ wss://rubik-a4-online.<tên-tài-khoản>.workers.dev/ws. Để trống = ẩn bộ đếm. Xem workers/online-counter/README.md.",
+  "endpoint": ""
+}

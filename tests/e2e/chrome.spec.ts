@@ -41,3 +41,13 @@ test('mobile 390px: không tràn ngang, menu mở được (AC-5)', async ({ pag
   await page.locator('.menu summary').click();
   await expect(page.getByRole('link', { name: 'Play 3D' })).toBeVisible();
 });
+
+test('bộ đếm online ẩn hoàn toàn khi chưa cấu hình endpoint (AC-40)', async ({ page }) => {
+  test.skip(!!process.env.PUBLIC_ONLINE_ENDPOINT, 'đang build với endpoint thật');
+  const ws: string[] = [];
+  page.on('websocket', (w) => ws.push(w.url()));
+  await page.goto('vi/');
+  await page.waitForTimeout(2500);
+  await expect(page.locator('[data-online]')).toHaveCount(0);
+  expect(ws).toEqual([]);
+});

@@ -6,13 +6,13 @@ description: >-
 summary: >-
   Tanpa akun dan tanpa cookie pelacak. Waktu, progres belajar, tema, dan
   bahasamu tetap di browsermu sendiri.
-updatedDate: 2026-12-16T00:00:00.000Z
+updatedDate: 2026-12-22
 i18n:
   source: en
-  sourceHash: 1fee84b2a5018824
+  sourceHash: 67fc54ffc11a56f5
   machine: true
   reviewed: false
-  translatedAt: '2026-12-16'
+  translatedAt: '2026-12-22'
   model: claude-opus-5-5
 ---
 
@@ -44,7 +44,7 @@ Beberapa fitur memuat konten dari perusahaan lain. Saat itu mereka menerima alam
 - **Hosting — GitHub Pages (GitHub, Inc.).** Setiap kunjungan dilayani oleh GitHub, yang dapat menyimpan log teknis, termasuk alamat IP, untuk keamanan.
 - **Video — YouTube (Google).** Halaman Video dan beranda menampilkan gambar pratinjau dari `i.ytimg.com`. Pemutarnya (mode privasi yang ditingkatkan, `youtube-nocookie.com`) hanya dimuat saat kamu menekan putar; sejak itu YouTube dapat menyimpan data di browsermu.
 - **Komentar — giscus dan GitHub Discussions.** Kotak komentar di akhir panduan atau artikel dimuat dari `giscus.app` saat kamu menggulir ke sana. Membaca tidak perlu akun; untuk menulis, kamu masuk ke GitHub di dalam kotak itu.
-- **Penghitung pengunjung online.** Jika fitur ini ditambahkan, kebijakan ini akan diperbarui lebih dulu dengan menyebut layanannya dan data yang diterimanya.
+- **Penghitung pengunjung online — Cloudflare Workers.** Saat penghitung tampil di header, browsermu menjaga satu koneksi WebSocket ke penghitung kecil kami di Cloudflare Workers (Cloudflare, Inc.). Penghitung hanya menghitung jumlah koneksi yang terbuka dan mengirim balik angka itu. Tidak ada yang disimpan dan tidak ada cookie atau pengenal yang dipasang. Seperti permintaan web lainnya, Cloudflare melihat alamat IP-mu untuk menyalurkan koneksi. Koneksi ditutup saat kamu meninggalkan halaman atau setelah 5 menit di tab latar belakang.
 
 Rubik A4 tidak memakai alat analitik, jaringan iklan, atau piksel pelacak. Font dan skrip dilayani dari situs ini, bukan dari CDN pihak ketiga.
 
