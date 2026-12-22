@@ -68,6 +68,11 @@ const anyFallback = items.some((i) => i.isFallback);
               <div class="ans">
                 {i.entry.data.fig && <HelpFigure kind={i.entry.data.fig} />}
                 <i.Content />
+                {i.slug === 'lost' && (
+                  <p>
+                    <a href={localizePath(locale, 'tools/where-am-i/')}>{t(locale, 'where.entry.faq')} →</a>
+                  </p>
+                )}
               </div>
             </details>
           ))}

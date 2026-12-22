@@ -167,6 +167,12 @@ const jsonLd = step
           </a>
         )}
         {Content && <Content components={{ AlgPlayer }} />}
+        {step && course.slug === '3x3-beginner' && (
+          <p class="stuck" data-pagefind-ignore>
+            <span aria-hidden="true">🧭</span> {t(locale, 'where.entry.lesson')}{' '}
+            <a href={localizePath(locale, 'tools/where-am-i/')}>{t(locale, 'where.entry.lessonLink')} →</a>
+          </p>
+        )}
 
         {step && multi && (
           <button
@@ -238,6 +244,13 @@ const jsonLd = step
 </script>
 
 <style>
+  .stuck {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+    font-weight: 700;
+  }
   .roadmap {
     display: block;
     margin: 0 0 var(--space-5);

@@ -1,0 +1,638 @@
+---
+/** "Tôi đang kẹt ở đâu?" theo mockup M16, M17 (003, T4): nhập màu, báo bước đang kẹt và dẫn từng lượt xoay. */
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import CubeInput from '../../../../components/CubeInput.astro';
+import en from '../../../../i18n/ui/en.json';
+import { LOCALES, localizePath, t, type Locale, type UiKey } from '../../../../i18n';
+import { CubeModel } from '../../../../cube/model';
+import { isoDiagram } from '../../../../lib/cube-diagram';
+import { getCourses, stepPath } from '../../../../lib/guides';
+import { STAGES } from '../../../../solver/beginner';
+
+export function getStaticPaths() {
+  return LOCALES.map((l) => ({ params: { lang: l.code } }));
+}
+const locale = Astro.params.lang as Locale;
+const keys = Object.keys(en).filter((k) => k.startsWith('where.') || k.startsWith('move.')) as UiKey[];
+const i18n = JSON.stringify(Object.fromEntries(keys.map((k) => [k, t(locale, k)])));
+
+// Bài học của từng bước; hai bước cuối cùng nằm chung bài "Hoàn thành".
+const course = (await getCourses(locale)).find((c) => c.slug === '3x3-beginner')!;
+const lessons = [1, 2, 3, 4, 5, 6, 6].map((i) => {
+  const s = course.steps[i];
+  return { href: localizePath(locale, stepPath(course, s)), title: s.entry.data.title };
+});
+const solvedPic = isoDiagram(new CubeModel(3));
+---
+
+<BaseLayout
+  locale={locale}
+  title={t(locale, 'where.title')}
+  description={t(locale, 'where.lead')}
+  path="tools/where-am-i/"
+>
+  <main class="container page" id="where" data-pagefind-body data-i18n={i18n} data-lessons={JSON.stringify(lessons)}>
+    <section id="enter">
+      <p class="eyebrow">{t(locale, 'where.label').toUpperCase()}</p>
+      <h1 id="enterTitle" tabindex="-1">
+        {t(locale, 'where.title')}
+      </h1>
+      <p class="lead">{t(locale, 'where.lead')}</p>
+      <div class="cols" data-pagefind-ignore>
+        <section class="card">
+          <p class="eyebrow">{t(locale, 'where.step1').toUpperCase()}</p>
+          <div class="hold">
+            <span class="hold-pic" aria-hidden="true" set:html={solvedPic} />
+            <div>
+              <b>{t(locale, 'where.hold.title')}</b>
+              <p class="muted">{t(locale, 'where.hold.text')}</p>
+            </div>
+          </div>
+          <CubeInput locale={locale} hold="yellow-up" counts={false} />
+          <button type="button" class="pill primary wide" id="submit" disabled>
+            {t(locale, 'where.submit')} →
+          </button>
+        </section>
+        <aside class="card side">
+          <p class="eyebrow">{t(locale, 'where.aside.label').toUpperCase()}</p>
+          <h2>{t(locale, 'where.aside.title')}</h2>
+          <p class="muted">{t(locale, 'where.aside.text')}</p>
+          <div class="row">
+            <button type="button" class="pill" id="example">
+              🎲 {t(locale, 'where.example')}
+            </button>
+            <button type="button" class="pill" id="clear">
+              🗑 {t(locale, 'solver.clear')}
+            </button>
+          </div>
+          <p class="muted">
+            {t(locale, 'where.solver.ask')}{' '}
+            <a href={localizePath(locale, 'tools/solver/')}>{t(locale, 'where.solver.link')}</a>{' '}
+            {t(locale, 'where.solver.note')}
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="guide" hidden data-pagefind-ignore>
+      <button type="button" class="linklike" data-edit>
+        ← {t(locale, 'where.edit')}
+      </button>
+      <div class="intro" aria-live="polite">
+        <p class="eyebrow" id="eyebrow"></p>
+        <p class="title" id="title" role="heading" aria-level="1" tabindex="-1"></p>
+        <p class="lead" id="lead"></p>
+      </div>
+      <div class="cols">
+        <section class="card" id="turnCard">
+          <div class="hold">
+            <span class="hold-pic big" id="beforePic" aria-hidden="true"></span>
+            <div>
+              <b>{t(locale, 'where.hold.cube')}</b>
+              <p class="muted" id="holdText"></p>
+            </div>
+          </div>
+          <div class="two">
+            <div>
+              <p class="eyebrow" id="movesHead"></p>
+              <ol class="mv" id="moves"></ol>
+            </div>
+            <div class="after">
+              <p class="eyebrow">{t(locale, 'where.after').toUpperCase()}</p>
+              <span class="after-pic" id="afterPic" aria-hidden="true"></span>
+              <canvas id="view3d" aria-label={t(locale, 'where.view3d')} hidden></canvas>
+              <button type="button" class="pill" id="play3d">
+                ▶ {t(locale, 'where.view3d')}
+              </button>
+            </div>
+          </div>
+          <div class="row">
+            <button type="button" class="pill primary" id="next">
+              ✓ {t(locale, 'where.next.done')}
+            </button>
+            <button type="button" class="pill" id="back">
+              ↶ {t(locale, 'where.back')}
+            </button>
+          </div>
+          <p class="muted">
+            {t(locale, 'where.mismatch')}{' '}
+            <button type="button" class="linklike" data-edit>
+              {t(locale, 'where.reenter')}
+            </button>{' '}
+            {t(locale, 'where.mismatch.why')}
+          </p>
+        </section>
+        <section class="card done-card" id="doneCard" hidden>
+          <span class="done-pic" aria-hidden="true" set:html={solvedPic} />
+          <div class="row center">
+            <button type="button" class="pill primary" id="again">
+              {t(locale, 'where.solved.again')}
+            </button>
+            <a class="pill" href={localizePath(locale, 'guides/7-days/')}>
+              🗓 {t(locale, 'where.solved.roadmap')}
+            </a>
+            <a class="pill" href={localizePath(locale, 'timer/')}>
+              ⏱ {t(locale, 'nav.timer')}
+            </a>
+          </div>
+        </section>
+        <aside class="card">
+          <p class="eyebrow">{t(locale, 'where.progress').toUpperCase()}</p>
+          <ol class="steps" id="steps">
+            {STAGES.map((s, i) => (
+              <li>
+                <span class="n" data-n={i + 1}>
+                  {i + 1}
+                </span>
+                {t(locale, `where.stage.${s}` as UiKey)}
+                <small />
+              </li>
+            ))}
+          </ol>
+          <div class="row">
+            <a class="pill" id="lesson" href={lessons[0].href} />
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  import { CubeModel, encodeState, formatMove, randomMoves } from '../../../../cube';
+  import { isoDiagram } from '../../../../lib/cube-diagram';
+  import {
+    blankCells,
+    flipColor,
+    fromYellowTop,
+    mountCubeInput,
+    solvedCells,
+    toYellowTop,
+  } from '../../../../lib/cube-input';
+  import { describeMove } from '../../../../lib/self-setup';
+  import {
+    applyAlg,
+    applyTurn,
+    detectStage,
+    heldStates,
+    nextTurn,
+    STAGES,
+    type Turn,
+  } from '../../../../solver/beginner';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const root = $('where');
+  const dict = JSON.parse(root.dataset.i18n ?? '{}') as Record<string, string>;
+  const lessons = JSON.parse(root.dataset.lessons ?? '[]') as { href: string; title: string }[];
+  const tr = (k: string) => dict[k] ?? k;
+  const fill = (s: string, vars: Record<string, string | number>) =>
+    s.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? `{${k}}`));
+
+  /** Các trạng thái đã đi qua (vàng trên); phần tử cuối là cube hiện tại. */
+  let history: number[][] = [];
+  let turn: Turn | null = null;
+
+  const submit = $<HTMLButtonElement>('submit');
+  const input = mountCubeInput({
+    initial: blankCells(),
+    validText: tr('where.valid'),
+    onChange(_, res) {
+      submit.disabled = !res.ok;
+      $('msg').dataset.state = res.ok ? 'ok' : res.error.code === 'incomplete' ? 'warn' : 'err';
+    },
+  });
+
+  // ---------------- Xem 3D (chỉ tải Three.js khi bấm) ----------------
+  type View = import('../../../../cube/view').CubeView;
+  let view: View | null = null;
+  const canvas = $<HTMLCanvasElement>('view3d');
+  const play = $<HTMLButtonElement>('play3d');
+  play.addEventListener('click', async () => {
+    const shown = turn;
+    if (!shown) return;
+    const { CubeView, isWebGLAvailable, YELLOW_TOP } = await import('../../../../cube/view');
+    if (!isWebGLAvailable()) {
+      play.hidden = true;
+      return;
+    }
+    // Đã sang lượt khác trong lúc đang tải
+    if (turn !== shown) return;
+    canvas.hidden = false;
+    $('afterPic').hidden = true;
+    view ??= new CubeView(canvas, { interactive: false, keyboard: false, duration: 600, colors: YELLOW_TOP });
+    const { before } = heldStates(history[history.length - 1], shown);
+    view.setState(encodeState(new CubeModel(3, before)));
+    view.move(shown.moves.join(' '));
+  });
+
+  // ---------------- Chỉ dẫn ----------------
+  function moveItem(token: string, i: number) {
+    const d = describeMove(token, tr);
+    const li = document.createElement('li');
+    const n = document.createElement('span');
+    n.className = 'n';
+    n.textContent = String(i + 1);
+    const key = document.createElement('b');
+    key.textContent = token;
+    const text = document.createElement('span');
+    text.textContent = d.text;
+    const hint = document.createElement('small');
+    hint.textContent = d.hint;
+    text.append(hint);
+    li.append(n, key, text);
+    return li;
+  }
+
+  function render() {
+    const cells = history[history.length - 1];
+    const { stage, done } = detectStage(cells);
+    turn = nextTurn(cells);
+    const at = stage === 'solved' ? STAGES.length : STAGES.indexOf(stage);
+    canvas.hidden = true;
+    $('afterPic').hidden = false;
+
+    [...$('steps').children].forEach((li, i) => {
+      const [num, small] = [li.querySelector<HTMLElement>('.n')!, li.querySelector('small')!];
+      li.classList.toggle('done', i < at);
+      li.classList.toggle('on', i === at);
+      if (i === at) li.setAttribute('aria-current', 'step');
+      else li.removeAttribute('aria-current');
+      num.textContent = i < at ? '✓' : String(i + 1);
+      const unit = stage === 'corners' || stage === 'yellowFace' || stage === 'topCorners' ? 'corners' : 'edges';
+      small.textContent = i === at ? `${done}/4 ${tr(`where.unit.${unit}`)}` : '';
+    });
+
+    $('turnCard').hidden = !turn;
+    $('doneCard').hidden = Boolean(turn);
+    const lesson = $<HTMLAnchorElement>('lesson');
+    lesson.parentElement!.hidden = !turn;
+
+    if (!turn || stage === 'solved') {
+      $('eyebrow').textContent = tr('where.solved.label').toUpperCase();
+      $('title').textContent = `🎉 ${tr('where.solved.title')}`;
+      $('lead').textContent = tr(history.length > 1 ? 'where.solved.lead' : 'where.solved.already');
+      return;
+    }
+
+    $('eyebrow').textContent = fill(tr('where.eyebrow'), { n: at + 1 }).toUpperCase();
+    $('title').textContent = tr(`where.stage.${stage}`);
+    const what = tr(`where.case.${turn.caseId}`);
+    $('lead').textContent = `${fill(tr(`where.sum.${stage}`), { done })} ${fill(tr('where.next'), { what })}`;
+    lesson.href = lessons[at].href;
+    lesson.textContent = `📖 ${fill(tr('where.lesson'), { title: lessons[at].title })}`;
+
+    const { before, after } = heldStates(cells, turn);
+    $('beforePic').innerHTML = isoDiagram(new CubeModel(3, before));
+    $('afterPic').innerHTML = isoDiagram(new CubeModel(3, after));
+    $('holdText').textContent = fill(tr('where.hold.faces'), {
+      top: input.msgs['solver.color.3'],
+      front: input.msgs[`solver.color.${flipColor(turn.front)}`],
+    });
+    $('movesHead').textContent = `${fill(tr('where.movesHead'), { n: turn.moves.length })} — ${what}`.toUpperCase();
+    $('moves').replaceChildren(...turn.moves.map(moveItem));
+    $<HTMLButtonElement>('back').disabled = history.length < 2;
+  }
+
+  /** Vẽ lại, lưu cube hiện tại (để Solver và lần sửa màu thấy đúng cube trong tay) và đưa focus về tiêu đề. */
+  function update() {
+    input.set(fromYellowTop(history[history.length - 1]));
+    render();
+    $('title').focus({ preventScroll: true });
+    $('guide').scrollIntoView({ block: 'start' });
+  }
+
+  function showInput() {
+    turn = null;
+    $('guide').hidden = true;
+    $('enter').hidden = false;
+    $('enter').scrollIntoView({ block: 'start' });
+    $('enterTitle').focus({ preventScroll: true });
+  }
+
+  submit.addEventListener('click', () => {
+    history = [toYellowTop(input.get())];
+    $('enter').hidden = true;
+    $('guide').hidden = false;
+    update();
+  });
+  $('next').addEventListener('click', () => {
+    if (!turn) return;
+    history.push(applyTurn(history[history.length - 1], turn));
+    update();
+  });
+  $('back').addEventListener('click', () => {
+    if (history.length < 2) return;
+    history.pop();
+    update();
+  });
+  for (const b of document.querySelectorAll('[data-edit]')) b.addEventListener('click', showInput);
+  $('again').addEventListener('click', () => {
+    input.set(blankCells());
+    showInput();
+  });
+  $('clear').addEventListener('click', () => input.set(blankCells()));
+  // Cube ví dụ: xáo ngẫu nhiên rồi giải dở một đoạn, để thấy được mọi bước chứ không chỉ bước 1.
+  $('example').addEventListener('click', () => {
+    const scramble = randomMoves(3, 25)
+      .map((m) => formatMove(m, 3))
+      .join(' ');
+    let cells = applyAlg(solvedCells(), scramble);
+    const states = [cells];
+    for (let t = nextTurn(cells); t; t = nextTurn(cells)) states.push((cells = applyTurn(cells, t)));
+    input.set(fromYellowTop(states[Math.floor(states.length * (0.15 + Math.random() * 0.7))]));
+  });
+</script>
+
+<style>
+  .page {
+    padding-block: var(--space-8);
+  }
+  #enter,
+  #guide {
+    display: grid;
+    gap: var(--space-3);
+    scroll-margin-top: calc(var(--header-height) + var(--space-4));
+  }
+  #enter[hidden],
+  #guide[hidden],
+  .card[hidden],
+  .row[hidden] {
+    display: none;
+  }
+  .eyebrow {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: var(--tracking-label);
+    color: var(--color-link);
+  }
+  .intro {
+    display: grid;
+    gap: var(--space-2);
+  }
+  h1,
+  .title {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+  }
+  .title {
+    font-weight: var(--weight-black);
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.15;
+  }
+  .lead {
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    max-width: 66ch;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+    margin-top: var(--space-3);
+  }
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-hard);
+  }
+  .card h2 {
+    font-size: var(--text-xl);
+  }
+  .muted {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .center {
+    justify-content: center;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    font: inherit;
+    font-weight: 800;
+    font-size: var(--text-sm);
+    padding: 10px 16px;
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .pill.primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    box-shadow: var(--shadow-hard);
+  }
+  .pill:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .wide {
+    width: 100%;
+  }
+  .linklike {
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-link);
+    font: inherit;
+    font-size: var(--text-sm);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .hold {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-2);
+  }
+  .hold-pic {
+    flex: none;
+    width: 110px;
+  }
+  .hold-pic.big {
+    width: 130px;
+  }
+  .hold-pic :global(svg),
+  .after-pic :global(svg),
+  .done-pic :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Phần nhập màu dùng chung: trang này đã có tiêu đề riêng cho bước nhập. */
+  .card :global(.head .label) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .card :global(.net) {
+    width: 100%;
+    margin-inline: auto;
+  }
+  .card :global(.msg) {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    border-inline-start: 4px solid var(--color-warning);
+    background: var(--color-surface-2);
+    color: var(--color-text);
+  }
+  .card :global(.msg[data-state='ok']) {
+    border-inline-start-color: var(--color-success);
+  }
+  .card :global(.msg[data-state='err']) {
+    border-inline-start-color: var(--color-danger);
+    color: var(--color-danger);
+  }
+
+  .two {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: var(--space-5);
+    align-items: start;
+  }
+  .mv {
+    list-style: none;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .mv :global(li) {
+    display: grid;
+    grid-template-columns: 24px 52px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+  }
+  .mv :global(.n) {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+  .mv :global(b) {
+    padding: 6px 0;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-lg);
+    text-align: center;
+    direction: ltr;
+  }
+  .mv :global(small) {
+    display: block;
+    color: var(--color-text-muted);
+  }
+  .after {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-2);
+    text-align: center;
+  }
+  .after-pic {
+    width: 160px;
+  }
+  .after-pic[hidden] {
+    display: none;
+  }
+  canvas {
+    width: 180px;
+    height: 180px;
+  }
+  canvas[hidden] {
+    display: none;
+  }
+  .done-card {
+    justify-items: center;
+  }
+  .done-pic {
+    width: 200px;
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+  .steps li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    font-weight: 700;
+  }
+  .steps .n {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--color-surface-2);
+    font-size: var(--text-sm);
+  }
+  .steps li:global(.done) .n {
+    background: var(--color-success);
+    color: var(--color-surface);
+  }
+  .steps li:global(.on) {
+    border-color: var(--color-accent);
+    background: var(--color-surface-2);
+    color: var(--color-text);
+  }
+  .steps li:global(.on) .n {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .steps small {
+    margin-inline-start: auto;
+    font-size: var(--text-xs);
+  }
+  @media (max-width: 900px) {
+    .cols,
+    .two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .side {
+      order: -1;
+    }
+    .card {
+      padding: var(--space-4);
+    }
+    .hold {
+      align-items: flex-start;
+      padding: var(--space-3);
+    }
+    .hold-pic,
+    .hold-pic.big {
+      width: 88px;
+    }
+  }
+</style>

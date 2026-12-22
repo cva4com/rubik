@@ -146,6 +146,9 @@ const tools = [
           {tools.map(([k, p]) => (
             <a href={l(p)}>{t(locale, k)}</a>
           ))}
+          <a class="where" href={l('tools/where-am-i/')}>
+            🧭 {t(locale, 'where.title')}
+          </a>
         </div>
       </Tile>
       <Tile
@@ -364,6 +367,9 @@ const tools = [
     text-decoration: none;
     font-weight: 800;
     text-align: center;
+  }
+  .levels .where {
+    grid-column: 1 / -1;
   }
   .vids {
     display: grid;

@@ -2475,6 +2475,371 @@
       "hash": "a752bf8dbfd1c53a",
       "machine": true,
       "reviewed": false
+    },
+    "where.title": {
+      "hash": "3da64cc34c020479",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.label": {
+      "hash": "8295010b3f86ea97",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.lead": {
+      "hash": "322d4d7d73f53682",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.step1": {
+      "hash": "cd9a1e577d685837",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.hold.title": {
+      "hash": "afab4801eebbf188",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.hold.text": {
+      "hash": "4a1c0d7abc4584fc",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.valid": {
+      "hash": "ba718292ffd2330b",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.submit": {
+      "hash": "ce9ab5e4129e0078",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.aside.label": {
+      "hash": "b40d7e71cfcb6ddc",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.aside.title": {
+      "hash": "29bc23d899b4e448",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.aside.text": {
+      "hash": "ee2c25e27315d6f7",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.example": {
+      "hash": "5acdbf7a6f624da4",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.solver.ask": {
+      "hash": "1bcd39cfdf1f1d5a",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.solver.link": {
+      "hash": "5f5843ae61598904",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.solver.note": {
+      "hash": "c9e4ff3adf8ec6d2",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.edit": {
+      "hash": "b483e26bad7c6e2e",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.eyebrow": {
+      "hash": "960fab44323eacca",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.stage.cross": {
+      "hash": "b1a8bdfda0a47b46",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.stage.corners": {
+      "hash": "34ccb5ec90f0a54d",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.stage.middle": {
+      "hash": "f5ab0d03ab7c6694",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.stage.yellowCross": {
+      "hash": "127ce643cea90a8b",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.stage.yellowFace": {
+      "hash": "a5b604ccd3e9bbdf",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.stage.topCorners": {
+      "hash": "94d1967f8eb4a526",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.stage.topEdges": {
+      "hash": "5e2bf78f15213511",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.sum.cross": {
+      "hash": "b4f7390872ca755a",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.sum.corners": {
+      "hash": "2d34911b8663e46c",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.sum.middle": {
+      "hash": "c3d8b3dcf077c401",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.sum.yellowCross": {
+      "hash": "1d308258f913e764",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.sum.yellowFace": {
+      "hash": "187e92ee815309a7",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.sum.topCorners": {
+      "hash": "2d5c7316a3e0abce",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.sum.topEdges": {
+      "hash": "7c1674b753e1d0e7",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.next": {
+      "hash": "9dc72dfc274ffde4",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.case.crossEdge": {
+      "hash": "4bcdf878a9c418eb",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.case.cornerInsert": {
+      "hash": "20e0a6c56613eea2",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.case.cornerKick": {
+      "hash": "885a5d13116b09ff",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.case.edgeRight": {
+      "hash": "d5ef2fb047ed9909",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.case.edgeLeft": {
+      "hash": "b6b4ec2af1cd6b2f",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.case.edgeKick": {
+      "hash": "5beb2d49a16bd017",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.case.crossDot": {
+      "hash": "010952956563d6be",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.case.crossL": {
+      "hash": "7b7eb671ddd8e155",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.case.crossLine": {
+      "hash": "623eec8ade6f37ad",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.case.faceNone": {
+      "hash": "6bf4886db84d9992",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.case.faceOne": {
+      "hash": "4c6178e8801023fe",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.case.faceTwo": {
+      "hash": "004f82af0b515d01",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.case.headlights": {
+      "hash": "e6dbdc979fcc9d1e",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.case.noHeadlights": {
+      "hash": "e53432343ce70f0f",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.case.oneSideDone": {
+      "hash": "7c07ff99c1f20a49",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.case.noSideDone": {
+      "hash": "e19a507156554b1e",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.case.align": {
+      "hash": "9652da5391939fde",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.hold.cube": {
+      "hash": "8d31cec78cf3288a",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.hold.faces": {
+      "hash": "c57a9ab36a618d18",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.movesHead": {
+      "hash": "b15c3bd98ff5636a",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.after": {
+      "hash": "35295b6d08614d68",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.view3d": {
+      "hash": "dfbbbb4c9d07c9c7",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.next.done": {
+      "hash": "3587905ff75d53da",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.back": {
+      "hash": "9ead8184f66dc64e",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.mismatch": {
+      "hash": "88754ac69e7dd00d",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.reenter": {
+      "hash": "89a7a24a41f6f7d7",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.mismatch.why": {
+      "hash": "91a5fc08d553a4f7",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.progress": {
+      "hash": "026f22d6e2a18cc8",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.unit.edges": {
+      "hash": "f39066751edc151e",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.unit.corners": {
+      "hash": "bc95d2ca12b9725e",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.lesson": {
+      "hash": "b6d4cea4ac038cad",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.solved.label": {
+      "hash": "3ceb81d834616bb7",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.solved.title": {
+      "hash": "9e3a56ae803c9f89",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.solved.lead": {
+      "hash": "78547d38cd7d1509",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.solved.already": {
+      "hash": "98b21bf420d6c49f",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.solved.again": {
+      "hash": "910885bab628ed3c",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.solved.roadmap": {
+      "hash": "5be5bfbf8fdecea1",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.entry.lesson": {
+      "hash": "2296e31ec61ca3b9",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.entry.lessonLink": {
+      "hash": "94ff3ce0d316e845",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.entry.faq": {
+      "hash": "20d963af1e3ded57",
+      "machine": true,
+      "reviewed": false
+    },
+    "where.entry.solver": {
+      "hash": "64456b929b6b57d1",
+      "machine": true,
+      "reviewed": false
     }
   },
   "model": "claude-opus-5-5",
