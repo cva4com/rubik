@@ -1,0 +1,385 @@
+---
+/**
+ * Hộp thoại "Tự tạo trường hợp này" (002, T3, mockup M13, AC-1/2/10).
+ * Đặt một lần trên trang có nút `[data-selfmake]` (trang hướng dẫn, trang bộ thuật toán).
+ * Chuỗi mô tả nước xoay (`move.*`, `selfmake.*`) gửi kèm trong `data-i18n` để JS dựng danh sách.
+ */
+import en from '../i18n/ui/en.json';
+import { t, type Locale, type UiKey } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const keys = Object.keys(en).filter((k) => k.startsWith('move.') || k.startsWith('selfmake.')) as UiKey[];
+const i18n = JSON.stringify(Object.fromEntries(keys.map((k) => [k, t(locale, k)])));
+---
+
+<dialog id="selfmake" class="selfmake-dlg" aria-labelledby="sm-title" data-i18n={i18n} data-pagefind-ignore>
+  <header>
+    <div>
+      <h2 id="sm-title">{t(locale, 'selfmake.title')}</h2>
+      <p data-sm-lead></p>
+    </div>
+    <button type="button" class="x" data-sm-close aria-label={t(locale, 'selfmake.close')}>
+      ×
+    </button>
+  </header>
+  <div class="body" data-sm-steps>
+    <div>
+      <div class="hold">
+        <span class="hold-pic" data-sm-hold-pic aria-hidden="true"></span>
+        <div>
+          <b>{t(locale, 'selfmake.hold.title')}</b>
+          {t(locale, 'selfmake.hold.text')}
+        </div>
+      </div>
+      <ol class="mv" data-sm-list></ol>
+    </div>
+    <div class="view">
+      <div class="prog" aria-hidden="true">
+        <i data-sm-bar></i>
+      </div>
+      <div class="big" data-sm-pic></div>
+      <p class="cap" data-sm-cap aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="body" data-sm-done hidden>
+    <div class="done-box">
+      <div class="view">
+        <div class="big" data-sm-done-pic></div>
+      </div>
+      <div>
+        <h3>✓ {t(locale, 'selfmake.done.title')}</h3>
+        <p data-sm-done-text></p>
+        <ul>
+          <li>{t(locale, 'selfmake.done.tip1')}</li>
+          <li>{t(locale, 'selfmake.done.tip2')}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer data-sm-foot-steps>
+    <span class="note">{t(locale, 'selfmake.keys')}</span>
+    <span class="btns">
+      <button type="button" class="b" data-sm-prev>
+        ◀ {t(locale, 'selfmake.prev')}
+      </button>
+      <button type="button" class="b pri" data-sm-next>
+        {t(locale, 'selfmake.next')} ▶
+      </button>
+    </span>
+  </footer>
+  <footer data-sm-foot-done hidden>
+    <button type="button" class="b" data-sm-restart>
+      ↺ {t(locale, 'selfmake.restart')}
+    </button>
+    <button type="button" class="b pri" data-sm-practice>
+      {t(locale, 'selfmake.practice')} ▶
+    </button>
+  </footer>
+</dialog>
+
+<script>
+  import { mountSelfSetup } from '../lib/self-setup-ui';
+  mountSelfSetup();
+</script>
+
+<style is:global>
+  .selfmake-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--space-3);
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-pill);
+    border: var(--border);
+    background: var(--color-surface-2);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 700;
+    font-size: var(--text-sm);
+    line-height: 1;
+    cursor: pointer;
+  }
+  .selfmake-btn .ic {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--cube-yellow) 0 50%, var(--cube-green) 50%);
+  }
+  .selfmake-dlg {
+    width: min(860px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow: auto;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 24px 64px rgb(0 0 0 / 0.4);
+  }
+  .selfmake-dlg::backdrop {
+    background: rgb(0 0 0 / 0.55);
+  }
+  .selfmake-dlg [hidden] {
+    display: none !important;
+  }
+  .selfmake-dlg header {
+    display: flex;
+    align-items: start;
+    gap: var(--space-4);
+    padding: 20px 24px 12px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .selfmake-dlg h2 {
+    margin: 0;
+    font-size: var(--text-xl);
+  }
+  .selfmake-dlg header p {
+    margin: 0.25rem 0 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .selfmake-dlg .x {
+    margin-left: auto;
+    min-width: 40px;
+    min-height: 40px;
+    background: none;
+    border: 0;
+    color: var(--color-text);
+    font-size: 24px;
+    cursor: pointer;
+  }
+  .selfmake-dlg .body {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 24px;
+    padding: 20px 24px;
+  }
+  .selfmake-dlg .hold {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 14px;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+    font-size: var(--text-sm);
+  }
+  .selfmake-dlg .hold-pic,
+  .selfmake-dlg .hold-pic svg {
+    display: block;
+    width: 64px;
+    height: 64px;
+    flex: none;
+  }
+  .selfmake-dlg .hold b {
+    display: block;
+    margin-bottom: 2px;
+  }
+  .selfmake-dlg .mv {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .selfmake-dlg .mv li {
+    display: grid;
+    grid-template-columns: 28px 56px 1fr;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+  }
+  .selfmake-dlg .mv .n {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    text-align: center;
+  }
+  .selfmake-dlg .mv .k {
+    font-weight: 700;
+    font-size: var(--text-lg);
+    line-height: 1;
+    text-align: center;
+    padding: 8px 0;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-2);
+  }
+  .selfmake-dlg .mv small {
+    display: block;
+    color: var(--color-text-muted);
+  }
+  .selfmake-dlg .mv li.done {
+    opacity: 0.55;
+  }
+  .selfmake-dlg .mv li.done .n::before {
+    content: '✓ ';
+  }
+  .selfmake-dlg .mv li.cur {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent) 35%, transparent);
+  }
+  .selfmake-dlg .mv li.cur .k {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .selfmake-dlg .view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .selfmake-dlg .big {
+    width: 240px;
+    height: 240px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-2);
+  }
+  .selfmake-dlg .big svg {
+    width: 210px;
+    height: 210px;
+  }
+  .selfmake-dlg .cap {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+  .selfmake-dlg .prog {
+    width: 100%;
+    height: 6px;
+    border-radius: 9px;
+    background: var(--color-surface-2);
+    overflow: hidden;
+  }
+  .selfmake-dlg .prog i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--color-accent);
+  }
+  .selfmake-dlg footer {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px 20px;
+    border-top: 1px solid var(--color-border);
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    background: var(--color-surface);
+  }
+  .selfmake-dlg .note {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+  .selfmake-dlg .btns {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .selfmake-dlg .b {
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius-pill);
+    border: var(--border);
+    background: var(--color-surface-2);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 700;
+    font-size: var(--text-sm);
+    line-height: 1;
+    cursor: pointer;
+  }
+  .selfmake-dlg .b:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .selfmake-dlg .b.pri {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-color: transparent;
+  }
+  .selfmake-dlg .done-box {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .selfmake-dlg .done-box h3 {
+    margin: 0 0 0.4rem;
+    font-size: var(--text-xl);
+  }
+  .selfmake-dlg .done-box ul {
+    margin: 0.6rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  @media (max-width: 640px) {
+    .selfmake-dlg {
+      width: 100%;
+      max-width: 100%;
+      max-height: 92dvh;
+      margin: auto 0 0;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    }
+    .selfmake-dlg .body {
+      grid-template-columns: 1fr;
+      padding: 14px 16px;
+    }
+    .selfmake-dlg [data-sm-steps] .view {
+      order: -1;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      margin: -14px -16px 0;
+      padding: 10px 16px 8px;
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .selfmake-dlg [data-sm-steps] .big {
+      width: 150px;
+      height: 150px;
+    }
+    .selfmake-dlg [data-sm-steps] .big svg {
+      width: 130px;
+      height: 130px;
+    }
+    .selfmake-dlg .mv li {
+      scroll-margin-top: 240px;
+    }
+    .selfmake-dlg .big {
+      width: 180px;
+      height: 180px;
+    }
+    .selfmake-dlg .big svg {
+      width: 160px;
+      height: 160px;
+    }
+    .selfmake-dlg header {
+      padding: 16px 16px 10px;
+    }
+    .selfmake-dlg footer {
+      padding: 12px 16px 16px;
+    }
+    .selfmake-dlg .note {
+      display: none;
+    }
+    .selfmake-dlg .done-box {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+    }
+    .selfmake-dlg .done-box ul {
+      text-align: left;
+    }
+  }
+</style>

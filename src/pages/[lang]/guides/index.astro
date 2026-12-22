@@ -30,6 +30,10 @@ const path = [
     </h1>
     <p class="lead">{t(locale, 'guides.lead')}</p>
 
+    <a class="roadmap" href={localizePath(locale, 'guides/7-days/')}>
+      🗓 {t(locale, 'roadmap.cta')} →
+    </a>
+
     <section class="path">
       <p class="label light">{t(locale, 'guides.path.label').toUpperCase()}</p>
       <h2>{t(locale, 'guides.path.title')}</h2>
@@ -144,6 +148,21 @@ const path = [
 </script>
 
 <style>
+  .roadmap {
+    display: block;
+    margin: 0 0 var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border: var(--border);
+    border-left: 6px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .roadmap:hover {
+    background: var(--color-surface-2);
+  }
   .page {
     padding-block: var(--space-8);
     display: grid;

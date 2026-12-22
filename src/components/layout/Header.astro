@@ -26,10 +26,9 @@ const here = Astro.url.pathname;
 
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="logo" href={localizePath(locale)} aria-label={t(locale, 'header.home')}>
+    <a class="logo" href={localizePath(locale)} aria-label={`Rubik A4 — ${t(locale, 'nav.home')}`}>
       <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="32" height="32" />
-      <span>Rubik</span>
-      <b>A4</b>
+      <span>Rubik</span> <b>A4</b>
     </a>
 
     <details class="menu">
@@ -50,7 +49,9 @@ const here = Astro.url.pathname;
       <OnlineCounter locale={locale} />
       <Search locale={locale} />
       <details class="lang">
-        <summary aria-label={t(locale, 'lang.choose')}>🌐 {current.code.toUpperCase()}</summary>
+        <summary aria-label={`${current.code.toUpperCase()} — ${t(locale, 'lang.choose')}`}>
+          🌐 {current.code.toUpperCase()}
+        </summary>
         <ul>
           {langs.map((l) => (
             <li>
@@ -145,6 +146,7 @@ const here = Astro.url.pathname;
     font-size: var(--text-sm);
     background: var(--color-surface);
     color: var(--color-text);
+    white-space: nowrap;
   }
   summary::-webkit-details-marker {
     display: none;
@@ -245,6 +247,26 @@ const here = Astro.url.pathname;
     }
     .menu {
       order: 0;
+    }
+  }
+  /* Điện thoại hẹp: thu khoảng cách để nút ngôn ngữ nằm một dòng mà không đè logo. */
+  @media (max-width: 420px) {
+    .site-header__inner {
+      gap: var(--space-2);
+      padding-inline: var(--space-4);
+    }
+    .logo {
+      flex: none;
+    }
+    .menu summary,
+    .lang summary {
+      padding-inline: 10px;
+    }
+  }
+  /* Máy rất hẹp: cho mã ngôn ngữ dài (PT-BR, ZH-CN) xuống dòng để header không tràn. */
+  @media (max-width: 350px) {
+    .lang summary {
+      white-space: normal;
     }
   }
 </style>

@@ -10,6 +10,11 @@ interface Props {
   description?: string;
   /** Đường dẫn trang không có base và mã ngôn ngữ, ví dụ `guides/3x3/`. */
   path?: string;
+  /**
+   * Trang chỉ có ở ngôn ngữ này (vd. trang thẻ, tên thẻ mỗi ngôn ngữ một khác): bộ chọn ngôn ngữ dẫn tới path này
+   * và trang không khai báo hreflang.
+   */
+  switchPath?: string;
   /** Trang nội bộ (ví dụ /dev/ui/): không có bản dịch, không cho máy tìm kiếm lập chỉ mục. */
   noindex?: boolean;
   /** false: không vẽ header/footer (trang dev). */
@@ -43,6 +48,7 @@ const {
   title,
   description,
   path = '',
+  switchPath,
   noindex = false,
   chrome = true,
   ogType = 'website',
@@ -55,7 +61,7 @@ const fullTitle = title
   ? `${title} · ${t(locale, 'site.name')}`
   : `${t(locale, 'site.name')} — ${t(locale, 'site.tagline')}`;
 const metaDescription = description ?? t(locale, 'site.description');
-const links = alternates(path, site);
+const links = switchPath === undefined ? alternates(path, site) : [];
 const canonical = new URL(localizePath(locale, path), site).href;
 const xDefault = new URL(import.meta.env.BASE_URL, site).href;
 const info = getLocaleInfo(locale);
@@ -100,7 +106,7 @@ const structured = [
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
     {!noindex && links.map((l) => <link rel="alternate" hreflang={l.hreflang} href={l.href} />)}
-    {!noindex && <link rel="alternate" hreflang="x-default" href={xDefault} />}
+    {!noindex && links.length > 0 && <link rel="alternate" hreflang="x-default" href={xDefault} />}
     {!noindex && (
       <>
         <meta property="og:type" content={ogType} />
@@ -151,7 +157,7 @@ const structured = [
         {t(locale, 'skip')}
       </a>
     )}
-    {chrome && <Header locale={locale} path={path} />}
+    {chrome && <Header locale={locale} path={switchPath ?? path} />}
     <div id="main">
       <slot />
     </div>

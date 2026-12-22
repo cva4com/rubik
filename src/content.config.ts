@@ -218,7 +218,49 @@ const legal = defineCollection({
   }),
 });
 
+/** Lộ trình 7 ngày (002, T4): mỗi ngày một file; danh sách gạch đầu dòng ở thân bài là việc luyện tập. */
+export const ROADMAP_TASKS = ['read', 'selfmake', 'play', 'timer', 'help'] as const;
+const roadmap = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/roadmap' }),
+  schema: z.object({
+    title: z.string(),
+    /** Mục tiêu của ngày, một câu. */
+    summary: z.string(),
+    day: z.number().int().min(1).max(7),
+    minutes: z.number().int().positive(),
+    tasks: z
+      .array(
+        z.object({
+          kind: z.enum(ROADMAP_TASKS),
+          /** `read`: id bài hướng dẫn không có mã ngôn ngữ, ví dụ `3x3-beginner/02-cross`. */
+          ref: z.string().optional(),
+          /** `selfmake`: công thức và (tuỳ chọn) chuỗi dựng case, giống thuộc tính của AlgPlayer. */
+          alg: z.string().optional(),
+          setup: z.string().optional(),
+        }),
+      )
+      .min(1),
+    i18n: i18nMeta,
+  }),
+});
+
+/** Hỏi đáp & sửa cube (002, T7): mỗi câu một file; `title` là câu hỏi, thân bài là câu trả lời. */
+export const FAQ_CATS = ['start', 'solving', 'repair'] as const;
+const faq = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/faq' }),
+  schema: z.object({
+    title: z.string(),
+    cat: z.enum(FAQ_CATS),
+    order: z.number().int(),
+    /** Hình minh họa tự vẽ (src/components/help/). */
+    fig: z.enum(['popped', 'twisted', 'tension']).optional(),
+    i18n: i18nMeta,
+  }),
+});
+
 export const collections = {
+  roadmap,
+  faq,
   guides,
   articles,
   blog,

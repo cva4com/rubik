@@ -64,10 +64,21 @@ if (!puzzle) {
       <button type="button" data-act="end" aria-label={t(locale, 'alg.end')} title={t(locale, 'alg.end')}>
         ⏭
       </button>
-      <button type="button" data-act="speed" aria-label={t(locale, 'alg.speed')} title={t(locale, 'alg.speed')}>
+      <button
+        type="button"
+        data-act="speed"
+        aria-label={`1× — ${t(locale, 'alg.speed')}`}
+        title={t(locale, 'alg.speed')}
+      >
         1×
       </button>
     </div>
+    {!puzzle && tokens.length > 0 && (
+      <button type="button" class="selfmake-btn" data-selfmake data-pagefind-ignore>
+        <span class="ic" aria-hidden="true" />
+        {t(locale, 'selfmake.button')}
+      </button>
+    )}
     <p class="status">
       <span data-status data-step={t(locale, 'alg.step')} data-of={t(locale, 'alg.of')}></span>
       {!puzzle && <span> · {t(locale, 'alg.drag')}</span>}

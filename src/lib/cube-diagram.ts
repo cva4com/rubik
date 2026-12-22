@@ -6,7 +6,7 @@
  */
 import type { CubeModel } from '../cube/model';
 
-const YELLOW_TOP = ['yellow', 'red', 'green', 'white', 'orange', 'blue'];
+const YELLOW_TOP = ['yellow', 'orange', 'green', 'white', 'red', 'blue'];
 const fill = (c: number) => `var(--cube-${YELLOW_TOP[c]})`;
 const GRAY = '#4a4a57';
 

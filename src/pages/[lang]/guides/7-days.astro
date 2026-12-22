@@ -1,0 +1,454 @@
+---
+/** Lộ trình 7 ngày (002, T4, mockup M14, AC-6). Tiến độ lưu ở localStorage `rubik-a4:7days`. */
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SelfSetupDialog from '../../../components/SelfSetupDialog.astro';
+import { LOCALES, localizePath, t, type Locale } from '../../../i18n';
+import { resolveLocalized } from '../../../i18n/fallback';
+import { getCourses, stepPath } from '../../../lib/guides';
+
+export function getStaticPaths() {
+  return LOCALES.map((l) => ({ params: { lang: l.code } }));
+}
+const locale = Astro.params.lang as Locale;
+const l = (p: string) => localizePath(locale, p);
+const fill = (s: string, v: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
+
+// Bài hướng dẫn theo id không có mã ngôn ngữ → tiêu đề + đường dẫn (kiểm tra link lúc build).
+const guides = new Map<string, { title: string; path: string }>();
+for (const c of await getCourses(locale))
+  for (const s of c.steps) guides.set(s.slug, { title: s.entry.data.title, path: stepPath(c, s) });
+
+const days = resolveLocalized(await getCollection('roadmap'), locale).sort(
+  (a, b) => a.entry.data.day - b.entry.data.day,
+);
+const view = await Promise.all(
+  days.map(async (d) => {
+    const data = d.entry.data;
+    const tasks = data.tasks.map((task) => {
+      switch (task.kind) {
+        case 'read': {
+          const g = guides.get(task.ref ?? '');
+          if (!g) throw new Error(`roadmap ${d.slug}: không có bài hướng dẫn "${task.ref}"`);
+          return { text: fill(t(locale, 'roadmap.task.read'), { title: g.title }), href: l(g.path) };
+        }
+        case 'selfmake':
+          if (!task.alg) throw new Error(`roadmap ${d.slug}: selfmake thiếu alg`);
+          return {
+            text: fill(t(locale, 'roadmap.task.selfmake'), { alg: task.alg }),
+            alg: task.alg,
+            setup: task.setup,
+          };
+        case 'play':
+          return { text: t(locale, 'roadmap.task.play'), href: l('play/') };
+        case 'timer':
+          return { text: t(locale, 'roadmap.task.timer'), href: l('timer/') };
+        case 'help':
+          return { text: t(locale, 'roadmap.task.help'), href: l('help/') };
+      }
+    });
+    const first = tasks.find((x) => 'href' in x && x.href);
+    return {
+      ...d,
+      data,
+      tasks,
+      start: first && 'href' in first ? first.href : undefined,
+      Content: (await render(d.entry)).Content,
+    };
+  }),
+);
+const anyMachine = days.some((d) => d.isMachine);
+const anyFallback = days.some((d) => d.isFallback);
+---
+
+<BaseLayout
+  locale={locale}
+  title={t(locale, 'roadmap.name')}
+  description={t(locale, 'roadmap.lead')}
+  path="guides/7-days/"
+>
+  <main class="container page" data-pagefind-body>
+    <nav class="crumbs" aria-label="breadcrumb">
+      <a href={l('guides/')}>{t(locale, 'guides.label')}</a> / {t(locale, 'roadmap.name')}
+    </nav>
+    <div class="hero">
+      <div>
+        <p class="label">{t(locale, 'roadmap.label').toUpperCase()}</p>
+        <h1>
+          {t(locale, 'roadmap.title1')}
+          <br />
+          {t(locale, 'roadmap.title2')}
+        </h1>
+        <p class="lead">{t(locale, 'roadmap.lead')}</p>
+      </div>
+      <div class="pg" data-pagefind-ignore>
+        <div class="ring" id="ring" style="--p:0">
+          <span>
+            <b id="doneCount">0/{days.length}</b>
+            <small>{t(locale, 'roadmap.days')}</small>
+          </span>
+        </div>
+        <p class="muted small">
+          {t(locale, 'roadmap.saved')}
+          <br />
+          <button type="button" class="linkish" id="resetRoadmap" data-confirm={t(locale, 'roadmap.resetConfirm')}>
+            {t(locale, 'roadmap.reset')}
+          </button>
+        </p>
+      </div>
+    </div>
+    {anyFallback && (
+      <p class="notice" role="note">
+        {t(locale, 'content.untranslated')}
+      </p>
+    )}
+    {anyMachine && (
+      <p class="notice" role="note">
+        {t(locale, 'content.machineTranslated')}
+      </p>
+    )}
+
+    <div class="days">
+      {view.map((d) => (
+        <details class="day" data-day={d.data.day} open={d.data.day === 1}>
+          <summary>
+            <span class="num">{d.data.day}</span>
+            <span class="tt">
+              <span class="dl">
+                {fill(t(locale, 'roadmap.day'), { n: d.data.day }).toUpperCase()} ·{' '}
+                {fill(t(locale, 'roadmap.minutes'), { n: d.data.minutes })}
+              </span>
+              <b>{d.data.title}</b>
+            </span>
+            <span class="bd" data-done={t(locale, 'roadmap.done')} data-today={t(locale, 'roadmap.today')} />
+          </summary>
+          <div class="in">
+            <p class="goal">🎯 {d.data.summary}</p>
+            <ul class="tasks">
+              {d.tasks.map((task) => (
+                <li>
+                  <span class="dot" aria-hidden="true" />
+                  {'href' in task && task.href ? (
+                    <a href={task.href}>{task.text}</a>
+                  ) : (
+                    <button
+                      type="button"
+                      class="linkish"
+                      data-selfmake
+                      data-alg={'alg' in task ? task.alg : ''}
+                      data-setup={'setup' in task ? task.setup : undefined}
+                      data-size="3"
+                    >
+                      {task.text}
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p class="label small-label">{t(locale, 'roadmap.practice').toUpperCase()}</p>
+            <div class="practice">
+              <d.Content />
+            </div>
+            <div class="act">
+              {d.start && (
+                <a class="b pri" href={d.start}>
+                  {fill(t(locale, 'roadmap.start'), { n: d.data.day })} ▶
+                </a>
+              )}
+              <button
+                type="button"
+                class="b"
+                data-mark
+                aria-pressed="false"
+                data-on={t(locale, 'roadmap.unmark')}
+                data-off={t(locale, 'roadmap.mark')}
+              >
+                ✓ {t(locale, 'roadmap.mark')}
+              </button>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </main>
+  <SelfSetupDialog locale={locale} />
+</BaseLayout>
+
+<script>
+  import { loadRoadmap, saveRoadmap } from '../../../lib/roadmap';
+  const days = [...document.querySelectorAll<HTMLDetailsElement>('details.day')];
+  const ring = document.getElementById('ring')!;
+  const count = document.getElementById('doneCount')!;
+  let done = loadRoadmap();
+  function refresh() {
+    const today = days.find((d) => !done.includes(Number(d.dataset.day)));
+    for (const d of days) {
+      const n = Number(d.dataset.day);
+      const isDone = done.includes(n);
+      d.classList.toggle('done', isDone);
+      d.classList.toggle('cur', d === today);
+      const bd = d.querySelector<HTMLElement>('.bd')!;
+      bd.textContent = isDone ? `✓ ${bd.dataset.done}` : d === today ? (bd.dataset.today ?? '') : '';
+      const mark = d.querySelector<HTMLButtonElement>('[data-mark]')!;
+      mark.setAttribute('aria-pressed', String(isDone));
+      mark.textContent = `✓ ${isDone ? mark.dataset.on : mark.dataset.off}`;
+    }
+    ring.style.setProperty('--p', String((done.length / days.length) * 100));
+    count.textContent = `${done.length}/${days.length}`;
+    return today;
+  }
+  const today = refresh();
+  if (today) {
+    for (const d of days) d.open = d === today;
+  }
+  for (const d of days)
+    d.querySelector('[data-mark]')!.addEventListener('click', () => {
+      const n = Number(d.dataset.day);
+      done = done.includes(n) ? done.filter((x) => x !== n) : [...done, n].sort((a, b) => a - b);
+      saveRoadmap(done);
+      const next = refresh();
+      if (done.includes(n) && next && next !== d) {
+        d.open = false;
+        next.open = true;
+      }
+    });
+  const reset = document.getElementById('resetRoadmap') as HTMLButtonElement;
+  reset.addEventListener('click', () => {
+    if (!confirm(reset.dataset.confirm ?? '')) return;
+    done = [];
+    saveRoadmap(done);
+    refresh();
+  });
+</script>
+
+<style>
+  .page {
+    padding-block: var(--space-10) var(--space-16);
+  }
+  .crumbs {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+  }
+  .label {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: var(--tracking-label);
+    color: var(--color-link);
+    margin: 0 0 var(--space-2);
+  }
+  h1 {
+    margin: 0 0 var(--space-3);
+  }
+  .lead {
+    color: var(--color-text-muted);
+    max-width: 62ch;
+    margin: 0;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-8);
+    align-items: center;
+    margin-bottom: var(--space-6);
+  }
+  .pg {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+  .ring {
+    --p: 0;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(var(--color-accent) calc(var(--p) * 1%), var(--color-surface-2) 0);
+  }
+  .ring > span {
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    background: var(--color-bg);
+  }
+  .ring b {
+    font-size: var(--text-2xl);
+  }
+  .ring small {
+    color: var(--color-text-muted);
+  }
+  .notice {
+    padding: var(--space-3) var(--space-4);
+    border-left: 4px solid var(--color-warning);
+    margin: 0 0 var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+  }
+  .linkish {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-link);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+    text-align: left;
+  }
+  .days {
+    display: grid;
+    gap: 10px;
+  }
+  .day {
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  .day summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .day summary::-webkit-details-marker {
+    display: none;
+  }
+  .num {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    background: var(--color-surface-2);
+  }
+  .day.done .num {
+    background: var(--color-success);
+    color: #04210f;
+  }
+  .day.cur {
+    border-color: var(--color-accent);
+  }
+  .day.cur .num {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .tt {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .dl {
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+  }
+  .bd {
+    margin-left: auto;
+    white-space: nowrap;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--color-text-muted);
+  }
+  .day.cur .bd {
+    color: var(--color-link);
+  }
+  .day.done .bd {
+    color: var(--color-success);
+  }
+  .in {
+    padding: 0 18px 18px 70px;
+  }
+  .goal {
+    margin: 0 0 10px;
+  }
+  .tasks {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+    display: grid;
+    gap: 8px;
+  }
+  .tasks li {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    transform: translateY(-1px);
+  }
+  .small-label {
+    margin-top: var(--space-2);
+  }
+  .practice :global(ul) {
+    margin: 0 0 14px;
+    padding-left: 1.2rem;
+    color: var(--color-text-muted);
+  }
+  .act {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .b {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.1rem;
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-2);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 700;
+    font-size: var(--text-sm);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .b.pri {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-color: transparent;
+  }
+  .b[aria-pressed='true'] {
+    border-color: var(--color-success);
+  }
+  @media (max-width: 640px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+    .pg {
+      flex-direction: row;
+      text-align: left;
+    }
+    .ring {
+      width: 88px;
+      height: 88px;
+    }
+    .ring > span {
+      width: 68px;
+      height: 68px;
+    }
+    .ring b {
+      font-size: var(--text-lg);
+    }
+    .in {
+      padding: 0 14px 14px;
+    }
+  }
+</style>

@@ -34,6 +34,17 @@ test('SEO bước hướng dẫn: breadcrumb 4 cấp, mọi trang có canonical 
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(19);
 });
 
+test('trang thẻ: đổi ngôn ngữ về trang danh sách (không 404), không khai báo hreflang', async ({ page, request }) => {
+  await page.goto('vi/blog/');
+  await page.locator('nav.tags a').nth(1).click();
+  await expect(page).toHaveURL(/\/vi\/blog\/tag\//);
+  await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+  const hrefs = await page.locator('[data-locale-link]').evaluateAll((a) => a.map((x) => x.getAttribute('href')!));
+  expect(hrefs).toHaveLength(18);
+  for (const h of hrefs) expect((await request.get(h)).status(), h).toBe(200);
+});
+
 test('robots.txt trỏ tới sitemap', async ({ request }) => {
   const res = await request.get('robots.txt');
   expect(await res.text()).toContain('sitemap-index.xml');

@@ -15,7 +15,7 @@ import { decodeState, encodeState } from './state-string';
 /** Màu theo thứ tự U R F D L B (chuẩn WCA: trắng trên, xanh lá trước). */
 export const STICKER_COLORS = [0xf5f7fa, 0xe8222e, 0x16b84a, 0xffd500, 0xff7f11, 0x1565ff];
 /** Vàng trên, trắng dưới — cách cầm phổ biến khi học CFOP (dấu thập trắng ở mặt dưới). */
-export const YELLOW_TOP = [0xffd500, 0xe8222e, 0x16b84a, 0xf5f7fa, 0xff7f11, 0x1565ff];
+export const YELLOW_TOP = [0xffd500, 0xff7f11, 0x16b84a, 0xf5f7fa, 0xe8222e, 0x1565ff];
 const BODY_COLOR = 0x0b0f17;
 const CUBE_WORLD_SIZE = 3;
 const DRAG_THRESHOLD = 10;

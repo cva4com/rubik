@@ -12,6 +12,8 @@ export const TRANSLATABLE_COLLECTIONS = [
   'gallery',
   'products',
   'legal',
+  'roadmap',
+  'faq',
 ] as const;
 export type TranslatableCollection = (typeof TRANSLATABLE_COLLECTIONS)[number];
 

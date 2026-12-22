@@ -38,6 +38,9 @@ const ways: { icon: string; title: UiKey; body: UiKey; href: string; cta: UiKey 
   <main class="container page">
     <h1>{t(locale, 'contact.title')}</h1>
     <p class="lead">{t(locale, 'contact.lead')}</p>
+    <p class="help">
+      <a href={localizePath(locale, 'help/')}>{t(locale, 'help.contact')}</a>
+    </p>
     <ul class="ways">
       {ways.map((w) => (
         <li>
@@ -59,6 +62,10 @@ const ways: { icon: string; title: UiKey; body: UiKey; href: string; cta: UiKey 
 </BaseLayout>
 
 <style>
+  .help {
+    margin: 0 0 var(--space-6);
+    font-weight: 700;
+  }
   .page {
     padding-block: var(--space-8);
     display: grid;

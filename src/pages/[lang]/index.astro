@@ -39,10 +39,10 @@ const stats: [string, string][] = [
   ['0đ', 'home.stat.free'],
 ];
 const levels = [
-  ['2×2', 'guides/2x2/'],
-  ['3×3 LBL', 'guides/3x3/'],
-  ['CFOP', 'guides/cfop/'],
-  ['Big cubes', 'guides/big-cubes/'],
+  ['2×2', 'guides/2x2-beginner/'],
+  ['3×3 LBL', 'guides/3x3-beginner/'],
+  ['CFOP', 'guides/3x3-cfop/'],
+  ['Big cubes', 'guides/4x4/'],
 ];
 const tools = [
   ['home.tools.solver', 'tools/solver/'],
@@ -69,7 +69,7 @@ const tools = [
           <Button href={l('play/')} size="lg">
             ⚡ {t(locale, 'home.cta.play')}
           </Button>
-          <Button href={l('guides/3x3/')} variant="secondary" size="lg">
+          <Button href={l('guides/3x3-beginner/')} variant="secondary" size="lg">
             🎓 {t(locale, 'home.cta.learn')}
           </Button>
         </div>
@@ -132,6 +132,9 @@ const tools = [
         <p class="small">{t(locale, 'home.record.link')} →</p>
       </Tile>
       <Tile span={2} label={t(locale, 'home.learn.label')} title={t(locale, 'home.learn.title')}>
+        <a class="roadmap" href={l('guides/7-days/')}>
+          🗓 {t(locale, 'roadmap.cta')} →
+        </a>
         <div class="levels">
           {levels.map(([n, p]) => (
             <a href={l(p)}>{n}</a>
@@ -206,6 +209,21 @@ const tools = [
 </BaseLayout>
 
 <style>
+  .roadmap {
+    display: block;
+    margin: 0 0 var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: var(--border);
+    border-left: 6px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .roadmap:hover {
+    background: var(--color-surface-2);
+  }
   .shop {
     list-style: none;
     margin: 0;

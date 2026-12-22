@@ -8,6 +8,7 @@ import { render } from 'astro:content';
 import Comments from '../../../components/Comments.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import AlgPlayer from '../../../components/AlgPlayer.astro';
+import SelfSetupDialog from '../../../components/SelfSetupDialog.astro';
 import PuzzleIcon from '../../../components/PuzzleIcon.astro';
 import { LOCALES, localizePath, t, type Locale, type UiKey } from '../../../i18n';
 import { getCourses, stepKey, stepPath, type Course } from '../../../lib/guides';
@@ -160,6 +161,11 @@ const jsonLd = step
             </a>
           </div>
         )}
+        {course.slug === '3x3-beginner' && index === 0 && (
+          <a class="roadmap" href={localizePath(locale, 'guides/7-days/')}>
+            🗓 {t(locale, 'roadmap.cta')} →
+          </a>
+        )}
         {Content && <Content components={{ AlgPlayer }} />}
 
         {step && multi && (
@@ -196,6 +202,7 @@ const jsonLd = step
       </article>
     </div>
   </main>
+  <SelfSetupDialog locale={locale} />
 </BaseLayout>
 
 <script>
@@ -231,6 +238,21 @@ const jsonLd = step
 </script>
 
 <style>
+  .roadmap {
+    display: block;
+    margin: 0 0 var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border: var(--border);
+    border-left: 6px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .roadmap:hover {
+    background: var(--color-surface-2);
+  }
   .page {
     padding-block: var(--space-8);
     display: grid;

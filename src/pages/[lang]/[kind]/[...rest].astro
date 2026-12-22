@@ -110,6 +110,7 @@ const jsonLd =
   title={title}
   description={props.mode === 'post' ? props.post.entry.data.description : undefined}
   path={pagePath}
+  switchPath={props.mode === 'list' && props.tag ? `${kind}/` : undefined}
   ogType={props.mode === 'post' ? 'article' : 'website'}
   ogPath={props.mode === 'list' ? `${kind}/` : undefined}
   jsonLd={jsonLd}

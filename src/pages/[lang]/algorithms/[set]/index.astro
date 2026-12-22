@@ -1,6 +1,7 @@
 ---
 /** Một bộ thuật toán theo mockup M7 (T17): lọc theo nhóm, đánh dấu đã thuộc, Trainer. */
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import SelfSetupDialog from '../../../../components/SelfSetupDialog.astro';
 import { LOCALES, localizePath, t, type Locale, type UiKey } from '../../../../i18n';
 import { diagramFor, getSets, slugOf } from '../../../../lib/algorithms';
 
@@ -83,6 +84,10 @@ const msgs = {
             {c.name} <span class="muted">· {c.group}</span>
           </h2>
           <p class="alg mono">{c.algs[0].alg}</p>
+          <button type="button" class="selfmake-btn" data-selfmake data-alg={c.algs[0].alg} data-size={data.puzzle[0]}>
+            <span class="ic" aria-hidden="true" />
+            {t(locale, 'selfmake.button')}
+          </button>
           <div class="foot">
             <span class="muted">{c.algs.length > 1 ? `+${c.algs.length - 1} ${t(locale, 'algs.more')}` : ''}</span>
             <button type="button" class="learn" aria-pressed="false">
@@ -136,6 +141,7 @@ const msgs = {
     </dialog>
     <script type="application/json" id="msgs" set:html={JSON.stringify(msgs)} />
   </main>
+  <SelfSetupDialog locale={locale} />
 </BaseLayout>
 
 <script>

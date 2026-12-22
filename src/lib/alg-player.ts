@@ -145,6 +145,7 @@ export function mountAlgPlayers() {
         case 'speed':
           st.speed = (st.speed + 1) % SPEEDS.length;
           b.textContent = `${SPEEDS[st.speed]}×`;
+          b.setAttribute('aria-label', `${SPEEDS[st.speed]}× — ${b.title}`);
           if (st.view) st.view.duration = BASE_MS / SPEEDS[st.speed];
       }
     });

@@ -1,0 +1,71 @@
+---
+/** Hình minh họa tự vẽ cho trang Hỏi đáp & sửa cube (002, T7). Không có chữ trong hình để dùng chung mọi ngôn ngữ. */
+interface Props {
+  kind: 'popped' | 'twisted' | 'tension';
+}
+const { kind } = Astro.props;
+---
+
+<figure class="help-fig" aria-hidden="true">
+  {kind === 'popped' && (
+    <svg viewBox="0 0 160 100">
+      <g stroke="var(--cube-core)" stroke-width="2" stroke-linejoin="round">
+        <rect x="20" y="30" width="22" height="22" rx="4" fill="var(--cube-yellow)" />
+        <rect x="44" y="30" width="22" height="22" rx="4" fill="var(--cube-yellow)" />
+        <rect x="68" y="30" width="22" height="22" rx="4" fill="var(--color-surface)" stroke-dasharray="4 3" />
+        <rect x="20" y="54" width="22" height="22" rx="4" fill="var(--cube-green)" />
+        <rect x="44" y="54" width="22" height="22" rx="4" fill="var(--cube-green)" />
+        <rect x="68" y="54" width="22" height="22" rx="4" fill="var(--cube-green)" />
+        <g transform="translate(112 10) rotate(25)">
+          <rect width="22" height="22" rx="4" fill="var(--cube-yellow)" />
+          <rect y="22" width="22" height="14" rx="3" fill="var(--cube-green)" />
+        </g>
+      </g>
+      <path d="M108 40 Q96 44 92 40" fill="none" stroke="var(--color-accent)" stroke-width="3" />
+      <polygon points="90,34 98,40 88,44" fill="var(--color-accent)" />
+    </svg>
+  )}
+  {kind === 'twisted' && (
+    <svg viewBox="0 0 160 100">
+      <g stroke="var(--cube-core)" stroke-width="2" stroke-linejoin="round">
+        <polygon points="80,10 104,24 80,38 56,24" fill="var(--cube-green)" />
+        <polygon points="56,24 80,38 80,66 56,52" fill="var(--cube-yellow)" />
+        <polygon points="80,38 104,24 104,52 80,66" fill="var(--cube-orange)" />
+      </g>
+      <path d="M118 30 A34 34 0 0 1 96 82" fill="none" stroke="var(--color-accent)" stroke-width="3" />
+      <polygon points="90,76 100,88 104,74" fill="var(--color-accent)" />
+    </svg>
+  )}
+  {kind === 'tension' && (
+    <svg viewBox="0 0 160 100">
+      <rect
+        x="45"
+        y="15"
+        width="70"
+        height="70"
+        rx="10"
+        fill="var(--cube-white)"
+        stroke="var(--cube-core)"
+        stroke-width="2"
+      />
+      <circle cx="80" cy="50" r="12" fill="var(--color-surface-2)" stroke="var(--cube-core)" stroke-width="2" />
+      <path d="M73 50 h14 M80 43 v14" stroke="var(--cube-core)" stroke-width="3" stroke-linecap="round" />
+      <path d="M60 32 A28 28 0 0 1 100 32" fill="none" stroke="var(--color-accent)" stroke-width="3" />
+      <polygon points="96,26 106,34 94,38" fill="var(--color-accent)" />
+    </svg>
+  )}
+</figure>
+
+<style>
+  .help-fig {
+    margin: 0 0 var(--space-3);
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 110px;
+  }
+</style>
