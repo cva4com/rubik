@@ -24,7 +24,7 @@ test('đổi ngôn ngữ giữ đúng trang (AC-8)', async ({ page }) => {
   await page.goto('vi/');
   await page.locator('.lang summary').click();
   await page.getByRole('link', { name: 'Deutsch' }).click();
-  await expect(page).toHaveURL(/\/Rubik\/de\/$/);
+  await expect(page).toHaveURL(/\/rubik\/de\/$/);
 });
 
 test('không có Login / Đăng ký (AC-2)', async ({ page }) => {

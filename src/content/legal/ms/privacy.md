@@ -4,16 +4,15 @@ description: >-
   Apa yang disimpan oleh Rubik A4, perkhidmatan pihak ketiga yang mungkin
   dihubungi oleh sesuatu halaman, dan hak anda.
 summary: >-
-  Tiada akaun dan tiada kuki penjejak. Masa, kemajuan belajar, tema dan bahasa
-  anda kekal dalam pelayar anda sendiri.
-updatedDate: 2026-12-22
+  Tiada akaun. Google Analytics menggunakan kuki untuk mengira lawatan. Masa, kemajuan belajar, tema dan bahasa anda kekal dalam pelayar anda sendiri.
+updatedDate: 2026-12-23
 i18n:
   source: en
-  sourceHash: 67fc54ffc11a56f5
+  sourceHash: 5cc7cb683e1ead82
   machine: true
   reviewed: false
-  translatedAt: '2026-12-22'
-  model: claude-opus-5-5
+  translatedAt: '2026-12-23'
+  model: claude-opus-5-6
 ---
 
 Ini ialah templat untuk laman web statik yang kecil dan bukan komersial. Ia bukan nasihat undang-undang; jika anda mengendalikan salinan Rubik A4 untuk sesebuah organisasi, minta peguam menyemaknya.
@@ -45,8 +44,9 @@ Sesetengah ciri memuatkan kandungan daripada syarikat lain. Ketika itu mereka me
 - **Video — YouTube (Google).** Halaman Video dan laman utama memaparkan gambar pratonton dari `i.ytimg.com`. Pemain video (mod privasi dipertingkat, `youtube-nocookie.com`) hanya dimuatkan apabila anda menekan main; sejak itu YouTube mungkin menyimpan data dalam pelayar anda.
 - **Komen — giscus dan GitHub Discussions.** Kotak komen di hujung panduan atau artikel dimuatkan dari `giscus.app` apabila anda menatal ke situ. Membaca tidak memerlukan akaun; untuk menulis, anda log masuk ke GitHub di dalam kotak itu.
 - **Pembilang pelawat dalam talian — Cloudflare Workers.** Apabila pembilang dipaparkan di pengepala, pelayar anda mengekalkan satu sambungan WebSocket ke pembilang kecil kami di Cloudflare Workers (Cloudflare, Inc.). Ia hanya mengira bilangan sambungan yang terbuka dan menghantar semula nombor itu. Tiada apa-apa disimpan dan tiada kuki atau pengecam ditetapkan. Seperti mana-mana permintaan web, Cloudflare melihat alamat IP anda untuk menghantar sambungan. Sambungan ditutup apabila anda meninggalkan halaman atau selepas 5 minit di tab latar belakang.
+- **Statistik — Google Analytics (Google).** Setiap halaman melaporkan lawatan kepada Google Analytics supaya kami tahu halaman mana yang dibaca. Google menerima alamat IP anda, alamat halaman dan maklumat pelayar biasa, serta menetapkan kuki (lihat di bawah). Kami hanya melihat laporan ringkasan.
 
-Rubik A4 tidak menggunakan alat analitik, rangkaian iklan atau piksel penjejak. Fon dan skrip dihantar dari laman ini, bukan dari CDN pihak ketiga.
+Rubik A4 tidak menggunakan rangkaian iklan atau piksel penjejak. Fon dan semua skrip lain dihantar dari laman ini, bukan dari CDN pihak ketiga.
 
 ## Kedai dan pautan afiliasi
 
@@ -54,7 +54,7 @@ Pautan produk membuka laman web kedai pihak ketiga. Sesetengah pautan mungkin me
 
 ## Kuki
 
-Rubik A4 sendiri tidak memasang kuki, jadi tiada sepanduk kuki. Perkhidmatan pihak ketiga di atas hanya boleh menggunakan kuki atau storan serupa selepas anda memulakannya (memainkan video, log masuk untuk mengulas).
+Google Analytics menetapkan kuki `_ga` dan `_ga_*`, yang disimpan sehingga 2 tahun, untuk membezakan lawatan. Anda boleh menyekat atau memadamnya dalam tetapan pelayar; laman ini tetap berfungsi tanpanya. Perkhidmatan pihak ketiga lain di atas hanya boleh menggunakan kuki atau storan serupa selepas anda memulakannya (memainkan video, log masuk untuk mengulas).
 
 ## Hak anda
 

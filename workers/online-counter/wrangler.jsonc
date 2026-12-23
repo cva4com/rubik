@@ -6,7 +6,7 @@
   "compatibility_date": "2026-12-01",
   "vars": {
     // Origin được phép mở WebSocket. Thêm tên miền riêng nếu có.
-    "ALLOWED_ORIGINS": "https://cva4com.github.io, http://localhost:*",
+    "ALLOWED_ORIGINS": "https://cva4.com, https://cva4com.github.io, http://localhost:*",
   },
   "durable_objects": {
     "bindings": [{ "name": "PRESENCE", "class_name": "Presence" }],

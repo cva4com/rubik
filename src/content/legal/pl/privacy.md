@@ -4,16 +4,15 @@ description: >-
   Co zapisuje Rubik A4, z jakimi usługami zewnętrznymi może łączyć się strona i
   jakie masz prawa.
 summary: >-
-  Bez kont i bez ciasteczek śledzących. Twoje czasy, postępy, motyw i język
-  zostają w Twojej przeglądarce.
-updatedDate: 2026-12-22
+  Bez kont. Google Analytics używa ciasteczek do liczenia odwiedzin. Twoje czasy, postępy, motyw i język zostają w Twojej przeglądarce.
+updatedDate: 2026-12-23
 i18n:
   source: en
-  sourceHash: 67fc54ffc11a56f5
+  sourceHash: 5cc7cb683e1ead82
   machine: true
   reviewed: false
-  translatedAt: '2026-12-22'
-  model: claude-opus-5-5
+  translatedAt: '2026-12-23'
+  model: claude-opus-5-6
 ---
 
 To wzór przygotowany dla małej, niekomercyjnej strony statycznej. Nie jest to porada prawna; jeśli prowadzisz kopię Rubik A4 dla organizacji, poproś prawnika o sprawdzenie.
@@ -45,8 +44,9 @@ Niektóre funkcje wczytują treści innych firm. Otrzymują one wtedy Twój adre
 - **Filmy — YouTube (Google).** Strony Filmy i Strona główna pokazują miniatury z `i.ytimg.com`. Odtwarzacz (tryb rozszerzonej prywatności, `youtube-nocookie.com`) wczytuje się dopiero po naciśnięciu odtwarzania; od tej chwili YouTube może zapisywać dane w Twojej przeglądarce.
 - **Komentarze — giscus i GitHub Discussions.** Pole komentarzy na końcu poradnika lub artykułu wczytuje się z `giscus.app`, gdy do niego przewiniesz. Czytanie nie wymaga konta; aby pisać, logujesz się do GitHuba w tym polu.
 - **Licznik osób online — Cloudflare Workers.** Gdy licznik jest widoczny w nagłówku, przeglądarka utrzymuje jedno połączenie WebSocket z naszym małym licznikiem działającym w Cloudflare Workers (Cloudflare, Inc.). Liczy on tylko otwarte połączenia i odsyła tę liczbę. Nic nie jest zapisywane i nie są ustawiane żadne pliki cookie ani identyfikatory. Jak przy każdym żądaniu sieciowym Cloudflare widzi twój adres IP, aby obsłużyć połączenie. Połączenie zamyka się po opuszczeniu strony lub po 5 minutach w karcie w tle.
+- **Statystyki — Google Analytics (Google).** Każda strona zgłasza odwiedziny do Google Analytics, abyśmy wiedzieli, które strony są czytane. Google otrzymuje Twój adres IP, adres strony i zwykłe informacje o przeglądarce oraz ustawia ciasteczka (patrz niżej). My widzimy tylko zbiorcze raporty.
 
-Rubik A4 nie używa narzędzi analitycznych, sieci reklamowych ani pikseli śledzących. Czcionki i skrypty pochodzą z tej strony, a nie z zewnętrznego CDN.
+Rubik A4 nie używa sieci reklamowych ani pikseli śledzących. Czcionki i wszystkie pozostałe skrypty pochodzą z tej strony, a nie z zewnętrznego CDN.
 
 ## Sklep i linki afiliacyjne
 
@@ -54,7 +54,7 @@ Linki do produktów otwierają stronę zewnętrznego sklepu. Niektóre mogą zaw
 
 ## Ciasteczka
 
-Rubik A4 nie ustawia ciasteczek, dlatego nie ma banera cookies. Wymienione usługi zewnętrzne mogą używać ciasteczek lub podobnego zapisu dopiero po tym, jak je uruchomisz (odtworzysz film, zalogujesz się, by komentować).
+Google Analytics ustawia ciasteczka `_ga` i `_ga_*`, przechowywane do 2 lat, aby odróżniać odwiedziny. Możesz je zablokować lub usunąć w ustawieniach przeglądarki; strona działa bez nich tak samo. Pozostałe wymienione usługi zewnętrzne mogą używać ciasteczek lub podobnego zapisu dopiero po tym, jak je uruchomisz (odtworzysz film, zalogujesz się, by komentować).
 
 ## Twoje prawa
 

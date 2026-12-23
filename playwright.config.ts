@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4321;
-const BASE = process.env.BASE_PATH ?? '/Rubik';
+const BASE = process.env.BASE_PATH ?? '/rubik';
 
 export default defineConfig({
   testDir: 'tests/e2e',

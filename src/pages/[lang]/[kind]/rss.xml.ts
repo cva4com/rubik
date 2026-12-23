@@ -12,7 +12,7 @@ export async function GET(ctx: APIContext) {
   const locale = ctx.params.lang as Locale;
   const kind = ctx.params.kind as Kind;
   const posts = await getPosts(kind, locale);
-  const site = ctx.site ?? new URL('https://cva4com.github.io');
+  const site = ctx.site ?? new URL('https://cva4.com');
   return rss({
     title: `Rubik A4 · ${t(locale, `posts.${kind}`)}`,
     description: t(locale, `posts.${kind}.lead`),

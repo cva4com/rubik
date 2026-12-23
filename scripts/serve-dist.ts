@@ -1,5 +1,5 @@
 /**
- * Máy chủ tĩnh nhỏ phục vụ thư mục dist/ dưới đường dẫn base (mặc định /Rubik/), giống GitHub Pages.
+ * Máy chủ tĩnh nhỏ phục vụ thư mục dist/ dưới đường dẫn base (mặc định /rubik/), giống GitHub Pages.
  * Dùng cho test E2E (Playwright) vì `astro preview` có thể tự chạy nền trong một số môi trường.
  *   npx tsx scripts/serve-dist.ts --port 4321
  */
@@ -12,7 +12,7 @@ import { parseArgs } from 'node:util';
 
 const { values } = parseArgs({ options: { port: { type: 'string', default: '4321' } } });
 const DIST = resolve(fileURLToPath(new URL('../dist', import.meta.url)));
-const BASE = `/${(process.env.BASE_PATH ?? '/Rubik').replace(/^\/|\/$/g, '')}/`.replace(/^\/\/$/, '/');
+const BASE = `/${(process.env.BASE_PATH ?? '/rubik').replace(/^\/|\/$/g, '')}/`.replace(/^\/\/$/, '/');
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',

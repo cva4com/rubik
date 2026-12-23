@@ -11,7 +11,7 @@ test('SEO bài viết: meta OG, ảnh OG tồn tại, JSON-LD Article + Breadcru
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'vi');
   const img = await page.locator('meta[property="og:image"]').getAttribute('content');
-  expect(img).toMatch(/\/Rubik\/og\/vi\/articles\/gods-number-is-20\.jpg$/);
+  expect(img).toMatch(/\/rubik\/og\/vi\/articles\/gods-number-is-20\.jpg$/);
   const res = await request.get(new URL(img!).pathname);
   expect(res.status()).toBe(200);
   expect(res.headers()['content-type']).toContain('image/jpeg');

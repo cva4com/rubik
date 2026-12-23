@@ -1,11 +1,13 @@
 ---
 /**
- * Trang gốc `/Rubik/`: chuyển tới ngôn ngữ đã chọn trước đó, hoặc ngôn ngữ của trình duyệt,
+ * Trang gốc `/rubik/`: chuyển tới ngôn ngữ đã chọn trước đó, hoặc ngôn ngữ của trình duyệt,
  * hoặc tiếng Anh (AC-7). Không có JavaScript thì tự chuyển sang `/en/`.
  */
-import { LOCALES, localizePath } from '../i18n';
+import { LOCALES, localizePath, t } from '../i18n';
 
 const enUrl = localizePath('en');
+const site = Astro.site ?? new URL(Astro.url.origin);
+const rootUrl = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), site).href;
 ---
 
 <!doctype html>
@@ -13,14 +15,16 @@ const enUrl = localizePath('en');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Rubik A4</title>
+    <title>{`${t('en', 'site.name')} — ${t('en', 'site.tagline')}`}</title>
+    <meta name="description" content={t('en', 'site.description')} />
+    <link rel="canonical" href={rootUrl} />
     <noscript>
       <meta http-equiv="refresh" content={`0; url=${enUrl}`} />
     </noscript>
     {LOCALES.map((l) => (
-      <link rel="alternate" hreflang={l.htmlLang} href={localizePath(l.code)} />
+      <link rel="alternate" hreflang={l.htmlLang} href={new URL(localizePath(l.code), site).href} />
     ))}
+    <link rel="alternate" hreflang="x-default" href={rootUrl} />
   </head>
   <body data-base={import.meta.env.BASE_URL}>
     <main>

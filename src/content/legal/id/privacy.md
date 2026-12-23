@@ -4,16 +4,15 @@ description: >-
   Apa yang disimpan Rubik A4, layanan pihak ketiga mana yang bisa dihubungi
   sebuah halaman, dan apa hakmu.
 summary: >-
-  Tanpa akun dan tanpa cookie pelacak. Waktu, progres belajar, tema, dan
-  bahasamu tetap di browsermu sendiri.
-updatedDate: 2026-12-22
+  Tanpa akun. Google Analytics memakai cookie untuk menghitung kunjungan. Waktu, progres belajar, tema, dan bahasamu tetap di browsermu sendiri.
+updatedDate: 2026-12-23
 i18n:
   source: en
-  sourceHash: 67fc54ffc11a56f5
+  sourceHash: 5cc7cb683e1ead82
   machine: true
   reviewed: false
-  translatedAt: '2026-12-22'
-  model: claude-opus-5-5
+  translatedAt: '2026-12-23'
+  model: claude-opus-5-6
 ---
 
 Ini adalah templat yang ditulis untuk situs web statis kecil dan nonkomersial. Ini bukan nasihat hukum; jika kamu menjalankan salinan Rubik A4 untuk sebuah organisasi, mintalah pengacara memeriksanya.
@@ -45,8 +44,9 @@ Beberapa fitur memuat konten dari perusahaan lain. Saat itu mereka menerima alam
 - **Video — YouTube (Google).** Halaman Video dan beranda menampilkan gambar pratinjau dari `i.ytimg.com`. Pemutarnya (mode privasi yang ditingkatkan, `youtube-nocookie.com`) hanya dimuat saat kamu menekan putar; sejak itu YouTube dapat menyimpan data di browsermu.
 - **Komentar — giscus dan GitHub Discussions.** Kotak komentar di akhir panduan atau artikel dimuat dari `giscus.app` saat kamu menggulir ke sana. Membaca tidak perlu akun; untuk menulis, kamu masuk ke GitHub di dalam kotak itu.
 - **Penghitung pengunjung online — Cloudflare Workers.** Saat penghitung tampil di header, browsermu menjaga satu koneksi WebSocket ke penghitung kecil kami di Cloudflare Workers (Cloudflare, Inc.). Penghitung hanya menghitung jumlah koneksi yang terbuka dan mengirim balik angka itu. Tidak ada yang disimpan dan tidak ada cookie atau pengenal yang dipasang. Seperti permintaan web lainnya, Cloudflare melihat alamat IP-mu untuk menyalurkan koneksi. Koneksi ditutup saat kamu meninggalkan halaman atau setelah 5 menit di tab latar belakang.
+- **Statistik — Google Analytics (Google).** Setiap halaman melaporkan kunjungan ke Google Analytics agar kami tahu halaman mana yang dibaca. Google menerima alamat IP-mu, alamat halaman, dan informasi browser biasa, serta memasang cookie (lihat di bawah). Kami hanya melihat laporan ringkasan.
 
-Rubik A4 tidak memakai alat analitik, jaringan iklan, atau piksel pelacak. Font dan skrip dilayani dari situs ini, bukan dari CDN pihak ketiga.
+Rubik A4 tidak memakai jaringan iklan atau piksel pelacak. Font dan semua skrip lainnya dilayani dari situs ini, bukan dari CDN pihak ketiga.
 
 ## Toko dan tautan afiliasi
 
@@ -54,7 +54,7 @@ Tautan produk membuka situs toko pihak ketiga. Beberapa tautan bisa berisi kode 
 
 ## Cookie
 
-Rubik A4 sendiri tidak memasang cookie, jadi tidak ada spanduk cookie. Layanan pihak ketiga di atas hanya bisa memakai cookie atau penyimpanan serupa setelah kamu memulainya (memutar video, masuk untuk berkomentar).
+Google Analytics memasang cookie `_ga` dan `_ga_*`, yang disimpan hingga 2 tahun, untuk membedakan kunjungan. Kamu bisa memblokir atau menghapusnya di setelan browser; situs tetap berfungsi tanpa cookie itu. Layanan pihak ketiga lain di atas hanya bisa memakai cookie atau penyimpanan serupa setelah kamu memulainya (memutar video, masuk untuk berkomentar).
 
 ## Hakmu
 

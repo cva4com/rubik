@@ -59,4 +59,4 @@ npx wrangler dev --port 8787
 PUBLIC_ONLINE_ENDPOINT=ws://127.0.0.1:8787/ws npm run build && npx tsx scripts/serve-dist.ts
 ```
 
-Mở http://localhost:4321/Rubik/vi/ trong 3 tab, header hiện "3 đang online". Đóng một tab, số giảm còn 2.
+Mở http://localhost:4321/rubik/vi/ trong 3 tab, header hiện "3 đang online". Đóng một tab, số giảm còn 2.

@@ -1,15 +1,16 @@
 ---
 title: 隐私政策
 description: Rubik A4 保存什么、页面可能连接哪些第三方服务，以及你的权利。
-summary: 没有账号，也没有跟踪 Cookie。你的成绩、学习进度、主题和语言都只保存在你自己的浏览器里。
-updatedDate: 2026-12-22
+summary: >-
+  没有账号。Google Analytics 使用 Cookie 统计访问量。你的成绩、学习进度、主题和语言都只保存在你自己的浏览器里。
+updatedDate: 2026-12-23
 i18n:
   source: en
-  sourceHash: 67fc54ffc11a56f5
+  sourceHash: 5cc7cb683e1ead82
   machine: true
   reviewed: false
-  translatedAt: '2026-12-22'
-  model: claude-opus-5-5
+  translatedAt: '2026-12-23'
+  model: claude-opus-5-6
 ---
 
 本文是为小型、非商业静态网站编写的模板，不构成法律建议。如果你为某个组织运营 Rubik A4 的副本，请让律师审阅。
@@ -41,8 +42,9 @@ Rubik A4 是一个业余项目，通过 GitHub Pages 从仓库 [cva4com/Rubik](h
 - **视频 — YouTube（Google）。** 视频页和首页会显示从 `i.ytimg.com` 加载的缩略图。播放器本身（隐私增强模式，`youtube-nocookie.com`）只有在你点击播放后才会加载；从那时起 YouTube 可能会在你的浏览器中保存数据。
 - **评论 — giscus 和 GitHub Discussions。** 教程或文章末尾的评论区在你滚动到它时才从 `giscus.app` 加载。阅读无需账号；要发表评论，需在评论区内登录 GitHub。
 - **在线人数统计 — Cloudflare Workers。** 当页头显示在线人数时，你的浏览器会与我们部署在 Cloudflare Workers（Cloudflare, Inc.）上的小型计数器保持一个 WebSocket 连接。它只统计当前打开的连接数并把这个数字发回，不保存任何数据，也不设置 Cookie 或标识符。与任何网页请求一样，Cloudflare 会看到你的 IP 地址以建立连接。离开页面或标签页在后台停留 5 分钟后，连接会关闭。
+- **统计 — Google Analytics（Google）。** 每个页面都会把访问情况发送给 Google Analytics，让我们了解哪些页面有人阅读。Google 会收到你的 IP 地址、页面地址和常规浏览器信息，并设置 Cookie（见下文）。我们只能看到汇总报告。
 
-Rubik A4 不使用统计分析工具、广告网络或跟踪像素。字体和脚本由本站提供，而不是第三方 CDN。
+Rubik A4 不使用广告网络或跟踪像素。字体和其他脚本由本站提供，而不是第三方 CDN。
 
 ## 购物与联盟链接
 
@@ -50,7 +52,7 @@ Rubik A4 不使用统计分析工具、广告网络或跟踪像素。字体和�
 
 ## Cookie
 
-Rubik A4 本身不设置 Cookie，因此没有 Cookie 横幅。上述第三方服务只有在你主动使用后（播放视频、登录评论）才可能使用 Cookie 或类似存储。
+Google Analytics 会设置 `_ga` 和 `_ga_*` 这两类 Cookie，最长保留 2 年，用于区分不同的访问。你可以在浏览器设置中阻止或删除它们，网站仍可正常使用。上述其他第三方服务只有在你主动使用后（播放视频、登录评论）才可能使用 Cookie 或类似存储。
 
 ## 你的权利
 

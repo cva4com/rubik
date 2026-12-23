@@ -4,16 +4,15 @@ description: >-
   Cosa salva Rubik A4, quali servizi esterni una pagina può contattare e quali
   sono i tuoi diritti.
 summary: >-
-  Niente account e niente cookie di tracciamento. Tempi, progressi, tema e
-  lingua restano nel tuo browser.
-updatedDate: 2026-12-22
+  Niente account. Google Analytics usa i cookie per contare le visite. Tempi, progressi, tema e lingua restano nel tuo browser.
+updatedDate: 2026-12-23
 i18n:
   source: en
-  sourceHash: 67fc54ffc11a56f5
+  sourceHash: 5cc7cb683e1ead82
   machine: true
   reviewed: false
-  translatedAt: '2026-12-22'
-  model: claude-opus-5-5
+  translatedAt: '2026-12-23'
+  model: claude-opus-5-6
 ---
 
 Questo è un modello scritto per un piccolo sito statico non commerciale. Non è una consulenza legale; se gestisci una copia di Rubik A4 per un'organizzazione, falla verificare da un avvocato.
@@ -45,8 +44,9 @@ Alcune funzioni caricano contenuti di altre aziende. In quel momento ricevono il
 - **Video — YouTube (Google).** Le pagine Video e Home mostrano anteprime caricate da `i.ytimg.com`. Il lettore (modalità privacy avanzata, `youtube-nocookie.com`) si carica solo quando premi play; da quel momento YouTube può salvare dati nel tuo browser.
 - **Commenti — giscus e GitHub Discussions.** Il riquadro dei commenti in fondo a una guida o a un articolo si carica da `giscus.app` quando ci arrivi. Per leggere non serve un account; per scrivere accedi a GitHub dentro quel riquadro.
 - **Contatore dei visitatori online — Cloudflare Workers.** Quando il contatore compare nell'intestazione, il browser tiene aperta una connessione WebSocket con il nostro piccolo contatore su Cloudflare Workers (Cloudflare, Inc.). Conta solo quante connessioni sono aperte e rimanda quel numero. Non viene salvato nulla e non viene impostato alcun cookie o identificativo. Come per qualsiasi richiesta web, Cloudflare vede il tuo indirizzo IP per consegnare la connessione. La connessione si chiude quando lasci la pagina o dopo 5 minuti in una scheda in background.
+- **Statistiche — Google Analytics (Google).** Ogni pagina segnala la visita a Google Analytics, così sappiamo quali pagine vengono lette. Google riceve il tuo indirizzo IP, l'indirizzo della pagina e le normali informazioni del browser, e imposta dei cookie (vedi sotto). Noi vediamo solo report riassuntivi.
 
-Rubik A4 non usa strumenti di analisi, reti pubblicitarie o pixel di tracciamento. Font e script sono serviti da questo sito, non da un CDN esterno.
+Rubik A4 non usa reti pubblicitarie o pixel di tracciamento. Font e tutti gli altri script sono serviti da questo sito, non da un CDN esterno.
 
 ## Negozio e link di affiliazione
 
@@ -54,7 +54,7 @@ I link ai prodotti aprono il sito di un negozio esterno. Alcuni link possono con
 
 ## Cookie
 
-Rubik A4 non imposta cookie, quindi non c'è un banner dei cookie. I servizi esterni elencati possono usare cookie o archiviazione simile solo dopo che li avvii tu (premendo play su un video, accedendo per commentare).
+Google Analytics imposta i cookie `_ga` e `_ga_*`, conservati fino a 2 anni, per distinguere le visite. Puoi bloccarli o cancellarli nelle impostazioni del browser; il sito funziona anche senza. Gli altri servizi esterni elencati possono usare cookie o archiviazione simile solo dopo che li avvii tu (premendo play su un video, accedendo per commentare).
 
 ## I tuoi diritti
 

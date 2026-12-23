@@ -7,11 +7,11 @@ import { generateOgImages } from './scripts/og/render';
 import { writeServiceWorker } from './scripts/pwa/sw';
 
 /**
- * GitHub Pages: https://cva4com.github.io/Rubik/
- * Khi có tên miền riêng: đặt SITE_URL=https://ten-mien và BASE_PATH=/ (xem README).
+ * Trang thật: https://cva4.com/rubik/ (GitHub Pages phân biệt hoa thường, base phải đúng `/rubik`).
+ * Đổi tên miền: đặt SITE_URL=https://ten-mien và BASE_PATH=/ (xem README).
  */
-const site = process.env.SITE_URL ?? 'https://cva4com.github.io';
-const base = process.env.BASE_PATH ?? '/Rubik';
+const site = process.env.SITE_URL ?? 'https://cva4.com';
+const base = process.env.BASE_PATH ?? '/rubik';
 
 export default defineConfig({
   site,

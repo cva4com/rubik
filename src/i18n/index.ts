@@ -26,7 +26,7 @@ export function hasTranslation(locale: Locale, key: UiKey): boolean {
 
 /**
  * Đường dẫn trong site cho một ngôn ngữ, có tính `base` của GitHub Pages.
- * `localizePath('vi', 'guides/3x3/')` → `/Rubik/vi/guides/3x3/`
+ * `localizePath('vi', 'guides/3x3/')` → `/rubik/vi/guides/3x3/`
  */
 export function localizePath(locale: Locale, path = '', base: string = import.meta.env.BASE_URL): string {
   const cleanBase = base.endsWith('/') ? base : `${base}/`;
@@ -35,7 +35,7 @@ export function localizePath(locale: Locale, path = '', base: string = import.me
   return cleanPath === '' || cleanPath.endsWith('/') || /\.[a-z0-9]+$/i.test(cleanPath) ? joined : `${joined}/`;
 }
 
-/** Bỏ phần base và mã ngôn ngữ khỏi pathname: `/Rubik/vi/guides/` → `guides/`. */
+/** Bỏ phần base và mã ngôn ngữ khỏi pathname: `/rubik/vi/guides/` → `guides/`. */
 export function stripLocale(pathname: string, base: string = import.meta.env.BASE_URL): string {
   const cleanBase = base.endsWith('/') ? base : `${base}/`;
   const rest = pathname.startsWith(cleanBase) ? pathname.slice(cleanBase.length) : pathname.replace(/^\/+/, '');

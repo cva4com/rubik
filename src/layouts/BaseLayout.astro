@@ -3,6 +3,7 @@ import { alternates, getLocaleInfo, localizePath, t, type Locale, type UiKey } f
 import '../styles/global.css';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import analytics from '../data/analytics.json';
 
 interface Props {
   locale: Locale;
@@ -63,7 +64,7 @@ const fullTitle = title
 const metaDescription = description ?? t(locale, 'site.description');
 const links = switchPath === undefined ? alternates(path, site) : [];
 const canonical = new URL(localizePath(locale, path), site).href;
-const xDefault = new URL(import.meta.env.BASE_URL, site).href;
+const xDefault = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), site).href;
 const info = getLocaleInfo(locale);
 const head = path.split('/')[0];
 const sectionKey = SECTIONS[head];
@@ -147,6 +148,26 @@ const structured = [
         addEventListener('load', () => {
           navigator.serviceWorker.register(`${swBase}sw.js?lang=${swLang}`, { scope: swBase }).catch(() => {});
         });
+      }
+    </script>}
+    {import.meta.env.PROD && chrome && analytics.ga4Id && <script
+      is:inline
+      define:vars={{ gaId: analytics.ga4Id, gaHost: site.hostname }}
+    >
+      // Google Analytics 4: chỉ chạy trên tên miền thật để chạy thử và test không làm sai số liệu.
+      if (location.hostname === gaHost) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          // gtag.js chỉ nhận đối tượng `arguments`, không nhận mảng.
+          // eslint-disable-next-line prefer-rest-params
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', gaId);
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+        document.head.append(s);
       }
     </script>}
     <slot name="head" />

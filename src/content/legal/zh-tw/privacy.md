@@ -1,15 +1,16 @@
 ---
 title: 隱私政策
 description: Rubik A4 儲存什麼、頁面可能連線哪些第三方服務，以及你的權利。
-summary: 沒有賬號，也沒有跟蹤 Cookie。你的成績、學習進度、主題和語言都只儲存在你自己的瀏覽器裡。
-updatedDate: 2026-12-22
+summary: >-
+  沒有帳號。Google Analytics 使用 Cookie 統計造訪量。你的成績、學習進度、主題和語言都只儲存在你自己的瀏覽器裡。
+updatedDate: 2026-12-23
 i18n:
   source: en
-  sourceHash: 67fc54ffc11a56f5
+  sourceHash: 5cc7cb683e1ead82
   machine: true
   reviewed: false
-  translatedAt: '2026-12-22'
-  model: claude-opus-5-5
+  translatedAt: '2026-12-23'
+  model: claude-opus-5-6
 ---
 
 本文是為小型、非商業靜態網站編寫的模板，不構成法律建議。如果你為某個組織運營 Rubik A4 的副本，請讓律師審閱。
@@ -41,8 +42,9 @@ Rubik A4 是一個業餘專案，透過 GitHub Pages 從倉庫 [cva4com/Rubik](h
 - **影片 — YouTube（Google）。** 影片頁和首頁會顯示從 `i.ytimg.com` 載入的縮圖。播放器本身（隱私增強模式，`youtube-nocookie.com`）只有在你點選播放後才會載入；從那時起 YouTube 可能會在你的瀏覽器中儲存資料。
 - **評論 — giscus 和 GitHub Discussions。** 教學或文章末尾的評論區在你滾動到它時才從 `giscus.app` 載入。閱讀無需賬號；要發表評論，需在評論區內登入 GitHub。
 - **線上人數統計 — Cloudflare Workers。** 當頁首顯示線上人數時，你的瀏覽器會與我們部署在 Cloudflare Workers（Cloudflare, Inc.）上的小型計數器保持一個 WebSocket 連線。它只統計目前開啟的連線數並把這個數字傳回，不儲存任何資料，也不設定 Cookie 或識別碼。與任何網頁請求一樣，Cloudflare 會看到你的 IP 位址以建立連線。離開頁面或分頁在背景停留 5 分鐘後，連線會關閉。
+- **統計 — Google Analytics（Google）。** 每個頁面都會把造訪情況傳送給 Google Analytics，讓我們了解哪些頁面有人閱讀。Google 會收到你的 IP 位址、頁面位址和一般瀏覽器資訊，並設定 Cookie（見下文）。我們只能看到彙總報告。
 
-Rubik A4 不使用統計分析工具、廣告網路或跟蹤畫素。字型和指令碼由本站提供，而不是第三方 CDN。
+Rubik A4 不使用廣告網路或跟蹤畫素。字型和其他指令碼由本站提供，而不是第三方 CDN。
 
 ## 購物與聯盟連結
 
@@ -50,7 +52,7 @@ Rubik A4 不使用統計分析工具、廣告網路或跟蹤畫素。字型和�
 
 ## Cookie
 
-Rubik A4 本身不設定 Cookie，因此沒有 Cookie 橫幅。上述第三方服務只有在你主動使用後（播放影片、登入評論）才可能使用 Cookie 或類似儲存。
+Google Analytics 會設定 `_ga` 和 `_ga_*` 這兩類 Cookie，最長保留 2 年，用於區分不同的造訪。你可以在瀏覽器設定中封鎖或刪除它們，網站仍可正常使用。上述其他第三方服務只有在你主動使用後（播放影片、登入評論）才可能使用 Cookie 或類似儲存。
 
 ## 你的權利
 

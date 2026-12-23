@@ -2,7 +2,7 @@
 
 Guide to Solving a Rubik's Cube — trang web học giải Rubik, chơi Rubik 3D, bấm giờ và khám phá speedcubing, 18 ngôn ngữ, không cần đăng nhập.
 
-- Trang web: https://cva4com.github.io/Rubik/
+- Trang web: https://cva4.com/rubik/
 - Kế hoạch: [`docs/specs/001-rubik-a4-website/`](docs/specs/001-rubik-a4-website/) (spec, plan, test, changelog)
 - Mockup: [`docs/mockups/`](docs/mockups/)
 
@@ -15,7 +15,7 @@ Guide to Solving a Rubik's Cube — trang web học giải Rubik, chơi Rubik 3D
 
 ```bash
 npm install
-npm run dev          # http://localhost:4321/Rubik/
+npm run dev          # http://localhost:4321/rubik/
 ```
 
 ## Lệnh thường dùng

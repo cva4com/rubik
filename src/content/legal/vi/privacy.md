@@ -4,16 +4,15 @@ description: >-
   Rubik A4 lưu gì, trang có thể kết nối tới dịch vụ bên thứ ba nào, và quyền của
   bạn.
 summary: >-
-  Không có tài khoản, không cookie theo dõi. Thành tích Timer, tiến độ học,
-  theme và ngôn ngữ chỉ lưu trong trình duyệt của bạn.
-updatedDate: 2026-12-22
+  Không có tài khoản. Google Analytics dùng cookie để đếm lượt truy cập. Thành tích Timer, tiến độ học, theme và ngôn ngữ chỉ lưu trong trình duyệt của bạn.
+updatedDate: 2026-12-23
 i18n:
   source: en
-  sourceHash: 67fc54ffc11a56f5
+  sourceHash: 5cc7cb683e1ead82
   machine: true
   reviewed: false
-  translatedAt: '2026-12-16'
-  model: claude-opus-5-5
+  translatedAt: '2026-12-23'
+  model: claude-opus-5-6
 ---
 
 Đây là bản mẫu viết cho một website tĩnh nhỏ, phi thương mại. Đây không phải tư vấn pháp lý; nếu bạn vận hành một bản Rubik A4 cho tổ chức, hãy nhờ luật sư kiểm tra.
@@ -45,8 +44,9 @@ Một số tính năng tải nội dung từ công ty khác. Khi đó họ nhậ
 - **Video — YouTube (Google).** Trang Video và trang chủ hiện ảnh xem trước tải từ `i.ytimg.com`. Trình phát (chế độ tăng cường quyền riêng tư, `youtube-nocookie.com`) chỉ tải khi bạn bấm phát; từ lúc đó YouTube có thể lưu dữ liệu trong trình duyệt của bạn.
 - **Bình luận — giscus và GitHub Discussions.** Khung bình luận cuối bài hướng dẫn hoặc bài viết tải từ `giscus.app` khi bạn cuộn tới. Đọc không cần tài khoản; muốn viết thì đăng nhập GitHub ngay trong khung đó.
 - **Bộ đếm người đang online — Cloudflare Workers.** Khi bộ đếm hiện ở header, trình duyệt giữ một kết nối WebSocket tới bộ đếm nhỏ của chúng tôi chạy trên Cloudflare Workers (Cloudflare, Inc.). Bộ đếm chỉ đếm số kết nối đang mở và gửi lại con số đó. Không có gì được lưu, không đặt cookie hay mã định danh nào. Như mọi yêu cầu web, Cloudflare thấy địa chỉ IP của bạn để chuyển kết nối. Kết nối đóng khi bạn rời trang, hoặc sau 5 phút ở tab chạy nền.
+- **Thống kê — Google Analytics (Google).** Mỗi trang báo lượt xem cho Google Analytics để chúng tôi biết trang nào được đọc. Google nhận địa chỉ IP, địa chỉ trang và thông tin trình duyệt thông thường của bạn, đồng thời đặt cookie (xem bên dưới). Chúng tôi chỉ thấy báo cáo tổng hợp.
 
-Rubik A4 không dùng công cụ phân tích, mạng quảng cáo hay pixel theo dõi. Phông chữ và mã chạy được phục vụ từ chính trang này, không qua CDN bên thứ ba.
+Rubik A4 không dùng mạng quảng cáo hay pixel theo dõi. Phông chữ và các mã chạy còn lại được phục vụ từ chính trang này, không qua CDN bên thứ ba.
 
 ## Mua sắm và link affiliate
 
@@ -54,7 +54,7 @@ Link sản phẩm mở website của cửa hàng bên thứ ba. Một số link 
 
 ## Cookie
 
-Rubik A4 không tự đặt cookie nào, nên không có banner cookie. Các dịch vụ bên thứ ba ở trên chỉ có thể dùng cookie hoặc bộ nhớ tương tự sau khi bạn chủ động dùng (bấm phát video, đăng nhập để bình luận).
+Google Analytics đặt cookie `_ga` và `_ga_*`, lưu tối đa 2 năm, để phân biệt các lượt truy cập. Bạn có thể chặn hoặc xoá chúng trong cài đặt trình duyệt; trang vẫn dùng được bình thường. Các dịch vụ bên thứ ba khác ở trên chỉ có thể dùng cookie hoặc bộ nhớ tương tự sau khi bạn chủ động dùng (bấm phát video, đăng nhập để bình luận).
 
 ## Quyền của bạn
 
