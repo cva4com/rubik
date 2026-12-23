@@ -33,10 +33,7 @@ test('mỗi trang có lang và hreflang tới đủ 18 bản dịch (AC-10)', as
   await page.goto('pt-br/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(19); // 18 + x-default
-  await expect(page.locator('link[hreflang="zh-TW"]')).toHaveAttribute(
-    'href',
-    'https://cva4.com/rubik/zh-tw/',
-  );
+  await expect(page.locator('link[hreflang="zh-TW"]')).toHaveAttribute('href', 'https://cva4.com/rubik/zh-tw/');
 });
 
 test('không có Login / Đăng nhập (AC-2)', async ({ page }) => {
