@@ -40,11 +40,16 @@ export function topDiagram(cube: CubeModel, mode: 'oll' | 'full' = 'full'): stri
   return `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">${out}</svg>`;
 }
 
-/** Hình 3 mặt U, F, R theo phép chiếu isometric. */
-export function isoDiagram(cube: CubeModel): string {
+/**
+ * Hình 3 mặt U, F, R theo phép chiếu isometric.
+ * `keep` (chế độ đen trắng, xem `focus.ts`): theo thứ tự `cube.facelets()`, ô có giá trị 0 tô xám.
+ */
+export function isoDiagram(cube: CubeModel, keep?: ArrayLike<number>): string {
   const n = cube.n;
   const f = cube.facelets();
   const at = (face: number, r: number, c: number) => f[face * n * n + r * n + c];
+  const paint = (face: number, r: number, c: number) =>
+    keep && !keep[face * n * n + r * n + c] ? 'var(--cube-dim)' : fill(at(face, r, c));
   const S = 60 / n;
   const cx = 75;
   const cy = 72;
@@ -64,7 +69,7 @@ export function isoDiagram(cube: CubeModel): string {
           [c + 1, r + 1, n],
           [c, r + 1, n],
         ],
-        fill(at(0, r, c)),
+        paint(0, r, c),
       );
       // F: mặt y = n, hàng r từ trên xuống, cột c trái → phải
       quad(
@@ -74,7 +79,7 @@ export function isoDiagram(cube: CubeModel): string {
           [c + 1, n, n - r - 1],
           [c, n, n - r - 1],
         ],
-        fill(at(2, r, c)),
+        paint(2, r, c),
       );
       // R: mặt x = n, cột c từ trước ra sau
       quad(
@@ -84,7 +89,7 @@ export function isoDiagram(cube: CubeModel): string {
           [n, n - c - 1, n - r - 1],
           [n, n - c, n - r - 1],
         ],
-        fill(at(1, r, c)),
+        paint(1, r, c),
       );
     }
   return `<svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">${out}</svg>`;

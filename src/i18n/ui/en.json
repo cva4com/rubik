@@ -566,5 +566,10 @@
   "where.entry.lesson": "Your cube doesn't look like any picture above?",
   "where.entry.lessonLink": "See where you are stuck",
   "where.entry.faq": "Or enter your cube's colours and let the site find out",
-  "where.entry.solver": "Still learning? See which step you are stuck on"
+  "where.entry.solver": "Still learning? See which step you are stuck on",
+  "bw.label": "Black-and-white mode",
+  "bw.on": "On",
+  "bw.off": "Off",
+  "bw.note": "Coloured squares: watch them. Grey squares: ignore them.",
+  "bw.all": "Every square matters in this step, so the cube stays in full colour."
 }

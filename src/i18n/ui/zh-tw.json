@@ -566,5 +566,10 @@
   "where.entry.lesson": "你的魔術方塊和上面哪張圖都不像？",
   "where.entry.lessonLink": "看看你卡在哪裡",
   "where.entry.faq": "也可以輸入顏色，讓網站幫你查",
-  "where.entry.solver": "還在學習？看看你卡在哪一步"
+  "where.entry.solver": "還在學習？看看你卡在哪一步",
+  "bw.label": "黑白模式",
+  "bw.on": "開",
+  "bw.off": "關",
+  "bw.note": "彩色格子：需要看。灰色格子：可以忽略。",
+  "bw.all": "這一步每個格子都重要，所以魔術方塊保持全彩。"
 }

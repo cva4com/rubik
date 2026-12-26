@@ -566,5 +566,10 @@
   "where.entry.lesson": "Il tuo cubo non somiglia a nessuna immagine qui sopra?",
   "where.entry.lessonLink": "Guarda dove sei bloccato",
   "where.entry.faq": "Oppure inserisci i colori e lascia che il sito controlli",
-  "where.entry.solver": "Stai imparando? Guarda a che passo sei bloccato"
+  "where.entry.solver": "Stai imparando? Guarda a che passo sei bloccato",
+  "bw.label": "Modalità bianco e nero",
+  "bw.on": "Attiva",
+  "bw.off": "Disattivata",
+  "bw.note": "Caselle colorate: da osservare. Caselle grigie: da ignorare.",
+  "bw.all": "In questo passaggio contano tutte le caselle, quindi il cubo resta a colori."
 }

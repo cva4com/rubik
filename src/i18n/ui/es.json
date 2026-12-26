@@ -566,5 +566,10 @@
   "where.entry.lesson": "¿Tu cubo no se parece a ninguna imagen de arriba?",
   "where.entry.lessonLink": "Mira dónde te has atascado",
   "where.entry.faq": "O introduce los colores y deja que la web lo averigüe",
-  "where.entry.solver": "¿Estás aprendiendo? Mira en qué paso te has atascado"
+  "where.entry.solver": "¿Estás aprendiendo? Mira en qué paso te has atascado",
+  "bw.label": "Modo blanco y negro",
+  "bw.on": "Activado",
+  "bw.off": "Desactivado",
+  "bw.note": "Casillas de color: míralas. Casillas grises: ignóralas.",
+  "bw.all": "En este paso todas las casillas importan, así que el cubo conserva todos los colores."
 }

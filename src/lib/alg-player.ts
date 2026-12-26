@@ -1,6 +1,7 @@
 /** Phần chạy trên trình duyệt của <AlgPlayer> (T18). */
 import { CubeModel, encodeState, invertMove, invertMoves, parseMoves, type Move } from '../cube';
 import { CubeView, YELLOW_TOP, isWebGLAvailable } from '../cube/view';
+import { startKeep, type FocusRule } from './focus';
 
 interface PlayerState {
   el: HTMLElement;
@@ -10,10 +11,14 @@ interface PlayerState {
   playing: boolean;
   speed: number;
   view: CubeView | null;
+  /** Ô giữ màu ở chế độ đen trắng; `null` = cube không thuộc thí điểm. */
+  keep: Uint8Array | null;
 }
 
 const SPEEDS = [1, 2, 0.5];
 const BASE_MS = 320;
+/** Trang bài học đọc cùng khóa này trước khi vẽ để không nháy (xem guides/[...path].astro). */
+const BW_KEY = 'rubik-a4:bw';
 let mounted = false;
 
 export function mountAlgPlayers() {
@@ -23,6 +28,8 @@ export function mountAlgPlayers() {
   if (!els.length) return;
   const gl = isWebGLAvailable();
   const states = new Map<HTMLElement, PlayerState>();
+  const root = document.documentElement;
+  const toggles = [...document.querySelectorAll<HTMLButtonElement>('[data-bw-toggle]')];
 
   const io = new IntersectionObserver(
     (entries) => {
@@ -61,11 +68,42 @@ export function mountAlgPlayers() {
       playing: false,
       speed: 0,
       view: null,
+      keep: el.dataset.focus ? startKeep(el.dataset.focus as FocusRule, alg, el.dataset.setup, size) : null,
     };
     states.set(el, st);
     bindControls(st);
     render(st);
     if (gl) io.observe(el);
+  }
+
+  /** Đổi chế độ cho mọi cube trong trang (AC-2). */
+  function applyBw(on: boolean) {
+    root.toggleAttribute('data-bw', on);
+    for (const b of toggles) b.setAttribute('aria-pressed', String(on));
+    for (const st of states.values()) st.view?.setKeep(on ? st.keep : null);
+  }
+
+  if (toggles.length) {
+    applyBw(root.hasAttribute('data-bw'));
+    for (const b of toggles)
+      b.addEventListener('click', () => {
+        const on = !root.hasAttribute('data-bw');
+        applyBw(on);
+        try {
+          localStorage.setItem(BW_KEY, on ? '1' : '0');
+        } catch {
+          // localStorage bị chặn: chỉ nhớ trong trang đang mở
+        }
+      });
+    // Quay lại bằng nút Back (trang lấy từ bộ nhớ đệm): đọc lại lựa chọn mới nhất
+    addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      try {
+        applyBw(localStorage.getItem(BW_KEY) === '1');
+      } catch {
+        // localStorage bị chặn
+      }
+    });
   }
 
   function activate(st: PlayerState) {
@@ -74,6 +112,7 @@ export function mountAlgPlayers() {
     canvas.hidden = false;
     const view = new CubeView(canvas, { interactive: false, keyboard: false, colors: YELLOW_TOP, duration: BASE_MS });
     view.setState(st.start);
+    view.setKeep(root.hasAttribute('data-bw') ? st.keep : null);
     // Áp nhanh các bước đã đi trước khi player bị giải phóng
     if (st.index) view.applyInstant(st.moves.slice(0, st.index));
     view.duration = BASE_MS / SPEEDS[st.speed];
@@ -89,7 +128,11 @@ export function mountAlgPlayers() {
     st.playing = false;
     st.view.dispose();
     st.view = null;
-    st.el.querySelector('canvas')!.hidden = true;
+    // dispose() đã bỏ hẳn context WebGL của canvas này, nên lần sau phải dùng canvas mới
+    const old = st.el.querySelector('canvas')!;
+    const canvas = old.cloneNode() as HTMLCanvasElement;
+    canvas.hidden = true;
+    old.replaceWith(canvas);
     (st.el.querySelector('.poster') as HTMLElement).hidden = false;
     render(st);
   }

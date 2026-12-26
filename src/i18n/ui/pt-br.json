@@ -566,5 +566,10 @@
   "where.entry.lesson": "Seu cubo não parece com nenhuma imagem acima?",
   "where.entry.lessonLink": "Veja onde você travou",
   "where.entry.faq": "Ou informe as cores e deixe o site descobrir",
-  "where.entry.solver": "Está aprendendo? Veja em qual passo você travou"
+  "where.entry.solver": "Está aprendendo? Veja em qual passo você travou",
+  "bw.label": "Modo preto e branco",
+  "bw.on": "Ativado",
+  "bw.off": "Desativado",
+  "bw.note": "Quadrados coloridos: observe. Quadrados cinza: ignore.",
+  "bw.all": "Neste passo todos os quadrados importam, então o cubo continua colorido."
 }

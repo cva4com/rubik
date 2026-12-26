@@ -566,5 +566,10 @@
   "where.entry.lesson": "你的魔方和上面哪张图都不像？",
   "where.entry.lessonLink": "看看你卡在哪里",
   "where.entry.faq": "也可以输入颜色，让网站帮你查",
-  "where.entry.solver": "还在学习？看看你卡在哪一步"
+  "where.entry.solver": "还在学习？看看你卡在哪一步",
+  "bw.label": "黑白模式",
+  "bw.on": "开",
+  "bw.off": "关",
+  "bw.note": "彩色格子：需要看。灰色格子：可以忽略。",
+  "bw.all": "这一步每个格子都重要，所以魔方保持全彩。"
 }

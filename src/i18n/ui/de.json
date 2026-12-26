@@ -566,5 +566,10 @@
   "where.entry.lesson": "Dein Würfel sieht wie keines der Bilder oben aus?",
   "where.entry.lessonLink": "Finde heraus, wo du hängst",
   "where.entry.faq": "Oder gib die Farben ein und lass die Seite nachsehen",
-  "where.entry.solver": "Noch am Lernen? Sieh nach, bei welchem Schritt du hängst"
+  "where.entry.solver": "Noch am Lernen? Sieh nach, bei welchem Schritt du hängst",
+  "bw.label": "Schwarz-Weiß-Modus",
+  "bw.on": "An",
+  "bw.off": "Aus",
+  "bw.note": "Farbige Felder: darauf achten. Graue Felder: ignorieren.",
+  "bw.all": "In diesem Schritt zählt jedes Feld, deshalb bleibt der Würfel bunt."
 }

@@ -78,6 +78,14 @@ const jsonLd = step
   jsonLd={jsonLd}
   breadcrumbs={crumbs}
 >
+  <script is:inline slot="head">
+    // Chế độ đen trắng đã bật từ trước: đặt ngay, trước khi vẽ cube (spec 004, AC-7).
+    try {
+      if (localStorage.getItem('rubik-a4:bw') === '1') document.documentElement.setAttribute('data-bw', '');
+    } catch {
+      // localStorage bị chặn
+    }
+  </script>
   <main class="container page" data-pagefind-body>
     <nav class="crumbs" aria-label="breadcrumb" data-pagefind-ignore>
       <a href={localizePath(locale, 'guides/')}>{t(locale, 'guides.label')}</a>

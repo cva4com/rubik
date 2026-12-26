@@ -16,6 +16,8 @@ import { decodeState, encodeState } from './state-string';
 export const STICKER_COLORS = [0xf5f7fa, 0xe8222e, 0x16b84a, 0xffd500, 0xff7f11, 0x1565ff];
 /** Vàng trên, trắng dưới — cách cầm phổ biến khi học CFOP (dấu thập trắng ở mặt dưới). */
 export const YELLOW_TOP = [0xffd500, 0xff7f11, 0x16b84a, 0xf5f7fa, 0xe8222e, 0x1565ff];
+/** Ô bỏ qua ở chế độ đen trắng, trùng `--cube-dim` trong tokens.css. */
+const DIM_COLOR = 0x5b606b;
 const BODY_COLOR = 0x0b0f17;
 const CUBE_WORLD_SIZE = 3;
 const DRAG_THRESHOLD = 10;
@@ -68,6 +70,7 @@ export class CubeView {
   keyboard: boolean;
   interactive: boolean;
   private colors: readonly number[];
+  private keep: ArrayLike<number> | null = null;
 
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
@@ -183,6 +186,7 @@ export class CubeView {
   /** Đổi kích thước (về trạng thái đã giải). */
   setSize(n: number) {
     this.flush();
+    this.keep = null;
     this.model = new CubeModel(n);
     this.history = [];
     this.redoStack = [];
@@ -208,6 +212,17 @@ export class CubeView {
     this.redoStack = [];
     this.build();
     this.resize();
+  }
+
+  /**
+   * Chế độ đen trắng: ô có giá trị 0 tô xám, `null` = đủ màu. Xám đi theo ô khi cube xoay.
+   * Thứ tự ô là `facelets()` của trạng thái đã đưa vào `setState` lần gần nhất, vì `setState` tạo lại các ô theo
+   * thứ tự đó. `keep` được giữ qua các lần `setState`, nên chỉ hợp lệ khi luôn quay về cùng một trạng thái đầu.
+   */
+  setKeep(keep: ArrayLike<number> | null) {
+    this.keep = keep;
+    this.paintStickers();
+    this.requestRender();
   }
 
   /** Góc nhìn (radian). */
@@ -282,10 +297,17 @@ export class CubeView {
       new THREE.MeshLambertMaterial({ color: 0xffffff }),
       this.model.stickers.length,
     );
-    const color = new THREE.Color();
-    this.model.stickers.forEach((s, i) => this.stickerMesh.setColorAt(i, color.setHex(this.colors[s.color])));
+    this.paintStickers();
     this.root.add(this.bodyMesh, this.stickerMesh);
     this.layout();
+  }
+
+  private paintStickers() {
+    const color = new THREE.Color();
+    this.model.stickers.forEach((s, i) =>
+      this.stickerMesh.setColorAt(i, color.setHex(this.keep && !this.keep[i] ? DIM_COLOR : this.colors[s.color])),
+    );
+    this.stickerMesh.instanceColor!.needsUpdate = true;
   }
 
   private tmpM = new THREE.Matrix4();

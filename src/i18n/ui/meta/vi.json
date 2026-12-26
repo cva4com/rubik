@@ -2840,6 +2840,31 @@
       "hash": "64456b929b6b57d1",
       "machine": false,
       "reviewed": false
+    },
+    "bw.label": {
+      "hash": "248acfee0ff4353b",
+      "machine": false,
+      "reviewed": false
+    },
+    "bw.on": {
+      "hash": "e95ae5aba3d35e65",
+      "machine": false,
+      "reviewed": false
+    },
+    "bw.off": {
+      "hash": "e830e614b256474d",
+      "machine": false,
+      "reviewed": false
+    },
+    "bw.note": {
+      "hash": "ea7cf984ca23f64c",
+      "machine": false,
+      "reviewed": false
+    },
+    "bw.all": {
+      "hash": "670005ea43adc30e",
+      "machine": false,
+      "reviewed": false
     }
   }
 }

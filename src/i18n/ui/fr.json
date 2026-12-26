@@ -566,5 +566,10 @@
   "where.entry.lesson": "Votre cube ne ressemble à aucune image ci-dessus ?",
   "where.entry.lessonLink": "Voyez où vous êtes bloqué",
   "where.entry.faq": "Ou saisissez les couleurs et laissez le site chercher",
-  "where.entry.solver": "Vous débutez ? Voyez à quelle étape vous bloquez"
+  "where.entry.solver": "Vous débutez ? Voyez à quelle étape vous bloquez",
+  "bw.label": "Mode noir et blanc",
+  "bw.on": "Activé",
+  "bw.off": "Désactivé",
+  "bw.note": "Cases en couleur : à observer. Cases grises : à ignorer.",
+  "bw.all": "À cette étape, toutes les cases comptent : le cube garde toutes ses couleurs."
 }

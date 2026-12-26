@@ -2840,6 +2840,31 @@
       "hash": "64456b929b6b57d1",
       "machine": true,
       "reviewed": false
+    },
+    "bw.label": {
+      "hash": "248acfee0ff4353b",
+      "machine": true,
+      "reviewed": false
+    },
+    "bw.on": {
+      "hash": "e95ae5aba3d35e65",
+      "machine": true,
+      "reviewed": false
+    },
+    "bw.off": {
+      "hash": "e830e614b256474d",
+      "machine": true,
+      "reviewed": false
+    },
+    "bw.note": {
+      "hash": "ea7cf984ca23f64c",
+      "machine": true,
+      "reviewed": false
+    },
+    "bw.all": {
+      "hash": "670005ea43adc30e",
+      "machine": true,
+      "reviewed": false
     }
   },
   "model": "claude-opus-5-5",

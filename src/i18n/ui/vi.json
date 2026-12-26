@@ -566,5 +566,10 @@
   "where.entry.lesson": "Cube của bạn không giống hình nào ở trên?",
   "where.entry.lessonLink": "Xem bạn đang kẹt ở đâu",
   "where.entry.faq": "Hoặc nhập màu cube để web tìm giúp",
-  "where.entry.solver": "Mới học? Xem bạn đang kẹt ở bước nào"
+  "where.entry.solver": "Mới học? Xem bạn đang kẹt ở bước nào",
+  "bw.label": "Chế độ đen trắng",
+  "bw.on": "Bật",
+  "bw.off": "Tắt",
+  "bw.note": "Ô có màu: cần nhìn. Ô xám: bỏ qua.",
+  "bw.all": "Bước này ô nào cũng quan trọng nên cube vẫn đủ màu."
 }

@@ -47,6 +47,7 @@
   --cube-blue: #1565ff;
   --cube-green: #16b84a;
   --cube-core: #0b0f17;
+  --cube-dim: #5b606b; /* ô bỏ qua ở chế độ đen trắng; xám đậm để không lẫn với ô trắng */
 
   /* ---------- Viền, bóng, bo góc ---------- */
   --border-width: 2px;

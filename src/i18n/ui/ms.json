@@ -566,5 +566,10 @@
   "where.entry.lesson": "Kiub anda tidak serupa dengan mana-mana gambar di atas?",
   "where.entry.lessonLink": "Lihat di mana anda tersekat",
   "where.entry.faq": "Atau masukkan warnanya dan biar laman ini mencari",
-  "where.entry.solver": "Masih belajar? Lihat anda tersekat di langkah mana"
+  "where.entry.solver": "Masih belajar? Lihat anda tersekat di langkah mana",
+  "bw.label": "Mod hitam putih",
+  "bw.on": "Hidup",
+  "bw.off": "Mati",
+  "bw.note": "Petak berwarna: perhatikan. Petak kelabu: abaikan.",
+  "bw.all": "Dalam langkah ini semua petak penting, jadi kiub kekal berwarna penuh."
 }

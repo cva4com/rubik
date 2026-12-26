@@ -8,6 +8,7 @@
  */
 import { CubeModel, invertMoves, parseMoves } from '../cube';
 import { isoDiagram } from '../lib/cube-diagram';
+import { focusFor, startKeep } from '../lib/focus';
 import { t, type Locale, isLocale } from '../i18n';
 
 interface Props {
@@ -22,18 +23,51 @@ const { alg, setup, size = 3, puzzle, title } = Astro.props;
 const seg = Astro.url.pathname.split('/').find((s) => isLocale(s));
 const locale = (seg ?? 'en') as Locale;
 const tokens = alg.replace(/[()]/g, ' ').split(/\s+/).filter(Boolean);
+// Chế độ đen trắng (spec 004): chỉ cube trong hai khóa người mới có quy tắc.
+const rule = puzzle ? null : focusFor(Astro.url.pathname, alg);
 let poster = '';
+let posterBw = '';
+let allKept = false;
 if (!puzzle) {
   const start = new CubeModel(size);
   start.apply(setup ? parseMoves(setup, size) : invertMoves(parseMoves(alg, size)));
   poster = isoDiagram(start);
+  if (rule) {
+    const keep = startKeep(rule, alg, setup, size);
+    posterBw = isoDiagram(start, keep);
+    allKept = keep.every(Boolean);
+  }
 }
 ---
 
-<figure class="alg-player" data-alg={alg} data-setup={setup} data-size={size} data-puzzle={puzzle}>
-  <div class="stage">
-    <div class="poster" set:html={poster} />
-    <canvas hidden aria-label={`3D: ${alg}`}></canvas>
+<figure class="alg-player" data-alg={alg} data-setup={setup} data-size={size} data-puzzle={puzzle} data-focus={rule}>
+  <div class="visual">
+    <div class="stage">
+      {rule ? (
+        <div class="poster">
+          <div class="poster__full" set:html={poster} />
+          <div class="poster__bw" set:html={posterBw} />
+        </div>
+      ) : (
+        <div class="poster" set:html={poster} />
+      )}
+      <canvas hidden aria-label={`3D: ${alg}`}></canvas>
+    </div>
+    {rule && (
+      <div class="bw" data-pagefind-ignore>
+        <button type="button" data-bw-toggle aria-pressed="false">
+          <span class="ic" aria-hidden="true" />
+          <span>
+            {t(locale, 'bw.label')}
+            <span aria-hidden="true">
+              : <span class="bw__on">{t(locale, 'bw.on')}</span>
+              <span class="bw__off">{t(locale, 'bw.off')}</span>
+            </span>
+          </span>
+        </button>
+        <p>{t(locale, allKept ? 'bw.all' : 'bw.note')}</p>
+      </div>
+    )}
   </div>
   <figcaption>
     <span class="label">{title ?? t(locale, 'alg.label')}</span>
@@ -107,6 +141,67 @@ if (!puzzle) {
   .stage {
     aspect-ratio: 1;
     position: relative;
+  }
+  .poster__full,
+  .poster__bw {
+    height: 100%;
+  }
+  .poster__bw,
+  .bw__on,
+  .bw p {
+    display: none;
+  }
+  :global(html[data-bw]) .bw__on {
+    display: inline;
+  }
+  :global(html[data-bw]) .poster__bw,
+  :global(html[data-bw]) .bw p {
+    display: block;
+  }
+  :global(html[data-bw]) .poster__full,
+  :global(html[data-bw]) .bw__off {
+    display: none;
+  }
+  .bw {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: var(--space-3);
+  }
+  .bw button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 800;
+    padding: 8px 14px;
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-2);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .bw button[aria-pressed='true'] {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  .bw .ic {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  }
+  .bw p {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.45;
+    color: var(--color-text-muted);
+    text-align: center;
   }
   .poster,
   canvas,

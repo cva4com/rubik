@@ -566,5 +566,10 @@
   "where.entry.lesson": "Twoja kostka nie przypomina żadnego z obrazków powyżej?",
   "where.entry.lessonLink": "Sprawdź, gdzie utknąłeś",
   "where.entry.faq": "Albo wprowadź kolory i pozwól stronie to sprawdzić",
-  "where.entry.solver": "Dopiero się uczysz? Sprawdź, na którym etapie utknąłeś"
+  "where.entry.solver": "Dopiero się uczysz? Sprawdź, na którym etapie utknąłeś",
+  "bw.label": "Tryb czarno-biały",
+  "bw.on": "Włączony",
+  "bw.off": "Wyłączony",
+  "bw.note": "Kolorowe pola: obserwuj. Szare pola: pomiń.",
+  "bw.all": "Na tym etapie ważne jest każde pole, więc kostka zostaje w pełnych kolorach."
 }

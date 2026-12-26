@@ -566,5 +566,10 @@
   "where.entry.lesson": "Kubusmu tidak mirip gambar mana pun di atas?",
   "where.entry.lessonLink": "Lihat di mana kamu macet",
   "where.entry.faq": "Atau masukkan warnanya dan biarkan situs mencarinya",
-  "where.entry.solver": "Masih belajar? Lihat kamu macet di langkah mana"
+  "where.entry.solver": "Masih belajar? Lihat kamu macet di langkah mana",
+  "bw.label": "Mode hitam putih",
+  "bw.on": "Aktif",
+  "bw.off": "Nonaktif",
+  "bw.note": "Kotak berwarna: perhatikan. Kotak abu-abu: abaikan.",
+  "bw.all": "Di langkah ini semua kotak penting, jadi kubus tetap berwarna penuh."
 }
