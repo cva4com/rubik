@@ -1,5 +1,32 @@
 # Changelog: 001 — Trang web Rubik A4
 
+## CR-3 · 2026-12-26 10:31 · Model: Sonnet 5.6
+- **Loại:** Đổi hành vi (logo và trang gốc)
+
+### Prompt
+
+```text
+sửa phần logo:
+
+* khi ở các trang con click vào Rubik sẽ về trang chủ
+   * ví dụ https://cva4.com/rubik/vi/play/ => https://cva4.com/rubik/vi/
+* khi ở các trang home với ngôn ngữ khác click vào Rubik sẽ về trang chủ
+   * ví dụ https://cva4.com/rubik/vi/ => https://cva4.com/rubik/
+* khi vào A4 sẽ về trang chính https://cva4.com
+* người mở thẳng /rubik/ vẫn như cũ
+```
+
+### Câu hỏi làm rõ
+
+| # | Câu hỏi | Trả lời của người dùng |
+|---|---|---|
+| 1 | Khi bấm "Rubik" ở trang chủ một ngôn ngữ (vd /rubik/vi/) để về /rubik/, bạn muốn thấy gì? | Trang chủ tiếng Anh tại /rubik/ |
+
+### Đã sửa
+- spec: sửa AC-7
+- plan: thêm T39
+- test: sửa NN-2; thêm NN-7
+
 ## CR-2 · 2026-12-12 12:41 · Model: Opus 5.5
 - **Loại:** Đổi hành vi (phong cách giao diện)
 

@@ -1,57 +1,47 @@
 ---
 /**
- * Trang gốc `/rubik/`: chuyển tới ngôn ngữ đã chọn trước đó, hoặc ngôn ngữ của trình duyệt,
- * hoặc tiếng Anh (AC-7). Không có JavaScript thì tự chuyển sang `/en/`.
+ * Trang gốc `/rubik/`.
+ * - Mở thẳng địa chỉ: chuyển tới ngôn ngữ đã chọn trước đó, hoặc ngôn ngữ của trình duyệt, hoặc tiếng Anh (AC-7).
+ * - Đi từ một trang trong site (bấm logo "Rubik" ở trang chủ): ở lại và hiện trang chủ tiếng Anh.
+ * - Không có JavaScript thì tự chuyển sang `/en/`.
  */
-import { LOCALES, localizePath, t } from '../i18n';
+import Home from './[lang]/index.astro';
+import { localizePath } from '../i18n';
 
 const enUrl = localizePath('en');
-const site = Astro.site ?? new URL(Astro.url.origin);
-const rootUrl = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), site).href;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const rootUrl = new URL(base, Astro.site ?? new URL(Astro.url.origin)).href;
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{`${t('en', 'site.name')} — ${t('en', 'site.tagline')}`}</title>
-    <meta name="description" content={t('en', 'site.description')} />
-    <link rel="canonical" href={rootUrl} />
+<Home locale="en" canonicalUrl={rootUrl}>
+  <Fragment slot="head">
     <noscript>
       <meta http-equiv="refresh" content={`0; url=${enUrl}`} />
     </noscript>
-    {LOCALES.map((l) => (
-      <link rel="alternate" hreflang={l.htmlLang} href={new URL(localizePath(l.code), site).href} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={rootUrl} />
-  </head>
-  <body data-base={import.meta.env.BASE_URL}>
-    <main>
-      <h1>Rubik A4</h1>
-      <ul>
-        {LOCALES.map((l) => (
-          <li>
-            <a href={localizePath(l.code)} hreflang={l.htmlLang} lang={l.htmlLang} data-locale-link={l.code}>
-              {l.name}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </main>
-    <script>
-      import { LOCALE_STORAGE_KEY, isLocale } from '../i18n/locales';
-      import { matchBrowserLanguage } from '../i18n/detect';
-
-      let saved: string | null = null;
-      try {
-        saved = localStorage.getItem(LOCALE_STORAGE_KEY);
-      } catch {
-        // localStorage có thể bị chặn (chế độ riêng tư); bỏ qua.
+    <script is:inline define:vars={{ base }}>
+      // Sắp chuyển ngôn ngữ thì ẩn trang trước khi vẽ, để không nháy bản tiếng Anh.
+      if (!document.referrer.startsWith(location.origin + base)) {
+        document.documentElement.style.visibility = 'hidden';
+        addEventListener('load', () => (document.documentElement.style.visibility = ''));
       }
-      const target = isLocale(saved) ? saved : matchBrowserLanguage(navigator.languages ?? [navigator.language]);
-      const base = document.body.dataset.base ?? '/';
-      location.replace(`${base.endsWith('/') ? base : `${base}/`}${target}/`);
+      window.__rubikBase = base;
     </script>
-  </body>
-</html>
+  </Fragment>
+</Home>
+
+<script>
+  import { LOCALE_STORAGE_KEY, isLocale } from '../i18n/locales';
+  import { matchBrowserLanguage } from '../i18n/detect';
+
+  const base = (window as unknown as { __rubikBase: string }).__rubikBase;
+  if (!document.referrer.startsWith(location.origin + base)) {
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(LOCALE_STORAGE_KEY);
+    } catch {
+      // localStorage có thể bị chặn (chế độ riêng tư); bỏ qua.
+    }
+    const target = isLocale(saved) ? saved : matchBrowserLanguage(navigator.languages ?? [navigator.language]);
+    location.replace(`${base}${target}/`);
+  }
+</script>

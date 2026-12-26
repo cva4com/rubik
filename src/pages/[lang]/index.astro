@@ -17,7 +17,12 @@ export function getStaticPaths() {
   return LOCALES.map((l) => ({ params: { lang: l.code } }));
 }
 
-const locale = Astro.params.lang as Locale;
+// Trang gốc `/rubik/` dùng lại trang này và truyền `locale` qua props.
+interface Props {
+  locale?: Locale;
+  canonicalUrl?: string;
+}
+const { locale = Astro.params.lang as Locale, canonicalUrl } = Astro.props;
 const l = (p: string) => localizePath(locale, p);
 const record = (await getEntry('records', '333-single'))?.data;
 const videos = resolveLocalized(await getCollection('videos'), locale)
@@ -52,7 +57,8 @@ const tools = [
 ] as const;
 ---
 
-<BaseLayout locale={locale}>
+<BaseLayout locale={locale} canonicalUrl={canonicalUrl}>
+  <slot name="head" slot="head" />
   <main class="container home">
     <section class="hero">
       <div class="hero__text">

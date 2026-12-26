@@ -1,7 +1,7 @@
 # Spec: 001 — Trang web Rubik A4
 
 - Trạng thái: Đang lập (chờ người dùng review)
-- Cập nhật gần nhất: CR-2 · 2026-12-12 14:20 (thêm mockup M2–M12) · Model: Opus 5.5
+- Cập nhật gần nhất: CR-3 · 2026-12-26 10:31 (logo và trang gốc) · Model: Sonnet 5.6
 
 ## Mục tiêu
 
@@ -68,7 +68,7 @@ Xây trang web tĩnh **Rubik A4** chạy trên GitHub Pages, nơi mọi người
 | Mã | Tiêu chí nghiệm thu | Phần | CR |
 |---|---|---|---|
 | AC-6 | Có đủ 18 ngôn ngữ ở bảng trên; URL dạng `/{mã}/...` (ví dụ `/vi/guides/3x3/`) | FE | CR-1 |
-| AC-7 | Vào trang gốc lần đầu → chuyển tới ngôn ngữ của trình duyệt nếu có trong 18 ngôn ngữ, không có thì `en`; bộ chọn ngôn ngữ ở header; lựa chọn được nhớ | FE | CR-1 |
+| AC-7 | Mở thẳng trang gốc → chuyển tới ngôn ngữ đã chọn, hoặc ngôn ngữ của trình duyệt nếu có trong 18 ngôn ngữ, không có thì `en`; bộ chọn ngôn ngữ ở header; lựa chọn được nhớ. Đi từ một trang trong web về trang gốc → ở lại, hiện trang chủ tiếng Anh. Logo: "Rubik" (hoặc hình khối) ở trang con về trang chủ ngôn ngữ, ở trang chủ về trang gốc; "A4" mở https://cva4.com | FE | CR-3 |
 | AC-8 | Đổi ngôn ngữ → ở lại đúng trang tương ứng của ngôn ngữ mới | FE | CR-1 |
 | AC-9 | Mọi chuỗi giao diện có đủ 18 bản; nội dung chưa có bản dịch thì hiện bản tiếng Anh kèm dòng thông báo "chưa được dịch" bằng ngôn ngữ đang chọn | FE | CR-1 |
 | AC-10 | Mỗi trang có thuộc tính `lang`, thẻ `hreflang` tới mọi bản dịch, sitemap liệt kê mọi bản dịch | FE | CR-1 |

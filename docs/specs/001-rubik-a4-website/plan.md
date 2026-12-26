@@ -1,7 +1,7 @@
 # Plan: 001 — Trang web Rubik A4
 
 - Model lập Plan: Opus 5.5 · Trạng thái: Đang triển khai
-- Đồng bộ với spec: CR-2
+- Đồng bộ với spec: CR-3
 - Ngày tạo: 2026-12-12
 
 ## Thiết kế
@@ -37,7 +37,7 @@ Rubik/
 ├── .github/workflows/
 │   ├── ci.yml                  ← lint, format, type check, unit test, bản dịch lỗi thời, build, E2E
 │   └── deploy.yml              ← chạy ci.yml rồi deploy GitHub Pages (withastro/action)
-├── astro.config.ts             ← site https://cva4com.github.io, base /Rubik (đổi bằng SITE_URL, BASE_PATH)
+├── astro.config.ts             ← site https://cva4.com, base /rubik (đổi bằng SITE_URL, BASE_PATH)
 ├── public/                     ← favicon (sau này: manifest, font)
 ├── scripts/
 │   ├── translate.ts            ← dịch bằng Claude API (T3)
@@ -167,7 +167,7 @@ GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần
 Thiết kế (T37):
 - **Worker:** `workers/online-counter/` (Worker `rubik-a4-online`). Một Durable Object `Presence` tên `global`, dùng SQLite (gói Free bắt buộc), WebSocket Hibernation.
 - **Giao thức:** server chỉ đẩy `{"n": số}` khi có tab vào / ra; trình duyệt không gửi gì lên. Mỗi lượt mở trang tốn khoảng 2 request, nên quota đủ cho khoảng 50.000 lượt mỗi ngày.
-- **Origin:** chỉ nhận origin trong `ALLOWED_ORIGINS` (`https://cva4com.github.io`, `http://localhost:*`); origin khác bị trả 403.
+- **Origin:** chỉ nhận origin trong `ALLOWED_ORIGINS` (`https://cva4.com`, `https://cva4com.github.io`, `http://localhost:*`); origin khác bị trả 403.
 - **Trình duyệt:** `OnlineCounter.astro` (header) và `src/lib/online-counter.ts`.
   - Không có endpoint (`src/data/online.json` hoặc `PUBLIC_ONLINE_ENDPOINT`) thì không render gì và không mở kết nối.
   - Kết nối lúc trình duyệt rảnh. Lỗi, vượt quota hoặc Worker tắt thì ẩn, thử lại tối đa 4 lần (2 → 16 s).
@@ -478,6 +478,11 @@ Thiết kế (T37):
 - **Mô tả:** so từng AC với code; thiếu thì thêm việc; khác spec thì hỏi bạn có tạo CR không.
 - **Tiêu chí hoàn thành:** mọi AC có bằng chứng đạt trong `test.md`.
 - **Trạng thái:** ✅ Hoàn thành (2026-12-22, Opus 5.5). AC-40 đạt trên máy ảo; cần bạn deploy Worker để chạy thật. Đối chiếu trên `dist/`: 18 thư mục ngôn ngữ; không có form / link đăng nhập; 37 hreflang mỗi trang, sitemap 1 818 URL; đủ 11 nhóm hướng dẫn; RSS bài báo và blog ở cả 18 ngôn ngữ; video dùng youtube-nocookie, không có iframe khi chưa bấm; ảnh AVIF + WebP; trang pháp lý / liên hệ đủ 18 ngôn ngữ, không banner cookie; link mua có `target=_blank` và `rel` đúng. Không phát hiện chỗ khác spec cần CR. Còn cần kiểm trên máy thật: fps (AC-23), YouTube cho nhúng (AC-30), giscus sau khi điền id (AC-35), PWA cài đặt (AC-37).
+
+#### T39. Logo "Rubik" / "A4" và trang gốc `[SONNET]`
+- **AC:** AC-7 · **Công sức:** 2 · **Phụ thuộc:** —
+- **Mô tả:** tách logo thành 2 link; `/rubik/` dùng lại trang chủ tiếng Anh, chỉ chuyển ngôn ngữ khi người vào không đến từ trong web (xét `document.referrer`). Không đổi giao diện nên không cần mockup.
+- **Trạng thái:** ✅ Hoàn thành (2026-12-26 10:31, Sonnet 5.6). `tests/e2e/logo.spec.ts`; Playwright 77/77 qua.
 
 ## Phát hiện thêm (chưa xử lý, cần bạn xác nhận)
 

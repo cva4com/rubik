@@ -1,6 +1,6 @@
 # Test: 001 — Trang web Rubik A4
 
-- Đồng bộ với spec: CR-2
+- Đồng bộ với spec: CR-3
 
 ## Test tự động
 
