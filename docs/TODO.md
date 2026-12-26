@@ -5,6 +5,7 @@
 - Đổi tên màu "Lục", "Lam" thành "Xanh lá", "Xanh dương" (cả Solver)? → [plan 003](specs/003-tim-buoc-va-camera/plan.md)
 - Làm to ô tô màu trên điện thoại (phải sửa mockup)? → [plan 003](specs/003-tim-buoc-va-camera/plan.md)
 - Quét camera: chọn Opus hay Sonnet làm T10–T14 → [plan 003](specs/003-tim-buoc-va-camera/plan.md)
+- Google Analytics đặt cookie mà chưa có banner đồng ý, trái AC-38: thêm banner, đổi dịch vụ hay sửa spec? → [tiến độ](PROGRESS.md)
 - Duyệt spec website, nhất là mục Giả định → [spec 001](specs/001-rubik-a4-website/spec.md)
 - Tên "Rubik A4" có rủi ro nhãn hiệu, giữ hay đổi? → [plan 001](specs/001-rubik-a4-website/plan.md)
 
@@ -18,6 +19,7 @@
 ## Cần làm
 
 - Bộ đếm online: deploy Worker, điền endpoint → [hướng dẫn](../workers/online-counter/README.md)
+- Trang Quyền riêng tư thiếu 3 khóa lưu trên máy (7 ngày, đen trắng, màu cube) → [tiến độ](PROGRESS.md)
 - Bình luận: bật Discussions, điền id giscus → [community.json](../src/data/community.json)
 - Mua sắm: điền mã affiliate → [affiliate.json](../src/data/shop/affiliate.json)
 

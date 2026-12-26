@@ -100,12 +100,13 @@ Lần test gần nhất: chưa test
 | # | Mục kiểm thử | Kết quả | Thời gian | Ghi chú |
 |---|---|---|---|---|
 | NN-1 | Bộ chọn ngôn ngữ có đủ 18 ngôn ngữ, mỗi ngôn ngữ mở đúng URL `/{mã}/` (AC-6) | ⬜ Chưa test | | |
-| NN-2 | Trình duyệt đặt tiếng Nhật, vào trang gốc → `/ja/`; chọn tiếng Việt, quay lại trang gốc → `/vi/` (AC-7) | ⬜ Chưa test | | |
+| NN-2 | Trình duyệt đặt tiếng Nhật, mở thẳng trang gốc → `/ja/`; chọn tiếng Việt, mở lại trang gốc → `/vi/` (AC-7) | ⬜ Chưa test | | Cần test lại (CR-3) |
 | NN-3 | Đang ở `/vi/guides/3x3/`, chọn Deutsch → `/de/guides/3x3/` (AC-8) | ⬜ Chưa test | | |
 | NN-4 | Xem một bài chưa có bản tiếng Ba Lan ở `/pl/` → hiện bản tiếng Anh + thông báo bằng tiếng Ba Lan (AC-9) | ⬜ Chưa test | | Mọi nội dung đã có bản pl (T34): thử với bài mới chưa dịch |
 | NN-5 | Xem mã nguồn một trang: có `lang` đúng và 18 thẻ `hreflang`; mở `sitemap` thấy đủ bản dịch (AC-10) | ⬜ Chưa test | | |
 | NN-6 | Xem trang chủ bằng `zh-cn`, `zh-tw`, `ja`, `ko`, `hi`, `ta`, `th`, `vi` → không có ô vuông, dấu tiếng Việt đúng (AC-11) | ⬜ Chưa test | | |
 | NN-7 | Sửa một câu trong bài tiếng Anh, chạy `check-translations` → báo các bản dịch lỗi thời (AC-12) | ⬜ Chưa test | | |
+| NN-8 | Logo: ở `/vi/play/` bấm "Rubik" → `/vi/`; bấm tiếp → `/rubik/` hiện trang chủ tiếng Anh; bấm "A4" → cva4.com; thử cả trên điện thoại (hình khối thay chữ "Rubik") (AC-7) | ⬜ Chưa test | | |
 
 ### FE / UI — Hướng dẫn
 

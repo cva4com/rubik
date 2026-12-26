@@ -25,7 +25,7 @@ sửa phần logo:
 ### Đã sửa
 - spec: sửa AC-7
 - plan: thêm T39
-- test: sửa NN-2; thêm NN-7
+- test: sửa NN-2; thêm NN-8 (bản đầu ghi nhầm mã NN-7 đã có nên chưa vào `test.md`; bổ sung khi bàn giao 2026-12-26)
 
 ## CR-2 · 2026-12-12 12:41 · Model: Opus 5.5
 - **Loại:** Đổi hành vi (phong cách giao diện)
